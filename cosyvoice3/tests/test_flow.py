@@ -91,12 +91,13 @@ def test_few_convolutions_have_to_be_planned(flow, items, monkeypatch):
     assert len(sizes) == 2 * 2 * 4  # layers, lengths up to 512, sequences up to 8
 
 
-def test_a_completely_full_batch(flow, items):
+def test_a_completely_full_batch(flow, items, reference):
     """The last sequence ends where the buffers end."""
     tokens, mel, speaker = items[0][1]
-    long = tokens.repeat(2512 // len(tokens) + 1)[:2512], mel, speaker
-    short = tokens[:48], mel[:40], speaker
-    assert flow.tokens([2 * 2512, 2 * 48]) == flow.MAX_TOKENS
-    for alone, packed in zip((flow.solve([long])[0], flow.solve([short])[0]), flow.solve([long, short])):
-        print(f"{len(alone)} frames in a full batch: {rel(alone, packed):.2e} away from what they are alone")
-        assert alone.isfinite().all() and rel(alone, packed) <= LIMIT
+    batch = [(tokens.repeat(2512 // len(tokens) + 1)[:2512], mel, speaker), (tokens[:48], mel[:40], speaker)]
+    assert flow.tokens([2 * len(i[0]) for i in batch]) == flow.MAX_TOKENS
+    for it, out in zip(batch, flow.solve(batch)):
+        ref, half = (upstream.mel(reference["flow"], *it, autocast=fp16) for fp16 in (False, True))
+        e, own = rel(ref, out), rel(ref, half)
+        print(f"{len(ref):4d} frames in a full batch: engine {e:.2e}, upstream fp16 {own:.2e}")
+        assert out.shape == ref.shape and e <= LIMIT and e < own

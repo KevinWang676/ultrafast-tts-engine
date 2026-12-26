@@ -136,7 +136,7 @@ def main() -> None:
     torch.manual_seed(0)
     table: dict[str, list] = {}
     edge = 0
-    for job in map(jobs.get, args.ids):
+    for job in [jobs[i] for i in args.ids]:
         ((head, spoken),) = engine._pieces(job["mode"], job["text"], job.get("prompt_text", ""), 200)  # one segment
         voice = engine._new_voice(job["id"].encode(), *decode_audio(Path(job["audio"]).read_bytes()))
         speech = voice.tokens if job["mode"] == "zero_shot" else voice.tokens[:0]

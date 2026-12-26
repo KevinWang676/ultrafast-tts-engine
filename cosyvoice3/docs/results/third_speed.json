@@ -1,0 +1,2804 @@
+{
+ "latency": [
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08854,
+   "audio": 3.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.20974,
+   "audio": 12.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08498,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18306,
+   "audio": 10.72
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.49321,
+   "audio": 51.84
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09989,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.19123,
+   "audio": 11.96
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.1014,
+   "audio": 4.76
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16294,
+   "audio": 10.0
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.48985,
+   "audio": 54.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08651,
+   "audio": 4.68
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17798,
+   "audio": 11.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09485,
+   "audio": 4.36
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16645,
+   "audio": 10.2
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.47476,
+   "audio": 51.92
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08653,
+   "audio": 3.36
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.15984,
+   "audio": 10.56
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09636,
+   "audio": 4.16
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18395,
+   "audio": 10.96
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.51874,
+   "audio": 52.64
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.0772,
+   "audio": 3.2
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17079,
+   "audio": 10.4
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09353,
+   "audio": 4.24
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17582,
+   "audio": 11.0
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.48026,
+   "audio": 52.08
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09109,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.15985,
+   "audio": 10.4
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09407,
+   "audio": 4.92
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16336,
+   "audio": 9.32
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.47557,
+   "audio": 49.28
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.0853,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.19768,
+   "audio": 12.56
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09568,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.15948,
+   "audio": 9.72
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.4903,
+   "audio": 51.72
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09641,
+   "audio": 4.48
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17711,
+   "audio": 11.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09985,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18221,
+   "audio": 11.12
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.50548,
+   "audio": 54.72
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08829,
+   "audio": 4.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.1817,
+   "audio": 10.52
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09796,
+   "audio": 4.64
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17667,
+   "audio": 10.56
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.49905,
+   "audio": 52.2
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09288,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17473,
+   "audio": 10.72
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.0847,
+   "audio": 3.84
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16962,
+   "audio": 11.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.47797,
+   "audio": 49.24
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08822,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16937,
+   "audio": 10.2
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09671,
+   "audio": 4.84
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16987,
+   "audio": 9.56
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.4846,
+   "audio": 50.76
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.0884,
+   "audio": 4.28
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.20144,
+   "audio": 12.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08403,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17918,
+   "audio": 11.12
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.51488,
+   "audio": 54.04
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09181,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16761,
+   "audio": 10.2
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09721,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16841,
+   "audio": 10.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.48083,
+   "audio": 50.28
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09203,
+   "audio": 4.4
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.1766,
+   "audio": 11.08
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09903,
+   "audio": 4.28
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.16824,
+   "audio": 10.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.49299,
+   "audio": 51.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09725,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18054,
+   "audio": 11.08
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09862,
+   "audio": 3.88
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.1562,
+   "audio": 9.64
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.46419,
+   "audio": 49.24
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09109,
+   "audio": 4.36
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.20327,
+   "audio": 12.32
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09724,
+   "audio": 4.12
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18157,
+   "audio": 10.48
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.47211,
+   "audio": 50.6
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08949,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.19838,
+   "audio": 12.12
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09729,
+   "audio": 4.8
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17006,
+   "audio": 10.72
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.48953,
+   "audio": 50.96
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08034,
+   "audio": 3.36
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17422,
+   "audio": 10.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08601,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18526,
+   "audio": 11.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.47936,
+   "audio": 49.92
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.10864,
+   "audio": 4.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17601,
+   "audio": 10.64
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.09472,
+   "audio": 4.56
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.18632,
+   "audio": 11.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.48134,
+   "audio": 52.52
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.08962,
+   "audio": 3.44
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.19235,
+   "audio": 11.64
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.07886,
+   "audio": 3.84
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.17247,
+   "audio": 10.32
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cold",
+   "seconds": 0.49278,
+   "audio": 52.72
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08936,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16143,
+   "audio": 11.0
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08409,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16368,
+   "audio": 9.64
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.48711,
+   "audio": 51.8
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.09057,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17622,
+   "audio": 11.08
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08615,
+   "audio": 4.44
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17344,
+   "audio": 11.12
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.47671,
+   "audio": 51.32
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07972,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17088,
+   "audio": 10.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07611,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15808,
+   "audio": 10.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.49603,
+   "audio": 52.2
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07682,
+   "audio": 3.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15866,
+   "audio": 10.52
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07543,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16892,
+   "audio": 10.6
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.48166,
+   "audio": 52.16
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08529,
+   "audio": 4.4
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17556,
+   "audio": 11.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08868,
+   "audio": 4.68
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15016,
+   "audio": 10.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.45853,
+   "audio": 50.32
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.0744,
+   "audio": 3.64
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15835,
+   "audio": 9.96
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.091,
+   "audio": 5.44
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.158,
+   "audio": 10.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.48108,
+   "audio": 53.08
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07793,
+   "audio": 3.8
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16771,
+   "audio": 11.32
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.09406,
+   "audio": 5.32
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.14749,
+   "audio": 9.6
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.49601,
+   "audio": 52.36
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07665,
+   "audio": 3.44
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.18427,
+   "audio": 11.64
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.0767,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.14408,
+   "audio": 9.84
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.46863,
+   "audio": 50.88
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.09318,
+   "audio": 4.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17114,
+   "audio": 10.8
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08393,
+   "audio": 3.8
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17904,
+   "audio": 11.32
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.45525,
+   "audio": 50.04
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08778,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17336,
+   "audio": 11.08
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.09514,
+   "audio": 4.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15161,
+   "audio": 9.4
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.46441,
+   "audio": 50.68
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07793,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16211,
+   "audio": 10.36
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08406,
+   "audio": 4.48
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16384,
+   "audio": 9.88
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.48451,
+   "audio": 50.56
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08136,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15588,
+   "audio": 10.2
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.0933,
+   "audio": 5.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.14306,
+   "audio": 8.44
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.48303,
+   "audio": 51.4
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08837,
+   "audio": 4.4
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17436,
+   "audio": 11.2
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.10276,
+   "audio": 5.48
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16539,
+   "audio": 9.92
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.47385,
+   "audio": 52.16
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07566,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.18048,
+   "audio": 11.28
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07941,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.1754,
+   "audio": 11.28
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.4831,
+   "audio": 50.6
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08884,
+   "audio": 4.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.1899,
+   "audio": 11.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.1036,
+   "audio": 6.12
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15897,
+   "audio": 10.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.49257,
+   "audio": 51.52
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08383,
+   "audio": 3.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.16573,
+   "audio": 10.6
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.09586,
+   "audio": 4.68
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15783,
+   "audio": 10.44
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.46259,
+   "audio": 50.56
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08026,
+   "audio": 3.84
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.1747,
+   "audio": 11.16
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08146,
+   "audio": 4.28
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15625,
+   "audio": 9.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.46177,
+   "audio": 50.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07968,
+   "audio": 3.76
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15991,
+   "audio": 10.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.0827,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.15925,
+   "audio": 10.44
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.50487,
+   "audio": 53.8
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.07581,
+   "audio": 3.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17642,
+   "audio": 12.0
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08648,
+   "audio": 4.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.14848,
+   "audio": 9.8
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.4973,
+   "audio": 51.92
+  },
+  {
+   "id": "short_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08198,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.17139,
+   "audio": 11.36
+  },
+  {
+   "id": "short_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.08143,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.14789,
+   "audio": 9.0
+  },
+  {
+   "id": "long_zh",
+   "encoding": "wav",
+   "voice": "cached",
+   "seconds": 0.47337,
+   "audio": 50.92
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10325,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18188,
+   "audio": 10.4
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10149,
+   "audio": 4.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.183,
+   "audio": 9.88
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.55231,
+   "audio": 49.28
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09061,
+   "audio": 3.52
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.16923,
+   "audio": 10.28
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.08536,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18152,
+   "audio": 10.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.55449,
+   "audio": 49.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09755,
+   "audio": 4.28
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1863,
+   "audio": 9.84
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10982,
+   "audio": 4.8
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1836,
+   "audio": 10.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.57251,
+   "audio": 52.72
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09493,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19809,
+   "audio": 10.4
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.12123,
+   "audio": 5.2
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.20491,
+   "audio": 10.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.57194,
+   "audio": 53.44
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1004,
+   "audio": 4.28
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.21216,
+   "audio": 11.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09789,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.17378,
+   "audio": 9.56
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.56937,
+   "audio": 50.92
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.08948,
+   "audio": 3.44
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1794,
+   "audio": 10.24
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1011,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.20283,
+   "audio": 10.12
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.56696,
+   "audio": 50.52
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09891,
+   "audio": 4.08
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19488,
+   "audio": 10.6
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.11172,
+   "audio": 5.44
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18877,
+   "audio": 10.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.5795,
+   "audio": 52.8
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.0984,
+   "audio": 4.16
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.21377,
+   "audio": 11.64
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10004,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18462,
+   "audio": 10.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.59413,
+   "audio": 52.32
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09753,
+   "audio": 4.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19706,
+   "audio": 11.0
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10882,
+   "audio": 5.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18797,
+   "audio": 9.76
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.5626,
+   "audio": 51.2
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09124,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19052,
+   "audio": 10.92
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10091,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.16605,
+   "audio": 9.56
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.59192,
+   "audio": 53.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09341,
+   "audio": 3.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19698,
+   "audio": 11.24
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.11825,
+   "audio": 5.04
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18364,
+   "audio": 9.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.56582,
+   "audio": 51.6
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.08581,
+   "audio": 3.8
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.17263,
+   "audio": 9.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1076,
+   "audio": 4.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18637,
+   "audio": 9.96
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.55855,
+   "audio": 51.56
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10414,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19299,
+   "audio": 10.72
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.11155,
+   "audio": 5.24
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.2003,
+   "audio": 11.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.54943,
+   "audio": 50.0
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.08897,
+   "audio": 3.72
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18807,
+   "audio": 10.32
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10816,
+   "audio": 4.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19787,
+   "audio": 10.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.54092,
+   "audio": 50.52
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10766,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1791,
+   "audio": 10.2
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09241,
+   "audio": 4.16
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19032,
+   "audio": 9.92
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.58403,
+   "audio": 55.2
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09757,
+   "audio": 3.8
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.20403,
+   "audio": 11.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10267,
+   "audio": 4.16
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.21833,
+   "audio": 11.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.54261,
+   "audio": 49.76
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09781,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19754,
+   "audio": 11.76
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09704,
+   "audio": 4.12
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.17265,
+   "audio": 9.8
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.57382,
+   "audio": 51.52
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09619,
+   "audio": 4.04
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.21132,
+   "audio": 11.28
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.12091,
+   "audio": 4.64
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.1965,
+   "audio": 10.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.58122,
+   "audio": 52.24
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09177,
+   "audio": 3.84
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.18754,
+   "audio": 10.28
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09894,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.17623,
+   "audio": 9.92
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.56023,
+   "audio": 50.8
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.09737,
+   "audio": 3.84
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.20541,
+   "audio": 11.68
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.10122,
+   "audio": 4.36
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.19791,
+   "audio": 10.84
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cold",
+   "seconds": 0.57016,
+   "audio": 50.88
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08869,
+   "audio": 3.52
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18737,
+   "audio": 11.04
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09211,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17483,
+   "audio": 10.16
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.54931,
+   "audio": 51.76
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09431,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18404,
+   "audio": 10.92
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09299,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18433,
+   "audio": 10.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.57707,
+   "audio": 53.16
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.096,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19291,
+   "audio": 11.6
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.11183,
+   "audio": 4.88
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17831,
+   "audio": 10.84
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56146,
+   "audio": 51.04
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09049,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19334,
+   "audio": 11.36
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09894,
+   "audio": 4.2
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.16704,
+   "audio": 9.6
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.54495,
+   "audio": 51.4
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.0893,
+   "audio": 3.76
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17359,
+   "audio": 10.96
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.11007,
+   "audio": 5.6
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18991,
+   "audio": 11.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.5404,
+   "audio": 49.36
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08519,
+   "audio": 3.6
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.20277,
+   "audio": 11.08
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.10873,
+   "audio": 5.04
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.20404,
+   "audio": 11.04
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.59506,
+   "audio": 56.44
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09661,
+   "audio": 4.52
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19342,
+   "audio": 11.68
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.10132,
+   "audio": 4.44
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.22605,
+   "audio": 12.4
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.55665,
+   "audio": 53.68
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08799,
+   "audio": 3.92
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17957,
+   "audio": 11.04
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08516,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17351,
+   "audio": 9.84
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.5701,
+   "audio": 52.96
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09214,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18864,
+   "audio": 11.44
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08393,
+   "audio": 3.68
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.20232,
+   "audio": 11.72
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56687,
+   "audio": 53.04
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.0919,
+   "audio": 4.32
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19984,
+   "audio": 11.48
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08943,
+   "audio": 4.36
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.1807,
+   "audio": 10.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.54555,
+   "audio": 50.44
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09325,
+   "audio": 4.84
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.21283,
+   "audio": 12.72
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09967,
+   "audio": 4.72
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19185,
+   "audio": 10.48
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56923,
+   "audio": 53.56
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08691,
+   "audio": 3.28
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19151,
+   "audio": 10.84
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.0804,
+   "audio": 4.12
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.15988,
+   "audio": 9.24
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.55864,
+   "audio": 53.88
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09619,
+   "audio": 4.52
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19243,
+   "audio": 11.56
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.1019,
+   "audio": 4.92
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19067,
+   "audio": 10.84
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56278,
+   "audio": 54.8
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08374,
+   "audio": 3.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.20462,
+   "audio": 11.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09072,
+   "audio": 4.4
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18884,
+   "audio": 10.92
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.54978,
+   "audio": 53.32
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08516,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18935,
+   "audio": 11.24
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09388,
+   "audio": 4.88
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.16148,
+   "audio": 9.36
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56109,
+   "audio": 52.48
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.07795,
+   "audio": 3.68
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18257,
+   "audio": 11.0
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09847,
+   "audio": 5.2
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18358,
+   "audio": 10.52
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56027,
+   "audio": 53.44
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.07946,
+   "audio": 3.68
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.20395,
+   "audio": 11.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08758,
+   "audio": 3.88
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.15808,
+   "audio": 9.76
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.53177,
+   "audio": 49.36
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09346,
+   "audio": 4.24
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18679,
+   "audio": 10.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.08653,
+   "audio": 4.16
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.16535,
+   "audio": 9.48
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56078,
+   "audio": 51.32
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09363,
+   "audio": 3.96
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19667,
+   "audio": 10.88
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09143,
+   "audio": 3.88
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.17417,
+   "audio": 9.96
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.571,
+   "audio": 54.2
+  },
+  {
+   "id": "short_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09001,
+   "audio": 4.0
+  },
+  {
+   "id": "medium_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.19511,
+   "audio": 11.32
+  },
+  {
+   "id": "short_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.09618,
+   "audio": 4.44
+  },
+  {
+   "id": "medium_en",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.18555,
+   "audio": 10.6
+  },
+  {
+   "id": "long_zh",
+   "encoding": "opus",
+   "voice": "cached",
+   "seconds": 0.56429,
+   "audio": 52.08
+  }
+ ]
+}

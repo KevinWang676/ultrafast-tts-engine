@@ -88,7 +88,10 @@ characters. Control tokens work as [in upstream](https://github.com/QwenAudio/Co
 
 **Security.** By default, only programs on the same computer can reach the service. `COSYVOICE_HTTP_HOST=0.0.0.0` opens it
 for others; as it speaks plain HTTP, put a proxy with TLS in front of it then. It downloads whatever `prompt_audio_url`
-names, also from the internal network of its host, so give the key only to applications that you trust with that.
+names, also from the internal network of its host, so give the key only to applications that you trust with that. Only load
+model files that the installer has checked: PyTorch before 2.10 has
+[a flaw](https://github.com/advisories/GHSA-63cw-57p8-fm3p) that lets a manipulated file run code. Requests to the service
+cannot make use of it, because model files are only loaded at the start.
 
 ## Settings
 
@@ -178,8 +181,10 @@ so that with few clients the median depends on chance:
 | 16 | | | 26.5 (4.05 s) | 100 (1.12 s) | 115 (0.97 s) |
 | 32 | | | 28.8 (8.23 s) | 94 (2.25 s) | 110 (2.03 s) |
 
-The final version was measured once more, on another computer of the same type (`docs/results/again_*.json`). There, a
-single request took up to 14 % less time than in these tables, and many at a time made 10 to 24 % more speech per second.
+The final version was measured on two more computers of the same type. On the second one, a single request took up to 14 %
+less time than in these tables, and many at a time made 10 to 24 % more speech per second (`docs/results/again_*.json`). On
+the third one, with everything installed from GitHub, the engine was 28 to 53 times faster than upstream's default
+configuration on that computer (`docs/results/third_*.json`).
 
 The goal was a factor of 20. It is reached against upstream in its default configuration, and not against the two
 accelerated ones, in which the language model is fast already. A twentieth of their time for a short sentence would be 29 to
@@ -202,8 +207,8 @@ With the same input, every stage gives the same result as upstream's own code, u
 | Speech tokens of the voice prompt | all 4,554 identical, for 18 variants of two recordings | 3 to 9 differ, from run to run, when upstream computes them on the GPU |
 | Speaker embedding | cosine similarity 1 - 4 · 10⁻¹¹ or better | |
 | Language model, KL divergence of its predictions | 0.6 to 4 · 10⁻⁵ | 1.5 to 10 · 10⁻⁴ with bf16, which upstream uses with vLLM |
-| Mel spectrogram, relative error | 0.4 to 0.7 · 10⁻³, in the largest batches up to 1.6 · 10⁻³ | 3 to 6 · 10⁻³ in upstream's fp16 mode |
-| Waveform of the same spectrogram | 81 dB or better | 35 to 48 dB between two versions of upstream's libraries |
+| Mel spectrogram, relative error | 0.4 to 0.8 · 10⁻³; for 97 seconds in one piece up to 1.7 · 10⁻³ | 3 to 6 · 10⁻³ in upstream's fp16 mode; for 97 seconds 9 · 10⁻³ |
+| Waveform of the same spectrogram | 81 dB or better | 37 to 48 dB between two versions of upstream's libraries |
 
 Speech tokens are drawn at random, so no two clips are alike, in upstream as well. Whether they are equally good was judged
 by six other models: two speech recognisers, one that compares voices, and three that predict how natural people would find
@@ -296,8 +301,8 @@ One process, one GPU stream, no inference framework. The three networks run most
 **Flow decoder.** The same 10 steps, guidance and noise as upstream. The two branches of the guidance and all segments of a
 batch are packed back to back, almost without padding, in a memory layout that matches the matrix units of the GPU. Whatever
 depends only on the step is computed once at start-up. Matrix products are computed in fp16, in sums of 64 terms that are
-added up in fp32; what the layers pass on is in fp32. The relative error of the mel spectrogram is 0.4 to 0.7 · 10⁻³, and up
-to 1.6 · 10⁻³ in the largest batches.
+added up in fp32; what the layers pass on is in fp32. The relative error of the mel spectrogram is 0.4 to 0.8 · 10⁻³, and up
+to 1.7 · 10⁻³ if a single segment fills the largest batch.
 
 **Vocoder.** Own kernels for the convolutions and activations. The pitch predictor computes with pairs of 32-bit numbers,
 because the pitch is summed up over the whole segment, and its rounding errors with it. For the same mel spectrogram the
@@ -353,7 +358,7 @@ The same input gives the same distribution of speech. These are the exceptions:
 | `cv3/server.py`, `cv3/access.py`, `cv3/storage.py` | HTTP service; key and size limit; recordings by URL, stored results |
 | `cv3/encode.py` | WAV, MP3 and Opus |
 | `cv3/cuda.py`, `cv3/files.py` | compiling and launching kernels; files of the caches |
-| `tests/` | every stage against upstream's unmodified code; the service, the caches, the encoder |
+| `tests/` | every stage against upstream's unmodified code; the service, the caches, the encoder, the tables of the measurements |
 | `benchmarks/` | speed, quality, failures and robustness against upstream; how many tokens to guess; the fault described under "One stream" |
 | `training/` | makes the draft network and the rounding of the weights |
 | `docs/ACCEPTANCE.md` | limits, written before the first result, and what happened to them since |

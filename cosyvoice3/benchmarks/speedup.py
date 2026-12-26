@@ -19,7 +19,7 @@ NAMES = {
     "medium_zh": "Long sentence, Chinese",
     "medium_en": "Long sentence, English",
     "long_zh": "Paragraph, Chinese",
-    "": "40 sentences with 40 voices, mean",
+    "": "{} sentences of the quality evaluation, mean",
 }
 
 
@@ -33,10 +33,13 @@ def title(result: dict) -> str:
     return "Upstream, " + (" + ".join(parts) or "default")
 
 
-def summary(rows: list[dict], case: str) -> tuple[float, float, float]:
+def summary(rows: list[dict], case: str) -> tuple[float, float, float] | None:
     """seconds, seconds of audio, seconds per second of audio; medians of the repetitions of a benchmark sentence, or
-    with an empty name the mean of the jobs of the quality evaluation"""
+    with an empty name the mean of the jobs of the quality evaluation.  None if these have not been measured, which is
+    optional."""
     rows = [r for r in rows if (r["id"] == case if case else r["id"] not in workload.CASES)]
+    if not rows:
+        return None
     if case:
         seconds, audio = (statistics.median(r[k] for r in rows) for k in ("seconds", "audio"))
         return seconds, audio, statistics.median(r["seconds"] / r["audio"] for r in rows)
@@ -51,18 +54,21 @@ def table(head: list[str], rows: list[list[str]]) -> None:
 
 
 def latency(systems: list[dict], engine: dict, encoding: str) -> None:
-    rows = []
+    rows, more = [], {r["id"] for r in engine["latency"]} - {*workload.CASES}
     for case, name in NAMES.items():
         new, known = (
             summary([r for r in engine["latency"] if (r["encoding"], r["voice"]) == (encoding, voice)], case)
             for voice in ("cold", "cached")
         )
+        if not new:
+            continue
         cells = []
         for s in systems:
             extra = 1 if encoding == "opus" else 0
             theirs = summary([r | {"seconds": r["seconds"] + extra * r["opus"]} for r in s["latency"]], case)
-            cells.append(f"{theirs[0] * 1e3:,.0f} ms ({theirs[2] / new[2]:.1f}x)")
-        rows.append([f"{name}, {new[1]:.0f} s", *cells, f"{new[0] * 1e3:,.0f} ms", f"{known[0] * 1e3:,.0f} ms"])
+            cells.append(f"{theirs[0] * 1e3:,.0f} ms ({theirs[2] / new[2]:.1f}x)" if theirs else "")
+        label = f"{name.format(len(more))}, {new[1]:.0f} s"
+        rows.append([label, *cells, f"{new[0] * 1e3:,.0f} ms", f"{known[0] * 1e3:,.0f} ms"])
     print(f"\nTime per request, {encoding} (speed-up of the engine with a new voice)")
     table(["Text, length of the speech", *map(title, systems), "Engine, new voice", "Engine, known voice"], rows)
 

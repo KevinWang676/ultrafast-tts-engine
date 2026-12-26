@@ -1,0 +1,100 @@
+{
+ "vllm": false,
+ "trt": false,
+ "fp16": false,
+ "torch": "2.3.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "latency": [
+  {
+   "id": "short_zh",
+   "seconds": 2.53739,
+   "audio": 3.88,
+   "opus": 0.14331
+  },
+  {
+   "id": "medium_zh",
+   "seconds": 5.29497,
+   "audio": 10.44,
+   "opus": 0.25012
+  },
+  {
+   "id": "short_en",
+   "seconds": 3.39735,
+   "audio": 4.76,
+   "opus": 0.14731
+  },
+  {
+   "id": "medium_en",
+   "seconds": 6.91187,
+   "audio": 12.8,
+   "opus": 0.29193
+  },
+  {
+   "id": "long_zh",
+   "seconds": 27.03731,
+   "audio": 53.24,
+   "opus": 1.03162
+  },
+  {
+   "id": "short_zh",
+   "seconds": 2.35472,
+   "audio": 3.8,
+   "opus": 0.1264
+  },
+  {
+   "id": "medium_zh",
+   "seconds": 5.71194,
+   "audio": 10.72,
+   "opus": 0.251
+  },
+  {
+   "id": "short_en",
+   "seconds": 3.02887,
+   "audio": 4.52,
+   "opus": 0.13822
+  },
+  {
+   "id": "medium_en",
+   "seconds": 4.9977,
+   "audio": 9.84,
+   "opus": 0.24092
+  },
+  {
+   "id": "long_zh",
+   "seconds": 25.09881,
+   "audio": 49.8,
+   "opus": 0.96922
+  },
+  {
+   "id": "short_zh",
+   "seconds": 2.26755,
+   "audio": 3.6,
+   "opus": 0.12167
+  },
+  {
+   "id": "medium_zh",
+   "seconds": 5.16646,
+   "audio": 10.64,
+   "opus": 0.25198
+  },
+  {
+   "id": "short_en",
+   "seconds": 2.54328,
+   "audio": 3.96,
+   "opus": 0.12948
+  },
+  {
+   "id": "medium_en",
+   "seconds": 5.20041,
+   "audio": 10.72,
+   "opus": 0.25066
+  },
+  {
+   "id": "long_zh",
+   "seconds": 25.45018,
+   "audio": 51.76,
+   "opus": 1.01327
+  }
+ ],
+ "peak_memory_gib": 3.9454345703125
+}

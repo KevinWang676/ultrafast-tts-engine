@@ -1,5 +1,5 @@
 What the tests print about the agreement with upstream, checked out at commit 06becc8 and running in the same process.
-RTX 4090, driver 595.71, packages of constraints.txt.  All 254 tests passed, none was skipped.
+RTX 4090, driver 595.71, packages of constraints.txt.  All 257 tests passed, none was skipped.
 
 == Texts (tests/test_text.py): pieces and token ids; the second line is from a run with CV3_TEXTS=12000, which
 includes the texts of the first.
@@ -26,7 +26,7 @@ cross_lingual_prompt.wav     13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 
   quiet                      13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 6.9e-05)  speaker 1-cos 1.3e-12
   noisy                      13.75 s  tokens 343 wrong 0  mel max error 2.4e-07 (upstream's own 4.8e-06)  speaker 1-cos 8.7e-12
   repeated to 29.9 s         29.90 s  tokens 747 wrong 0  mel max error 4.8e-07 (upstream's own 6.3e-04)  speaker 1-cos 1.5e-12
-4554 tokens, 0 differ (upstream on CUDA: 9); mel vs exact formula 4.8e-07, vs upstream 1.8e-03, upstream vs exact 1.8e-03; speaker cosine >= 1.00000000
+4554 tokens, 0 differ (upstream on CUDA: 5); mel vs exact formula 4.8e-07, vs upstream 1.8e-03, upstream vs exact 1.8e-03; speaker cosine >= 1.00000000
 
 == Language model (tests/test_lm.py): KL divergence of its predictions from upstream's in fp32, with the 10-bit weights of
 assets/rounding.pt, and then rounded to the nearest integers.
@@ -60,94 +60,94 @@ KL divergence from fp32: engine 1.1e-05, bf16 2.0e-04
 38 cases, 192000 draws: chi2 721.6 on 744 dof, p=0.715, smallest 0.0361
 
 == Flow decoder (tests/test_flow.py): relative error (L2) of the mel spectrogram against upstream's in fp32, one segment at a
-time and in batches.
-short_zh   194 frames: engine 3.83e-04, upstream fp16 3.49e-03, upstream in its stock environment 1.18e-04
-medium_zh  592 frames: engine 4.18e-04, upstream fp16 4.39e-03, upstream in its stock environment 2.19e-04
-short_en   218 frames: engine 4.18e-04, upstream fp16 4.00e-03, upstream in its stock environment 7.64e-05
-medium_en  530 frames: engine 4.67e-04, upstream fp16 5.63e-03, upstream in its stock environment 7.90e-05
-long_zh    898 frames: engine 5.42e-04, upstream fp16 4.21e-03, upstream in its stock environment 9.70e-05
-long_zh    674 frames: engine 3.61e-04, upstream fp16 4.34e-03, upstream in its stock environment 7.41e-05
-long_zh    760 frames: engine 4.64e-04, upstream fp16 4.29e-03, upstream in its stock environment 9.39e-05
-long_zh    326 frames: engine 3.65e-04, upstream fp16 3.92e-03, upstream in its stock environment 6.21e-05
-short_zh  in a batch of 6: 4.17e-04
-medium_zh in a batch of 6: 4.81e-04
-short_en  in a batch of 6: 3.77e-04
-medium_en in a batch of 6: 4.61e-04
-long_zh   in a batch of 6: 7.32e-04
-long_zh   in a batch of 6: 3.76e-04
-long_zh   in a batch of 2: 4.38e-04
-long_zh   in a batch of 2: 4.06e-04
-4850 frames in a full batch: 1.64e-03 away from what they are alone
-56 frames in a full batch: 4.92e-04 away from what they are alone
+time and in batches, of which the last one is completely full.
+short_zh   194 frames: engine 3.56e-04, upstream fp16 3.49e-03, upstream in its stock environment 1.21e-04
+medium_zh  592 frames: engine 4.48e-04, upstream fp16 4.39e-03, upstream in its stock environment 2.14e-04
+short_en   218 frames: engine 3.80e-04, upstream fp16 3.99e-03, upstream in its stock environment 7.52e-05
+medium_en  530 frames: engine 4.82e-04, upstream fp16 5.63e-03, upstream in its stock environment 7.46e-05
+long_zh    898 frames: engine 7.24e-04, upstream fp16 4.21e-03, upstream in its stock environment 1.01e-04
+long_zh    674 frames: engine 4.12e-04, upstream fp16 4.34e-03, upstream in its stock environment 6.98e-05
+long_zh    760 frames: engine 4.88e-04, upstream fp16 4.29e-03, upstream in its stock environment 9.76e-05
+long_zh    326 frames: engine 3.97e-04, upstream fp16 3.92e-03, upstream in its stock environment 6.40e-05
+short_zh  in a batch of 6: 4.22e-04
+medium_zh in a batch of 6: 4.30e-04
+short_en  in a batch of 6: 3.86e-04
+medium_en in a batch of 6: 5.05e-04
+long_zh   in a batch of 6: 5.48e-04
+long_zh   in a batch of 6: 4.03e-04
+long_zh   in a batch of 2: 4.69e-04
+long_zh   in a batch of 2: 3.66e-04
+4850 frames in a full batch: engine 1.58e-03, upstream fp16 8.94e-03
+  56 frames in a full batch: engine 4.10e-04, upstream fp16 2.97e-03
 
 == Vocoder (tests/test_vocoder.py): signal-to-noise ratio against upstream's, for the same mel spectrogram, one segment at a
 time (without and with a CUDA graph), very long ones, and in padded batches; for comparison upstream in its own environment.
-short_zh   194 frames, graph=False: engine 95.7 dB, upstream in its stock environment 46.2 dB
-medium_zh  592 frames, graph=False: engine 92.1 dB, upstream in its stock environment 48.2 dB
-short_en   218 frames, graph=False: engine 94.7 dB, upstream in its stock environment 47.7 dB
-medium_en  530 frames, graph=False: engine 88.8 dB, upstream in its stock environment 43.4 dB
-long_zh    898 frames, graph=False: engine 89.7 dB, upstream in its stock environment 40.2 dB
-long_zh    674 frames, graph=False: engine 85.0 dB, upstream in its stock environment 38.0 dB
-long_zh    760 frames, graph=False: engine 89.6 dB, upstream in its stock environment 43.1 dB
-long_zh    326 frames, graph=False: engine 86.3 dB, upstream in its stock environment 35.0 dB
-short_zh   194 frames, graph=True: engine 95.7 dB, upstream in its stock environment 46.2 dB
-medium_zh  592 frames, graph=True: engine 92.1 dB, upstream in its stock environment 48.2 dB
-short_en   218 frames, graph=True: engine 94.7 dB, upstream in its stock environment 47.7 dB
-medium_en  530 frames, graph=True: engine 88.8 dB, upstream in its stock environment 43.4 dB
-long_zh    898 frames, graph=True: engine 89.7 dB, upstream in its stock environment 40.2 dB
-long_zh    674 frames, graph=True: engine 85.0 dB, upstream in its stock environment 38.0 dB
-long_zh    760 frames, graph=True: engine 89.6 dB, upstream in its stock environment 43.1 dB
-long_zh    326 frames, graph=True: engine 86.3 dB, upstream in its stock environment 35.0 dB
-long_zh   batch of 2, graph=False: 89.7 dB
-long_zh   batch of 2, graph=False: 89.6 dB
-long_zh   batch of 2, graph=False: 85.0 dB
-medium_zh batch of 2, graph=False: 92.1 dB
-medium_en batch of 2, graph=False: 88.8 dB
-long_zh   batch of 2, graph=False: 86.3 dB
-short_en  batch of 8, graph=False: 94.7 dB
-short_zh  batch of 8, graph=False: 95.7 dB
-long_zh   batch of 8, graph=False: 94.8 dB
-long_zh   batch of 8, graph=False: 94.5 dB
-long_zh   batch of 8, graph=False: 94.4 dB
-long_zh   batch of 8, graph=False: 93.7 dB
-medium_en batch of 8, graph=False: 81.6 dB
-short_en  batch of 8, graph=False: 97.3 dB
-medium_zh batch of 2, graph=False: 85.2 dB
-short_zh  batch of 2, graph=False: 97.6 dB
-long_zh   batch of 2, graph=True: 89.7 dB
-long_zh   batch of 2, graph=True: 89.6 dB
-long_zh   batch of 2, graph=True: 85.0 dB
-medium_zh batch of 2, graph=True: 92.1 dB
-medium_en batch of 2, graph=True: 88.8 dB
-long_zh   batch of 2, graph=True: 86.3 dB
-short_en  batch of 8, graph=True: 94.7 dB
-short_zh  batch of 8, graph=True: 95.7 dB
-long_zh   batch of 8, graph=True: 94.8 dB
-long_zh   batch of 8, graph=True: 94.5 dB
-long_zh   batch of 8, graph=True: 94.4 dB
-long_zh   batch of 8, graph=True: 93.7 dB
-medium_en batch of 8, graph=True: 81.6 dB
-short_en  batch of 8, graph=True: 97.3 dB
-medium_zh batch of 2, graph=True: 85.2 dB
-short_zh  batch of 2, graph=True: 97.6 dB
-2148 frames, without a graph: 94.2 dB
-4096 frames, without a graph: 93.5 dB
+short_zh   194 frames, graph=False: engine 90.8 dB, upstream in its stock environment 44.7 dB
+medium_zh  592 frames, graph=False: engine 95.6 dB, upstream in its stock environment 45.6 dB
+short_en   218 frames, graph=False: engine 85.7 dB, upstream in its stock environment 43.3 dB
+medium_en  530 frames, graph=False: engine 93.6 dB, upstream in its stock environment 47.7 dB
+long_zh    898 frames, graph=False: engine 90.4 dB, upstream in its stock environment 42.7 dB
+long_zh    674 frames, graph=False: engine 91.6 dB, upstream in its stock environment 41.9 dB
+long_zh    760 frames, graph=False: engine 92.7 dB, upstream in its stock environment 44.2 dB
+long_zh    326 frames, graph=False: engine 88.2 dB, upstream in its stock environment 37.0 dB
+short_zh   194 frames, graph=True: engine 90.8 dB, upstream in its stock environment 44.7 dB
+medium_zh  592 frames, graph=True: engine 95.6 dB, upstream in its stock environment 45.6 dB
+short_en   218 frames, graph=True: engine 85.7 dB, upstream in its stock environment 43.3 dB
+medium_en  530 frames, graph=True: engine 93.6 dB, upstream in its stock environment 47.7 dB
+long_zh    898 frames, graph=True: engine 90.4 dB, upstream in its stock environment 42.7 dB
+long_zh    674 frames, graph=True: engine 91.6 dB, upstream in its stock environment 41.9 dB
+long_zh    760 frames, graph=True: engine 92.7 dB, upstream in its stock environment 44.2 dB
+long_zh    326 frames, graph=True: engine 88.2 dB, upstream in its stock environment 37.0 dB
+long_zh   batch of 2, graph=False: 90.4 dB
+long_zh   batch of 2, graph=False: 92.7 dB
+long_zh   batch of 2, graph=False: 91.6 dB
+medium_zh batch of 2, graph=False: 95.6 dB
+medium_en batch of 2, graph=False: 93.6 dB
+long_zh   batch of 2, graph=False: 88.2 dB
+short_en  batch of 8, graph=False: 85.7 dB
+short_zh  batch of 8, graph=False: 90.8 dB
+long_zh   batch of 8, graph=False: 81.2 dB
+long_zh   batch of 8, graph=False: 96.0 dB
+long_zh   batch of 8, graph=False: 98.2 dB
+long_zh   batch of 8, graph=False: 99.8 dB
+medium_en batch of 8, graph=False: 86.1 dB
+short_en  batch of 8, graph=False: 92.2 dB
+medium_zh batch of 2, graph=False: 93.4 dB
+short_zh  batch of 2, graph=False: 95.9 dB
+long_zh   batch of 2, graph=True: 90.4 dB
+long_zh   batch of 2, graph=True: 92.7 dB
+long_zh   batch of 2, graph=True: 91.6 dB
+medium_zh batch of 2, graph=True: 95.6 dB
+medium_en batch of 2, graph=True: 93.6 dB
+long_zh   batch of 2, graph=True: 88.2 dB
+short_en  batch of 8, graph=True: 85.7 dB
+short_zh  batch of 8, graph=True: 90.8 dB
+long_zh   batch of 8, graph=True: 81.2 dB
+long_zh   batch of 8, graph=True: 96.0 dB
+long_zh   batch of 8, graph=True: 98.2 dB
+long_zh   batch of 8, graph=True: 99.8 dB
+medium_en batch of 8, graph=True: 86.1 dB
+short_en  batch of 8, graph=True: 92.2 dB
+medium_zh batch of 2, graph=True: 93.4 dB
+short_zh  batch of 2, graph=True: 95.9 dB
+2148 frames, without a graph: 94.4 dB
+4096 frames, without a graph: 94.2 dB
 
-== Both together (tests/test_waveform.py): the phase depends on the last bits of the pitch, therefore spectral distances; for
-comparison upstream with a mel spectrogram that is disturbed as much as the engine's, and in fp16.
-short_zh    3.9 s  STFT error: engine 0.087, upstream disturbed 0.096, upstream fp16 0.109;  log-mel distance: 0.210 / 0.264 / 0.335 dB
-medium_zh  11.8 s  STFT error: engine 0.104, upstream disturbed 0.116, upstream fp16 0.124;  log-mel distance: 0.363 / 0.428 / 0.436 dB
-short_en    4.4 s  STFT error: engine 0.251, upstream disturbed 0.188, upstream fp16 0.191;  log-mel distance: 0.336 / 0.287 / 0.375 dB
-medium_en  10.6 s  STFT error: engine 0.131, upstream disturbed 0.128, upstream fp16 0.145;  log-mel distance: 0.465 / 0.439 / 0.468 dB
-long_zh    18.0 s  STFT error: engine 0.115, upstream disturbed 0.099, upstream fp16 0.170;  log-mel distance: 0.293 / 0.260 / 0.385 dB
-long_zh    13.5 s  STFT error: engine 0.092, upstream disturbed 0.088, upstream fp16 0.115;  log-mel distance: 0.272 / 0.270 / 0.398 dB
-long_zh    15.2 s  STFT error: engine 0.153, upstream disturbed 0.118, upstream fp16 0.157;  log-mel distance: 0.412 / 0.284 / 0.407 dB
-long_zh     6.5 s  STFT error: engine 0.099, upstream disturbed 0.085, upstream fp16 0.117;  log-mel distance: 0.326 / 0.226 / 0.403 dB
-mean: 0.129 0.115 0.141 0.335 0.307 0.401
+== Both together (tests/test_waveform.py): the phase depends on the last bits of the pitch, therefore spectral distances,
+means of five runs; for comparison upstream with a mel spectrogram that is disturbed as much as the engine's, and in fp16.
+short_zh    3.9 s  STFT error: engine 0.080, upstream disturbed 0.087, upstream fp16 0.121;  log-mel distance: 0.201 / 0.242 / 0.361 dB
+medium_zh  11.8 s  STFT error: engine 0.108, upstream disturbed 0.119, upstream fp16 0.120;  log-mel distance: 0.389 / 0.441 / 0.430 dB
+short_en    4.4 s  STFT error: engine 0.175, upstream disturbed 0.176, upstream fp16 0.186;  log-mel distance: 0.318 / 0.312 / 0.371 dB
+medium_en  10.6 s  STFT error: engine 0.142, upstream disturbed 0.126, upstream fp16 0.141;  log-mel distance: 0.435 / 0.399 / 0.457 dB
+long_zh    18.0 s  STFT error: engine 0.121, upstream disturbed 0.122, upstream fp16 0.128;  log-mel distance: 0.304 / 0.328 / 0.368 dB
+long_zh    13.5 s  STFT error: engine 0.111, upstream disturbed 0.110, upstream fp16 0.122;  log-mel distance: 0.317 / 0.315 / 0.378 dB
+long_zh    15.2 s  STFT error: engine 0.123, upstream disturbed 0.145, upstream fp16 0.136;  log-mel distance: 0.297 / 0.402 / 0.362 dB
+long_zh     6.5 s  STFT error: engine 0.101, upstream disturbed 0.091, upstream fp16 0.135;  log-mel distance: 0.306 / 0.281 / 0.467 dB
+mean: 0.120 0.122 0.136 0.321 0.340 0.399
 
 == Opus in pieces on several cores against one piece (tests/test_encode.py): noise at the joints.
 quiet joints: 386, noise next to them against sequential: mean +0.07 dB, median +0.03, 95 % +0.62, max +3.43
 loud  joints: 386, noise next to them against sequential: mean +0.50 dB, median +0.38, 95 % +1.70, max +12.32
 
 == Requests in a batch against the same ones alone (tests/test_engine.py).
-log-mel distance, batched against alone: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.06 0.09 0.14 0.32 dB
+log-mel distance, batched against alone: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.04 0.05 0.06 0.09 0.24 0.29 0.33 0.33 dB

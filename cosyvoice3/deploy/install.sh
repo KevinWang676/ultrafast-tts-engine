@@ -73,7 +73,15 @@ while read -r sum file; do
 done <deploy/SHA256SUMS.model
 
 echo "installing the Python packages; the first time that is a download of 4.2 GB, without any output"
-.venv/bin/python -m pip install --disable-pip-version-check -q -r requirements.txt -c constraints.txt
+for attempt in 1 2 3 4 5; do
+    status=0
+    .venv/bin/python -m pip install --disable-pip-version-check --timeout 60 -q -r requirements.txt -c constraints.txt ||
+        status=$?
+    [ $status != 0 ] || break
+    # 2 is an error that pip does not expect, such as a download that breaks off.  Its cache keeps the complete ones.
+    { [ $status = 2 ] && [ $attempt -lt 5 ]; } || fail "cannot install the Python packages.  Try again to continue."
+    echo "attempt $attempt of 5 failed; the next one only downloads what is still missing"
+done
 .venv/bin/python - <<'PY'
 import torch
 

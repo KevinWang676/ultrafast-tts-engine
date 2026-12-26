@@ -35,13 +35,14 @@ def main(jobs_path: str, upstream: str, engine: str, *scores: str) -> None:
     both, rng = [j for j in jobs if j in a and j in b], np.random.default_rng(0)
     groups = {"all": both} | {lang: [j for j in both if jobs[j]["lang"] == lang] for lang in ("zh", "en")}
     groups |= {
-        f"{m}, {lang}, {k}": g
+        f"{m}, {lang}, {k}": [j for j in both if (jobs[j]["mode"], jobs[j]["lang"], jobs[j]["kind"]) == (m, lang, k)]
         for m in ("zero_shot", "instruct", "cross_lingual")
         for lang in ("zh", "en")
         for k in ("short", "sentence", "long")
-        if (g := [j for j in both if (jobs[j]["mode"], jobs[j]["lang"], jobs[j]["kind"]) == (m, lang, k)])
     }
     for title, ids in groups.items():
+        if not ids:
+            continue
         print(f"\n{title}: {len(ids)} jobs")
 
         def get(t, k, ids=ids):

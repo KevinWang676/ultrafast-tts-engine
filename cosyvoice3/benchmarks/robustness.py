@@ -255,7 +255,7 @@ def overload() -> None:
         "overload",
         len(served) >= room and len(served) + len(refused) == len(rows) and max(refused, default=0) < 2,
         f"{len(rows)} requests for {len(LONG['text'])} characters at once, room for {room}: {len(served)} served "
-        f"within {max(served):.1f} s, {len(refused)} refused within {max(refused, default=0):.2f} s",
+        f"within {max(served, default=0):.1f} s, {len(refused)} refused within {max(refused, default=0):.2f} s",
     )
 
 
@@ -355,7 +355,8 @@ def soak() -> None:
         times[3] < 1.3 * max(times[:2]),
         ", ".join(f"{t * 1e3:.0f} ms" for t in times),
     )
-    for name, slack in {"GPU memory, MiB": 256, "memory, MiB": 128, "threads": 2, "handles": 16}.items():
+    # The thread pools of the service start another thread when all they have are busy, which can happen late.
+    for name, slack in {"GPU memory, MiB": 256, "memory, MiB": 128, "threads": 8, "handles": 16}.items():
         if name in levels[0][2]:
             values = [quarter(i, lambda v, name=name: v[2][name]) for i in range(4)]
             check(

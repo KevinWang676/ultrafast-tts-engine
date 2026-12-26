@@ -229,3 +229,18 @@ The engine was made for an application that used upstream's model server behind 
     and the engine differs by +0.005 ± 0.006 percentage points. For 99 ordinary texts, every seventh of the evaluation, it
     is 0.17 % and -0.001 ± 0.002. The other two failures were measured for these texts as well: 1.59 % have no end, and the
     engine differs by -0.070 ± 0.031; 0.84 % are mute, with a difference of -0.011 ± 0.017 (`results/failures.txt`).
+* 2026-12-26 06:15 UTC, sections 1, 4 and 5, after publication. No limit was changed.
+  - The published version was installed from GitHub on a third computer with an RTX 4090. All tests passed there, and
+    upstream's default configuration took 28 to 53 times as long as the engine (`results/third_*.json`).
+  - Two tests depended on chance. They passed on all computers so far, but upstream makes their inputs on the computer at
+    hand, and other last digits lead to other rounding errors. The test of a completely full batch of the flow decoder
+    compared it with the same segments computed alone, so that the errors of both added up: to 1.6 to 2.4e-3 for 33 inputs
+    that differ by 1e-6. Now it compares with upstream, as section 1 demands. The error is 1.3 to 1.7e-3 there, and that of
+    upstream's fp16 mode 9e-3. The test of both stages together compares waveforms, whose phase depends on these errors.
+    According to 12 runs with such inputs, the engine would have been further from upstream than its fp16 mode on about 3 %
+    of all computers, although it is closer on average. Now the mean of five runs counts.
+  - `benchmarks/robustness.py` found three more threads at the end of its run there, and allowed for two. They belonged to
+    the thread pools of the service, which start a thread when all others are busy; now it allows for eight. NumPy had
+    started 63 more, to no use, because the variable `OMP_NUM_THREADS` was not set as in the measurements before.
+    `deploy/run.sh` sets it now. Speed and throughput are the same with and without it.
+  - `results/equivalence.txt` is now from that computer, with the corrected tests.
