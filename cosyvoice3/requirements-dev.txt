@@ -1,0 +1,10 @@
+# Additionally for the tests and benchmarks.  The comparison with upstream needs its checkout and dependencies as well,
+# see tests/conftest.py.
+-r requirements.txt
+pytest==9.2.0
+ruff==0.14.6
+requests==2.34.2
+torchaudio==2.9.1
+onnxruntime-gpu==1.22.0
+transformers==4.57.1
+wetext==0.0.4

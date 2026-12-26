@@ -1,0 +1,29 @@
+CosyVoice 3 inference engine
+
+This directory contains work derived from the following projects.
+
+CosyVoice (https://github.com/QwenAudio/CosyVoice), Apache License 2.0
+Copyright (c) 2024-2025 Alibaba Inc
+    The computations, the text front end (cv3/text.py), the way prompts are put together (cv3/engine.py) and the list of
+    control tokens (cv3/special_tokens.txt) follow its code.
+
+Fun-CosyVoice3-0.5B-2512 (https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512), Apache License 2.0
+    The model itself is not part of this directory.  assets/draft.pt was trained on speech tokens generated with it;
+    assets/rounding.pt says for each of its language model's weights whether the engine rounds it up or down.
+
+WeTextProcessing (https://github.com/wenet-e2e/WeTextProcessing), Apache License 2.0
+Copyright (c) 2022-2024 Zhendong Peng, Xingchen Song, WeNet Community
+Copyright (c) 2021-2022 NVIDIA CORPORATION & AFFILIATES (English grammars)
+wetext (https://github.com/pengzhendong/wetext), Apache License 2.0
+Copyright (c) 2022-2024 Zhendong Peng
+    assets/grammars has the grammars of WeTextProcessing, unchanged, as distributed with wetext.  cv3/normalize.py
+    applies them like wetext.
+
+FLEURS (https://huggingface.co/datasets/google/fleurs), Creative Commons Attribution 4.0
+    Its recordings were the voices, and part of its sentences the texts, for the speech tokens on which assets/draft.pt
+    was trained and with which assets/rounding.pt was made.  The other sentences are from Wikipedia, WMT24 and OPUS.
+    None of the recordings and sentences are part of this directory.
+
+Formulas were reimplemented, without copying code, from torchaudio (BSD 2-Clause License: resampling, Kaldi filter
+banks), Whisper (MIT License: mel spectrogram), librosa (ISC License: mel filters), Matcha-TTS (MIT License: mel
+spectrogram) and GPTQ (Apache License 2.0: rounding of weights).

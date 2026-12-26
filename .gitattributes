@@ -1,0 +1,2 @@
+# Scripts and checksums have to keep their line endings, also when they are checked out under Windows for use in WSL.
+* text=auto eol=lf

@@ -1,0 +1,153 @@
+What the tests print about the agreement with upstream, checked out at commit 06becc8 and running in the same process.
+RTX 4090, driver 595.71, packages of constraints.txt.  All 254 tests passed, none was skipped.
+
+== Texts (tests/test_text.py): pieces and token ids; the second line is from a run with CV3_TEXTS=12000, which
+includes the texts of the first.
+1259 texts identical (21 of them beyond the engine's limit), 5 rejected by upstream
+12034 texts identical (132 of them beyond the engine's limit), 30 rejected by upstream
+
+== Recordings (tests/test_prompt.py), two of them in different forms: speech tokens; greatest error of the mel spectrogram
+against the exact formula in fp64; speaker embedding.
+zero_shot_prompt.wav          3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 2.1e-05)  speaker 1-cos 6.4e-12
+  at 16000 Hz                 3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 1.1e-03)  speaker 1-cos 1.5e-11
+  at 22050 Hz                 3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 3.8e-05)  speaker 1-cos 6.9e-12
+  at 44100 Hz                 3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 4.8e-05)  speaker 1-cos 1.4e-11
+  at 48000 Hz                 3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 3.3e-05)  speaker 1-cos 6.7e-12
+  first 1.03 s                1.03 s  tokens  25 wrong 0  mel max error 4.8e-07 (upstream's own 1.5e-05)  speaker 1-cos 1.1e-11
+  quiet                       3.48 s  tokens  87 wrong 0  mel max error 4.8e-07 (upstream's own 2.0e-05)  speaker 1-cos 4.9e-12
+  noisy                       3.48 s  tokens  87 wrong 0  mel max error 2.4e-07 (upstream's own 2.9e-06)  speaker 1-cos 3.7e-11
+  repeated to 29.9 s         29.90 s  tokens 747 wrong 0  mel max error 4.8e-07 (upstream's own 2.1e-05)  speaker 1-cos 7.0e-12
+cross_lingual_prompt.wav     13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 4.9e-04)  speaker 1-cos 2.0e-12
+  at 16000 Hz                13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 1.8e-03)  speaker 1-cos 1.8e-12
+  at 24000 Hz                13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 4.6e-04)  speaker 1-cos 1.8e-12
+  at 44100 Hz                13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 6.3e-04)  speaker 1-cos 1.3e-12
+  at 48000 Hz                13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 1.1e-03)  speaker 1-cos 1.7e-12
+  first 1.03 s                1.03 s  tokens  25 wrong 0  mel max error 4.7e-07 (upstream's own 1.2e-04)  speaker 1-cos 5.4e-12
+  quiet                      13.75 s  tokens 343 wrong 0  mel max error 4.8e-07 (upstream's own 6.9e-05)  speaker 1-cos 1.3e-12
+  noisy                      13.75 s  tokens 343 wrong 0  mel max error 2.4e-07 (upstream's own 4.8e-06)  speaker 1-cos 8.7e-12
+  repeated to 29.9 s         29.90 s  tokens 747 wrong 0  mel max error 4.8e-07 (upstream's own 6.3e-04)  speaker 1-cos 1.5e-12
+4554 tokens, 0 differ (upstream on CUDA: 9); mel vs exact formula 4.8e-07, vs upstream 1.8e-03, upstream vs exact 1.8e-03; speaker cosine >= 1.00000000
+
+== Language model (tests/test_lm.py): KL divergence of its predictions from upstream's in fp32, with the 10-bit weights of
+assets/rounding.pt, and then rounded to the nearest integers.
+short_zh: steps=98 KL mean=8.21e-06 max=5.15e-05 argmax agree=1.0000
+medium_zh: steps=303 KL mean=8.29e-06 max=4.50e-05 argmax agree=0.9967
+short_en: steps=110 KL mean=8.84e-06 max=4.39e-05 argmax agree=1.0000
+medium_en: steps=266 KL mean=1.04e-05 max=1.60e-04 argmax agree=0.9962
+long_zh: steps=456 KL mean=9.92e-06 max=1.05e-04 argmax agree=0.9956
+short_zh: steps=98 KL mean=3.18e-05 max=1.10e-04 argmax agree=1.0000
+medium_zh: steps=303 KL mean=3.26e-05 max=2.02e-04 argmax agree=0.9967
+short_en: steps=110 KL mean=4.19e-05 max=1.81e-04 argmax agree=0.9909
+medium_en: steps=266 KL mean=4.09e-05 max=1.68e-04 argmax agree=0.9812
+long_zh: steps=456 KL mean=3.44e-05 max=1.32e-04 argmax agree=0.9934
+19.5% of the weights do not take the nearest integer, in one matrix 25.0%
+
+== The language model in PyTorch and fp32 that the training and benchmarks/failures.py use (training/teacher.py): KL
+divergence from upstream's own code (tests/test_training.py).
+short_zh: KL divergence from upstream's own code 2.7e-12
+medium_zh: KL divergence from upstream's own code 2.9e-12
+short_en: KL divergence from upstream's own code 2.9e-12
+medium_en: KL divergence from upstream's own code 2.2e-12
+long_zh: KL divergence from upstream's own code 1.1e-11
+one position at a time: log-probabilities differ by 2.7e-05 at the most
+
+== Language model (tests/test_training.py): KL divergence for requests without a speech prompt, from the model in fp32 above;
+cross-lingual ones first, then those with an instruction; for comparison the same model in bf16.
+KL divergence from fp32: engine 6.3e-06, bf16 1.5e-04
+KL divergence from fp32: engine 1.1e-05, bf16 2.0e-04
+
+== Sampling on the GPU against the exact law of upstream (tests/test_sampler.py).
+38 cases, 192000 draws: chi2 721.6 on 744 dof, p=0.715, smallest 0.0361
+
+== Flow decoder (tests/test_flow.py): relative error (L2) of the mel spectrogram against upstream's in fp32, one segment at a
+time and in batches.
+short_zh   194 frames: engine 3.83e-04, upstream fp16 3.49e-03, upstream in its stock environment 1.18e-04
+medium_zh  592 frames: engine 4.18e-04, upstream fp16 4.39e-03, upstream in its stock environment 2.19e-04
+short_en   218 frames: engine 4.18e-04, upstream fp16 4.00e-03, upstream in its stock environment 7.64e-05
+medium_en  530 frames: engine 4.67e-04, upstream fp16 5.63e-03, upstream in its stock environment 7.90e-05
+long_zh    898 frames: engine 5.42e-04, upstream fp16 4.21e-03, upstream in its stock environment 9.70e-05
+long_zh    674 frames: engine 3.61e-04, upstream fp16 4.34e-03, upstream in its stock environment 7.41e-05
+long_zh    760 frames: engine 4.64e-04, upstream fp16 4.29e-03, upstream in its stock environment 9.39e-05
+long_zh    326 frames: engine 3.65e-04, upstream fp16 3.92e-03, upstream in its stock environment 6.21e-05
+short_zh  in a batch of 6: 4.17e-04
+medium_zh in a batch of 6: 4.81e-04
+short_en  in a batch of 6: 3.77e-04
+medium_en in a batch of 6: 4.61e-04
+long_zh   in a batch of 6: 7.32e-04
+long_zh   in a batch of 6: 3.76e-04
+long_zh   in a batch of 2: 4.38e-04
+long_zh   in a batch of 2: 4.06e-04
+4850 frames in a full batch: 1.64e-03 away from what they are alone
+56 frames in a full batch: 4.92e-04 away from what they are alone
+
+== Vocoder (tests/test_vocoder.py): signal-to-noise ratio against upstream's, for the same mel spectrogram, one segment at a
+time (without and with a CUDA graph), very long ones, and in padded batches; for comparison upstream in its own environment.
+short_zh   194 frames, graph=False: engine 95.7 dB, upstream in its stock environment 46.2 dB
+medium_zh  592 frames, graph=False: engine 92.1 dB, upstream in its stock environment 48.2 dB
+short_en   218 frames, graph=False: engine 94.7 dB, upstream in its stock environment 47.7 dB
+medium_en  530 frames, graph=False: engine 88.8 dB, upstream in its stock environment 43.4 dB
+long_zh    898 frames, graph=False: engine 89.7 dB, upstream in its stock environment 40.2 dB
+long_zh    674 frames, graph=False: engine 85.0 dB, upstream in its stock environment 38.0 dB
+long_zh    760 frames, graph=False: engine 89.6 dB, upstream in its stock environment 43.1 dB
+long_zh    326 frames, graph=False: engine 86.3 dB, upstream in its stock environment 35.0 dB
+short_zh   194 frames, graph=True: engine 95.7 dB, upstream in its stock environment 46.2 dB
+medium_zh  592 frames, graph=True: engine 92.1 dB, upstream in its stock environment 48.2 dB
+short_en   218 frames, graph=True: engine 94.7 dB, upstream in its stock environment 47.7 dB
+medium_en  530 frames, graph=True: engine 88.8 dB, upstream in its stock environment 43.4 dB
+long_zh    898 frames, graph=True: engine 89.7 dB, upstream in its stock environment 40.2 dB
+long_zh    674 frames, graph=True: engine 85.0 dB, upstream in its stock environment 38.0 dB
+long_zh    760 frames, graph=True: engine 89.6 dB, upstream in its stock environment 43.1 dB
+long_zh    326 frames, graph=True: engine 86.3 dB, upstream in its stock environment 35.0 dB
+long_zh   batch of 2, graph=False: 89.7 dB
+long_zh   batch of 2, graph=False: 89.6 dB
+long_zh   batch of 2, graph=False: 85.0 dB
+medium_zh batch of 2, graph=False: 92.1 dB
+medium_en batch of 2, graph=False: 88.8 dB
+long_zh   batch of 2, graph=False: 86.3 dB
+short_en  batch of 8, graph=False: 94.7 dB
+short_zh  batch of 8, graph=False: 95.7 dB
+long_zh   batch of 8, graph=False: 94.8 dB
+long_zh   batch of 8, graph=False: 94.5 dB
+long_zh   batch of 8, graph=False: 94.4 dB
+long_zh   batch of 8, graph=False: 93.7 dB
+medium_en batch of 8, graph=False: 81.6 dB
+short_en  batch of 8, graph=False: 97.3 dB
+medium_zh batch of 2, graph=False: 85.2 dB
+short_zh  batch of 2, graph=False: 97.6 dB
+long_zh   batch of 2, graph=True: 89.7 dB
+long_zh   batch of 2, graph=True: 89.6 dB
+long_zh   batch of 2, graph=True: 85.0 dB
+medium_zh batch of 2, graph=True: 92.1 dB
+medium_en batch of 2, graph=True: 88.8 dB
+long_zh   batch of 2, graph=True: 86.3 dB
+short_en  batch of 8, graph=True: 94.7 dB
+short_zh  batch of 8, graph=True: 95.7 dB
+long_zh   batch of 8, graph=True: 94.8 dB
+long_zh   batch of 8, graph=True: 94.5 dB
+long_zh   batch of 8, graph=True: 94.4 dB
+long_zh   batch of 8, graph=True: 93.7 dB
+medium_en batch of 8, graph=True: 81.6 dB
+short_en  batch of 8, graph=True: 97.3 dB
+medium_zh batch of 2, graph=True: 85.2 dB
+short_zh  batch of 2, graph=True: 97.6 dB
+2148 frames, without a graph: 94.2 dB
+4096 frames, without a graph: 93.5 dB
+
+== Both together (tests/test_waveform.py): the phase depends on the last bits of the pitch, therefore spectral distances; for
+comparison upstream with a mel spectrogram that is disturbed as much as the engine's, and in fp16.
+short_zh    3.9 s  STFT error: engine 0.087, upstream disturbed 0.096, upstream fp16 0.109;  log-mel distance: 0.210 / 0.264 / 0.335 dB
+medium_zh  11.8 s  STFT error: engine 0.104, upstream disturbed 0.116, upstream fp16 0.124;  log-mel distance: 0.363 / 0.428 / 0.436 dB
+short_en    4.4 s  STFT error: engine 0.251, upstream disturbed 0.188, upstream fp16 0.191;  log-mel distance: 0.336 / 0.287 / 0.375 dB
+medium_en  10.6 s  STFT error: engine 0.131, upstream disturbed 0.128, upstream fp16 0.145;  log-mel distance: 0.465 / 0.439 / 0.468 dB
+long_zh    18.0 s  STFT error: engine 0.115, upstream disturbed 0.099, upstream fp16 0.170;  log-mel distance: 0.293 / 0.260 / 0.385 dB
+long_zh    13.5 s  STFT error: engine 0.092, upstream disturbed 0.088, upstream fp16 0.115;  log-mel distance: 0.272 / 0.270 / 0.398 dB
+long_zh    15.2 s  STFT error: engine 0.153, upstream disturbed 0.118, upstream fp16 0.157;  log-mel distance: 0.412 / 0.284 / 0.407 dB
+long_zh     6.5 s  STFT error: engine 0.099, upstream disturbed 0.085, upstream fp16 0.117;  log-mel distance: 0.326 / 0.226 / 0.403 dB
+mean: 0.129 0.115 0.141 0.335 0.307 0.401
+
+== Opus in pieces on several cores against one piece (tests/test_encode.py): noise at the joints.
+quiet joints: 386, noise next to them against sequential: mean +0.07 dB, median +0.03, 95 % +0.62, max +3.43
+loud  joints: 386, noise next to them against sequential: mean +0.50 dB, median +0.38, 95 % +1.70, max +12.32
+
+== Requests in a batch against the same ones alone (tests/test_engine.py).
+log-mel distance, batched against alone: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.06 0.09 0.14 0.32 dB

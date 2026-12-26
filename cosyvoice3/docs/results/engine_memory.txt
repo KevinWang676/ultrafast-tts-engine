@@ -1,0 +1,20 @@
+first start, without compiled kernels: the service answers after 30.1 s
+second start: the service answers after 15.4 s
+third start: the service answers after 15.4 s
+after the start: card 6436 MiB, cosyvoice_gpu_reserved_bytes 5146 MiB; RAM 3792 MiB, of which 1864 are not files; helper processes 53 53 34 MiB
+after the latency test: card 6508 MiB, cosyvoice_gpu_reserved_bytes 5218 MiB; RAM 3904 MiB, of which 1918 are not files; helper processes 53 53 34 MiB
+after the load test: card 6508 MiB, cosyvoice_gpu_reserved_bytes 5218 MiB; RAM 3984 MiB, of which 1994 are not files; helper processes 53 53 34 MiB
+16 requests at once, each of 800 to 1760 characters without punctuation, at speed 0.25 or 0.5: status [200], 159 minutes of speech
+cosyvoice_gpu_reserved_bytes: 5218 MiB before, at most 7170 MiB meanwhile, 7170 MiB right afterwards, 5150 MiB ten seconds later
+after these requests: card 6452 MiB, cosyvoice_gpu_reserved_bytes 5150 MiB; RAM 4310 MiB, of which 2288 are not files; helper processes 53 53 34 MiB
+ten seconds after the robustness test: card 6490 MiB, cosyvoice_gpu_reserved_bytes 5164 MiB; RAM 4635 MiB, of which 2497 are not files; helper processes 53 53 34 MiB
+ten seconds after the test next to two other processes: card 6490 MiB, cosyvoice_gpu_reserved_bytes 5164 MiB; RAM 4635 MiB, of which 2497 are not files; helper processes 53 53 34 MiB
+
+The same on a card on which another process leaves exactly 10 GB; the memory that the service takes from the card:
+after the start: 6423 MiB, at most 7199 MiB until then
+16 requests at once, each of 800 to 1760 characters without punctuation, at speed 0.25 or 0.5: status [200], 158 minutes of speech
+cosyvoice_gpu_reserved_bytes: 5146 MiB before, at most 7148 MiB meanwhile, 7148 MiB right afterwards, 5122 MiB ten seconds later
+the same again: status [200], 154 minutes of speech
+cosyvoice_gpu_reserved_bytes: 5122 MiB before, at most 7144 MiB meanwhile, 7144 MiB right afterwards, 5122 MiB ten seconds later
+after these requests: 6411 MiB, at most 8437 MiB until then
+16 clients with ordinary requests: 117.1 x real time, 15.3 requests/s, median time 889 ms; no warning and no error in the log

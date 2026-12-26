@@ -1,0 +1,11 @@
+2 other processes keep the GPU busy
+       bad: zero_shot-zh-short-0241 as opus at speed 1: 1.4 s, highest sample 0.0006, in the recording 0.0692
+       bad: zero_shot-zh-short-0270 as mp3 at speed 1: 1.5 s, highest sample 0.0005, in the recording 0.0757
+ok     soak: 1380 s, 12 clients, 11.5 hours of speech; 366 x hung up, 188 x same request twice, 3763 x speech (2 BAD), 155 x broken recording; segments that the engine has given up: 2
+ok     latency under this load, by quarter: 2343 ms, 2124 ms, 2188 ms, 2037 ms
+ok     GPU memory, MiB, by quarter: 7174, 7178, 7178, 7178; highest 7180
+ok     memory, MiB, by quarter: 2107, 2190, 2239, 2254; highest 2260
+ok     threads, by quarter: 34, 34, 34, 34; highest 34
+ok     handles, by quarter: 75, 75, 75, 75; highest 81
+ok     soak, afterwards: idle after 0.00 s, short request 267 ms (before: 266 ms)
+all checks passed

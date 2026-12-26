@@ -1,0 +1,138 @@
+== benchmarks/failures.py, 22 texts on which the model fails often
+zero_shot-en-sentence-0375: no end 23.4 %, engine -0.28 ± 0.91; mute 17.2 %, engine +0.23 ± 0.81; early end 0.59 %, engine -0.008 ± 0.019; any (0) 100 %, engine +0.83 ± 2.4
+zero_shot-en-sentence-0425: no end 2.08 %, engine -0.27 ± 0.51; mute 0.521 %, engine -0.071 ± 0.046; early end 0.0677 %, engine -0.009 ± 0.0059; any (0) 100 %, engine -1.3 ± 3.4
+zero_shot-en-sentence-0475: no end 11.5 %, engine -1.5 ± 0.98; mute 11.5 %, engine -0.42 ± 0.6; early end 0.566 %, engine +0.011 ± 0.032; any (0) 100 %, engine -1.1 ± 3
+zero_shot-en-sentence-0429: no end 2.08 %, engine -0.017 ± 0.064; mute 0.521 %, engine +0.0018 ± 0.0018; early end 0.0181 %, engine -0.00013 ± 0.0003; any (0) 100 %, engine +5 ± 3.1
+zero_shot-en-sentence-0377: no end 0.521 %, engine +0.52 ± 0.52; mute 0.521 %, engine -0.00034 ± 0.00034; early end 0.00611 %, engine -4.3e-05 ± 2.7e-05; any (0) 100 %, engine -6.3 ± 3.1
+zero_shot-en-sentence-0402: no end 17.7 %, engine -0.41 ± 0.95; mute 7.29 %, engine +0.64 ± 0.38; early end 0.264 %, engine -0.027 ± 0.012; any (0) 100 %, engine +1 ± 3.1
+zero_shot-en-sentence-0552: no end 1.04 %, engine +0.29 ± 0.57; mute 2.6 %, engine -0.077 ± 0.092; early end 0.0316 %, engine -0.00039 ± 0.0033; any (0) 100 %, engine -1.8 ± 3.4
+zero_shot-en-sentence-0512: no end 2.6 %, engine -0.47 ± 0.5; mute 3.12 %, engine -0.14 ± 0.2; early end 0.0439 %, engine -0.0043 ± 0.0023; any (0) 100 %, engine +3.6 ± 3.2
+zero_shot-en-sentence-0562: no end 0 %, engine +0 ± 0; mute 1.04 %, engine -0.057 ± 0.034; early end 0.0907 %, engine +0.024 ± 0.023; any (0) 100 %, engine +4.8 ± 4.2
+zero_shot-en-sentence-0397: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00736 %, engine +0.0021 ± 0.0021; any (0) 100 %, engine +1.3 ± 2.5
+zero_shot-en-sentence-0431: no end 2.08 %, engine -0.23 ± 0.18; mute 1.04 %, engine -0.18 ± 0.17; early end 0.0944 %, engine -0.0053 ± 0.0051; any (0) 100 %, engine +5.1 ± 3.3
+zero_shot-en-sentence-0581: no end 2.08 %, engine +0.51 ± 0.58; mute 1.04 %, engine -0.038 ± 0.073; early end 0.0477 %, engine -0.0034 ± 0.0031; any (0) 100 %, engine +2.7 ± 3
+zero_shot-en-sentence-0434: no end 0 %, engine +0 ± 0; mute 1.56 %, engine -0.4 ± 0.33; early end 0.085 %, engine +0.0031 ± 0.0086; any (0) 100 %, engine +0.58 ± 3.9
+zero_shot-en-sentence-0534: no end 6.77 %, engine -0.13 ± 0.4; mute 9.9 %, engine -0.46 ± 0.46; early end 0.228 %, engine -0.007 ± 0.0084; any (0) 100 %, engine +1.1 ± 2.7
+zero_shot-en-short-0615: no end 39.1 %, engine -0.92 ± 0.89; mute 28.1 %, engine -0.69 ± 0.61; early end 1.43 %, engine -0.012 ± 0.028; any (0) 100 %, engine -1.9 ± 1.4
+zero_shot-en-short-0619: no end 13 %, engine -0.35 ± 0.31; mute 8.85 %, engine -0.34 ± 0.27; early end 0.151 %, engine -0.0016 ± 0.0052; any (0) 100 %, engine +1.9 ± 1.8
+zero_shot-en-short-0602: no end 32.8 %, engine +0.94 ± 0.49; mute 24 %, engine +1 ± 0.46; early end 0.88 %, engine +0.014 ± 0.012; any (0) 100 %, engine +0.33 ± 1.7
+zero_shot-en-short-0620: no end 58.9 %, engine +0.31 ± 0.56; mute 37.5 %, engine +0.58 ± 0.52; early end 4.93 %, engine +0.028 ± 0.043; any (0) 100 %, engine +1.6 ± 1.1
+zero_shot-en-short-0604: no end 6.25 %, engine -0.051 ± 0.042; mute 3.12 %, engine +0.024 ± 0.018; early end 0.019 %, engine +0.00059 ± 0.00098; any (0) 100 %, engine -1.3 ± 1.8
+zero_shot-en-short-0621: no end 27.1 %, engine +0.8 ± 0.94; mute 8.85 %, engine +0.24 ± 0.17; early end 0.277 %, engine +0.012 ± 0.0072; any (0) 100 %, engine +2.5 ± 1.9
+zero_shot-en-short-0624: no end 15.6 %, engine -0.34 ± 0.43; mute 9.38 %, engine -0.23 ± 0.43; early end 0.148 %, engine -0.0031 ± 0.0042; any (0) 100 %, engine +2.5 ± 1.3
+zero_shot-zh-short-0271: no end 47.4 %, engine +1.2 ± 0.76; mute 27.6 %, engine +0.61 ± 0.47; early end 3.26 %, engine +0.088 ± 0.1; any (0) 100 %, engine +0.31 ± 1.3
+
+mean of 22 texts with 192 sequences from each of the two:
+no end    fp32  14.1809 %, engine -0.0186 ± 0.1240 percentage points
+mute      fp32   9.3277 %, engine +0.0111 ± 0.0779 percentage points
+early end fp32   0.6020 %, engine +0.0046 ± 0.0057 percentage points
+any (0)   fp32 100.0000 %, engine +0.9747 ± 0.5795 percentage points
+0 sequences are on the edge of what is possible, and count as equally probable
+
+== every seventh text of the evaluation that is one segment, with --count 64
+zero_shot-zh-sentence-0000: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00149 %, engine -0.00011 ± 0.00018; any (0) 100 %, engine +4.2 ± 5.6
+zero_shot-zh-sentence-0007: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000817 %, engine +0.00024 ± 0.00025; any (0) 100 %, engine +5.7 ± 7.3
+zero_shot-zh-sentence-0014: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000132 %, engine +9e-07 ± 1e-05; any (0) 100 %, engine +2.2 ± 4.5
+zero_shot-zh-sentence-0021: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00843 %, engine -2.6e-05 ± 0.00059; any (0) 100 %, engine -0.45 ± 5.9
+zero_shot-zh-sentence-0029: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00505 %, engine +0.0012 ± 0.0013; any (0) 100 %, engine -0.83 ± 5.4
+zero_shot-zh-sentence-0036: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000615 %, engine +2.2e-06 ± 4.7e-05; any (0) 100 %, engine +0.013 ± 4.7
+zero_shot-zh-sentence-0044: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 2.38e-05 %, engine +3.2e-07 ± 1.9e-06; any (0) 100 %, engine +0.96 ± 5.6
+zero_shot-zh-sentence-0051: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000172 %, engine -9.8e-06 ± 6.3e-06; any (0) 100 %, engine -2.1 ± 3
+zero_shot-zh-sentence-0059: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 6.07e-05 %, engine -3.7e-06 ± 4.3e-06; any (0) 100 %, engine +1.6 ± 3.9
+zero_shot-zh-sentence-0066: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000177 %, engine -4.4e-06 ± 6e-06; any (0) 100 %, engine +0.71 ± 4.9
+zero_shot-zh-sentence-0073: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000105 %, engine +2.2e-08 ± 4.7e-06; any (0) 100 %, engine -2.3 ± 4.1
+zero_shot-zh-sentence-0080: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00555 %, engine +0.00051 ± 0.00046; any (0) 100 %, engine +4 ± 5.4
+zero_shot-zh-sentence-0088: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00267 %, engine +0.00035 ± 0.00046; any (0) 100 %, engine +1 ± 5.7
+zero_shot-zh-sentence-0095: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0363 %, engine +0.0039 ± 0.0048; any (0) 100 %, engine +0.074 ± 2.5
+zero_shot-zh-sentence-0102: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00722 %, engine -0.00038 ± 0.00064; any (0) 100 %, engine +1.4 ± 4
+zero_shot-zh-sentence-0109: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 6.96e-05 %, engine +3.6e-06 ± 1.3e-05; any (0) 100 %, engine +3.9 ± 6.9
+zero_shot-zh-sentence-0117: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00134 %, engine -4.7e-05 ± 6.5e-05; any (0) 100 %, engine +2.9 ± 5.7
+zero_shot-zh-sentence-0124: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000301 %, engine +6e-05 ± 4.3e-05; any (0) 100 %, engine +6.6 ± 5.2
+zero_shot-zh-sentence-0131: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00742 %, engine -0.00055 ± 0.00055; any (0) 100 %, engine +2.9 ± 5.3
+zero_shot-zh-sentence-0139: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00264 %, engine +6.2e-06 ± 5.9e-05; any (0) 100 %, engine +2.2 ± 3.5
+zero_shot-zh-sentence-0146: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000131 %, engine +6.3e-06 ± 8.3e-06; any (0) 100 %, engine +6.8 ± 4.9
+zero_shot-zh-sentence-0153: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000155 %, engine +2.1e-05 ± 1.8e-05; any (0) 100 %, engine +15 ± 5.8
+zero_shot-zh-sentence-0161: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000548 %, engine -2.9e-05 ± 4.7e-05; any (0) 100 %, engine -6.3 ± 6.3
+zero_shot-zh-sentence-0168: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 5e-05 %, engine -4.7e-06 ± 7e-06; any (0) 100 %, engine -7 ± 4.8
+zero_shot-zh-sentence-0175: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000197 %, engine +8e-06 ± 1.1e-05; any (0) 100 %, engine +7.3 ± 4.6
+zero_shot-zh-sentence-0182: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000227 %, engine +3.9e-05 ± 2.9e-05; any (0) 100 %, engine +11 ± 7.2
+zero_shot-zh-sentence-0191: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00148 %, engine +5.2e-05 ± 7.6e-05; any (0) 100 %, engine +0.13 ± 4.5
+zero_shot-zh-sentence-0198: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0138 %, engine -0.0014 ± 0.0016; any (0) 100 %, engine +3.5 ± 5.1
+zero_shot-zh-sentence-0205: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000696 %, engine -8.6e-05 ± 7.4e-05; any (0) 100 %, engine +0.2 ± 4.5
+zero_shot-zh-sentence-0213: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00157 %, engine -2.1e-05 ± 0.0001; any (0) 100 %, engine -0.33 ± 5.2
+zero_shot-zh-sentence-0220: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0014 %, engine +3e-06 ± 9.2e-05; any (0) 100 %, engine -4.8 ± 5.4
+zero_shot-zh-sentence-0227: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00277 %, engine -0.00017 ± 0.00033; any (0) 100 %, engine +4.3 ± 7.7
+zero_shot-zh-sentence-0234: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0102 %, engine -6.6e-05 ± 0.00044; any (0) 100 %, engine +1.9 ± 5.7
+zero_shot-zh-short-0241: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000822 %, engine +6.6e-06 ± 2.1e-05; any (0) 100 %, engine -0.45 ± 2.2
+zero_shot-zh-short-0248: no end 15.6 %, engine -0.013 ± 0.12; mute 3.12 %, engine -0.0071 ± 0.013; early end 2.19 %, engine -0.04 ± 0.04; any (0) 100 %, engine -0.83 ± 2.3
+zero_shot-zh-short-0255: no end 0 %, engine -0.039 ± 0.039; mute 0 %, engine +0 ± 0; early end 0.0256 %, engine -0.00045 ± 0.00037; any (0) 100 %, engine +0.99 ± 0.8
+zero_shot-zh-short-0262: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00582 %, engine -4.5e-05 ± 2.8e-05; any (0) 100 %, engine -6.2 ± 3.6
+zero_shot-zh-short-0269: no end 15.6 %, engine -0.1 ± 0.2; mute 4.69 %, engine -0.016 ± 0.025; early end 2.69 %, engine -0.015 ± 0.012; any (0) 100 %, engine +2.9 ± 3.4
+zero_shot-zh-short-0276: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00366 %, engine -0.00011 ± 9e-05; any (0) 100 %, engine -4.6 ± 3.2
+instruct-zh-sentence-0291: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 8.38e-05 %, engine -6.4e-06 ± 5e-06; any (0) 100 %, engine -1.7 ± 4.6
+instruct-zh-sentence-0298: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 6.29e-05 %, engine +1.9e-06 ± 1.3e-05; any (0) 100 %, engine +11 ± 7.5
+instruct-zh-sentence-0305: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0 %, engine +0 ± 0; any (0) 100 %, engine +3.3 ± 5.6
+instruct-zh-sentence-0312: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 2.48e-05 %, engine -1.6e-06 ± 1.7e-06; any (0) 100 %, engine -3.1 ± 4.8
+instruct-zh-sentence-0319: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00125 %, engine -0.00014 ± 9.5e-05; any (0) 100 %, engine -5.9 ± 7.7
+instruct-zh-sentence-0326: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0 %, engine +0 ± 0; any (0) 100 %, engine +3.9 ± 4.2
+cross_lingual-zh-sentence-0333: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0 %, engine +0 ± 0; any (0) 100 %, engine +4.3 ± 4.7
+cross_lingual-zh-sentence-0340: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0 %, engine +0 ± 0; any (0) 100 %, engine +0.55 ± 4.2
+cross_lingual-zh-sentence-0347: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000516 %, engine +6.6e-05 ± 8.6e-05; any (0) 100 %, engine -4.2 ± 6.2
+zero_shot-en-sentence-0354: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00153 %, engine +8.1e-05 ± 0.00018; any (0) 100 %, engine -2.1 ± 5.8
+zero_shot-en-sentence-0361: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00316 %, engine -0.0012 ± 0.0012; any (0) 100 %, engine -4.5 ± 6
+zero_shot-en-sentence-0368: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00192 %, engine +0.0012 ± 0.0015; any (0) 100 %, engine -9.9 ± 6.1
+zero_shot-en-sentence-0375: no end 29.7 %, engine -4.1 ± 1.8; mute 20.3 %, engine -1.4 ± 1; early end 1.01 %, engine -0.027 ± 0.045; any (0) 100 %, engine -4 ± 5.1
+zero_shot-en-sentence-0382: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00313 %, engine -0.00047 ± 0.00033; any (0) 100 %, engine -10 ± 7
+zero_shot-en-sentence-0389: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000137 %, engine +1.6e-05 ± 1.3e-05; any (0) 100 %, engine +5.2 ± 5.3
+zero_shot-en-sentence-0396: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00374 %, engine -0.00051 ± 0.00047; any (0) 100 %, engine +9.2 ± 7
+zero_shot-en-sentence-0403: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0292 %, engine -0.00013 ± 0.0023; any (0) 100 %, engine -6.5 ± 5.7
+zero_shot-en-sentence-0410: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000603 %, engine -4.8e-05 ± 4.9e-05; any (0) 100 %, engine -2 ± 6.3
+zero_shot-en-sentence-0417: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00545 %, engine -0.0013 ± 0.00065; any (0) 100 %, engine -10 ± 4.9
+zero_shot-en-sentence-0424: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000819 %, engine +2.4e-05 ± 2.7e-05; any (0) 100 %, engine +4.1 ± 4.2
+zero_shot-en-sentence-0431: no end 1.56 %, engine +0.36 ± 0.36; mute 1.56 %, engine +0.36 ± 0.36; early end 0.0693 %, engine +0.015 ± 0.0099; any (0) 100 %, engine +2.1 ± 6.2
+zero_shot-en-sentence-0438: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00235 %, engine -0.00023 ± 0.0002; any (0) 100 %, engine +1.3 ± 4.8
+zero_shot-en-sentence-0445: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00337 %, engine -5.2e-05 ± 0.00022; any (0) 100 %, engine +1.7 ± 7.1
+zero_shot-en-sentence-0452: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0331 %, engine +0.0042 ± 0.0097; any (0) 100 %, engine -14 ± 6.9
+zero_shot-en-sentence-0459: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.641 %, engine -0.011 ± 0.011; any (0) 100 %, engine +1.6 ± 3.7
+zero_shot-en-sentence-0466: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0254 %, engine -0.0018 ± 0.0021; any (0) 100 %, engine -4.3 ± 5.1
+zero_shot-en-sentence-0473: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00119 %, engine -0.00012 ± 0.00027; any (0) 100 %, engine +2.5 ± 8.4
+zero_shot-en-sentence-0480: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0223 %, engine +0.0039 ± 0.0081; any (0) 100 %, engine +4.2 ± 7.3
+zero_shot-en-sentence-0487: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00162 %, engine -0.00016 ± 0.00016; any (0) 100 %, engine -1.1 ± 6.7
+zero_shot-en-sentence-0494: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00138 %, engine -0.00029 ± 0.00033; any (0) 100 %, engine -3 ± 7.5
+zero_shot-en-sentence-0501: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00325 %, engine -0.00029 ± 0.00032; any (0) 100 %, engine -3.6 ± 5.2
+zero_shot-en-sentence-0508: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00598 %, engine +3e-06 ± 0.00053; any (0) 100 %, engine +6 ± 6.3
+zero_shot-en-sentence-0515: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00258 %, engine +1.4e-05 ± 0.00038; any (0) 100 %, engine -2.4 ± 5.6
+zero_shot-en-sentence-0522: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000594 %, engine -8.8e-05 ± 7.5e-05; any (0) 100 %, engine -7.3 ± 6
+zero_shot-en-sentence-0529: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0202 %, engine +0.003 ± 0.0018; any (0) 100 %, engine +0.14 ± 6.3
+zero_shot-en-sentence-0536: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000277 %, engine -1.3e-05 ± 1.9e-05; any (0) 100 %, engine +0.93 ± 5.3
+zero_shot-en-sentence-0543: no end 1.56 %, engine +0.016 ± 0.19; mute 0 %, engine +0.14 ± 0.14; early end 0.016 %, engine +0.00075 ± 0.0057; any (0) 100 %, engine +4.8 ± 4.9
+zero_shot-en-sentence-0550: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00413 %, engine +0.00015 ± 0.00033; any (0) 100 %, engine +4.7 ± 6.3
+zero_shot-en-sentence-0557: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00536 %, engine +0.00048 ± 0.00061; any (0) 100 %, engine +3.6 ± 7.3
+zero_shot-en-sentence-0564: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0016 %, engine +4.8e-05 ± 0.00016; any (0) 100 %, engine +3.2 ± 5.9
+zero_shot-en-sentence-0571: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0059 %, engine -0.00047 ± 0.00041; any (0) 100 %, engine -5.2 ± 7.1
+zero_shot-en-sentence-0578: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0133 %, engine -0.00078 ± 0.0014; any (0) 100 %, engine +3.7 ± 5.5
+zero_shot-en-sentence-0585: no end 7.81 %, engine -1.2 ± 0.79; mute 0 %, engine +0 ± 0; early end 0.0216 %, engine -0.0015 ± 0.001; any (0) 100 %, engine -0.13 ± 4.3
+zero_shot-en-short-0592: no end 20.3 %, engine +0.46 ± 0.84; mute 12.5 %, engine -0.13 ± 0.65; early end 0.116 %, engine +0.014 ± 0.0076; any (0) 100 %, engine +1.3 ± 4
+zero_shot-en-short-0599: no end 6.25 %, engine -1.2 ± 1.3; mute 0 %, engine +0 ± 0; early end 1.61 %, engine -0.2 ± 0.17; any (0) 100 %, engine -0.8 ± 2.8
+zero_shot-en-short-0606: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 5.35e-05 %, engine +1.7e-06 ± 1.7e-06; any (0) 100 %, engine +2.9 ± 3
+zero_shot-en-short-0613: no end 1.56 %, engine -1.2 ± 1.2; mute 0 %, engine +0 ± 0; early end 0.0081 %, engine -0.0019 ± 0.0018; any (0) 100 %, engine -7.6 ± 4.1
+zero_shot-en-short-0620: no end 57.8 %, engine +0.17 ± 1.1; mute 40.6 %, engine +0.0013 ± 1; early end 7.68 %, engine +0.14 ± 0.09; any (0) 100 %, engine -1.4 ± 1.9
+zero_shot-en-short-0627: no end 0 %, engine +0.02 ± 0.02; mute 0 %, engine +0 ± 0; early end 0.00107 %, engine +4.7e-05 ± 7.8e-05; any (0) 100 %, engine +0.42 ± 2.3
+instruct-en-sentence-0645: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.0214 %, engine -0.005 ± 0.0058; any (0) 100 %, engine +0.56 ± 8.1
+instruct-en-sentence-0652: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00348 %, engine -1.9e-05 ± 0.00075; any (0) 100 %, engine -4.4 ± 6.1
+instruct-en-sentence-0659: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00511 %, engine -0.0004 ± 0.00056; any (0) 100 %, engine +4.8 ± 6.9
+instruct-en-sentence-0666: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00114 %, engine -8e-05 ± 5.6e-05; any (0) 100 %, engine -8.1 ± 5.7
+instruct-en-sentence-0673: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00325 %, engine +6.7e-05 ± 0.00017; any (0) 100 %, engine +3.5 ± 4.7
+instruct-en-sentence-0680: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00649 %, engine -0.00039 ± 0.00063; any (0) 100 %, engine -8.4 ± 7.2
+cross_lingual-en-sentence-0687: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00423 %, engine -0.00037 ± 0.00088; any (0) 100 %, engine +12 ± 7.4
+cross_lingual-en-sentence-0694: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 2.98e-05 %, engine +1.4e-07 ± 3.7e-07; any (0) 100 %, engine +0.7 ± 4.9
+cross_lingual-en-sentence-0701: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00324 %, engine +0.0013 ± 0.0016; any (0) 100 %, engine -8.1 ± 7.3
+cross_lingual-en-sentence-0708: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.000635 %, engine +0.00017 ± 0.00014; any (0) 100 %, engine -0.13 ± 6.2
+cross_lingual-en-sentence-0715: no end 0 %, engine +0 ± 0; mute 0 %, engine +0 ± 0; early end 0.00146 %, engine -0.00027 ± 0.00017; any (0) 100 %, engine -12 ± 6.3
+
+mean of 99 texts with 64 sequences from each of the two:
+no end    fp32   1.5941 %, engine -0.0697 ± 0.0306 percentage points
+mute      fp32   0.8365 %, engine -0.0110 ± 0.0167 percentage points
+early end fp32   0.1662 %, engine -0.0012 ± 0.0021 percentage points
+any (0)   fp32 100.0000 %, engine +0.0967 ± 0.5561 percentage points
+2 sequences are on the edge of what is possible, and count as equally probable

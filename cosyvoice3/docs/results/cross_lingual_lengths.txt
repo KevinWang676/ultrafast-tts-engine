@@ -1,0 +1,21 @@
+Mean length of the cross-lingual clips, every text with the same weight, ± standard error. "Clips" are those of the
+evaluation, "model" is what the language model makes on its own, upstream's in fp32.
+
+Chinese, 23 texts
+   upstream's clips         8.806 ± 0.182 s, 46 sequences
+   engine's clips           9.111 ± 0.136 s, 92 sequences
+   engine, further clips    8.870 ± 0.052 s, 552 sequences
+   upstream's model         8.969 ± 0.034 s, 1472 sequences
+   engine's model           8.912 ± 0.034 s, 1472 sequences
+   upstream, all            8.964 ± 0.033 s, 1518 sequences
+   engine, all              8.910 ± 0.028 s, 2116 sequences
+   ratio of all           0.9939 ± 0.0048
+English, 40 texts
+   upstream's clips         8.802 ± 0.077 s, 240 sequences
+   engine's clips           9.139 ± 0.080 s, 320 sequences
+   engine, further clips    8.977 ± 0.039 s, 960 sequences
+   upstream's model         8.975 ± 0.026 s, 2560 sequences
+   engine's model           8.934 ± 0.024 s, 2560 sequences
+   upstream, all            8.960 ± 0.024 s, 2800 sequences
+   engine, all              8.962 ± 0.020 s, 3840 sequences
+   ratio of all           1.0002 ± 0.0035

@@ -1,0 +1,58 @@
+       bad: zero_shot-en-sentence-0579 as opus at speed 1: 4.3 s, highest sample 0.0002, in the recording 0.0067
+       bad: zero_shot-zh-short-0271 as opus at speed 1.3: 3.7 s, highest sample 0.0066, in the recording 0.1977
+       bad: zero_shot-zh-short-0254 as mp3 at speed 1: 0.8 s, highest sample 0.0031, in the recording 0.1266
+       bad: zero_shot-en-sentence-0491 as wav at speed 0.5: 19.0 s, highest sample 0.0007, in the recording 0.0103
+       bad: zero_shot-zh-short-0270 as opus at speed 1: 3.8 s, highest sample 0.0008, in the recording 0.0757
+       bad: zero_shot-zh-short-0270 as mp3 at speed 2: 2.4 s, highest sample 0.0009, in the recording 0.0757
+       bad: zero_shot-zh-short-0270 as wav at speed 1: 4.8 s, highest sample 0.0012, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as wav at speed 2: 1.6 s, highest sample 0.0007, in the recording 0.0172
+       bad: zero_shot-en-short-0602 as wav at speed 1: 5.6 s, highest sample 0.0021, in the recording 0.0176
+       bad: zero_shot-zh-short-0270 as wav at speed 1: 4.8 s, highest sample 0.0009, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as wav at speed 1.3: 2.5 s, highest sample 0.0003, in the recording 0.0172
+       bad: zero_shot-zh-short-0270 as mp3 at speed 0.8: 6.0 s, highest sample 0.0012, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as wav at speed 1: 3.2 s, highest sample 0.0011, in the recording 0.0172
+       bad: zero_shot-zh-short-0270 as mp3 at speed 1: 4.8 s, highest sample 0.0021, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as opus at speed 1: 3.2 s, highest sample 0.0003, in the recording 0.0172
+       bad: zero_shot-en-short-0624 as opus at speed 0.5: 9.6 s, highest sample 0.0008, in the recording 0.0066
+       bad: zero_shot-en-short-0620 as opus at speed 1: 3.2 s, highest sample 0.0001, in the recording 0.0172
+       bad: zero_shot-en-short-0615 as mp3 at speed 1: 7.2 s, highest sample 0.0004, in the recording 0.0075
+       bad: zero_shot-en-short-0620 as mp3 at speed 1: 3.2 s, highest sample 0.0017, in the recording 0.0172
+       bad: zero_shot-en-short-0602 as mp3 at speed 0.5: 11.2 s, highest sample 0.0009, in the recording 0.0176
+       bad: zero_shot-zh-short-0270 as wav at speed 0.8: 0.7 s, highest sample 0.0010, in the recording 0.0757
+       bad: zero_shot-zh-short-0270 as opus at speed 1: 4.8 s, highest sample 0.0015, in the recording 0.0757
+       bad: zero_shot-en-short-0621 as wav at speed 2: 1.3 s, highest sample 0.0011, in the recording 0.0094
+       bad: zero_shot-en-short-0620 as wav at speed 1.3: 2.5 s, highest sample 0.0005, in the recording 0.0172
+       bad: zero_shot-en-short-0624 as mp3 at speed 1: 4.8 s, highest sample 0.0003, in the recording 0.0066
+       bad: zero_shot-en-short-0620 as mp3 at speed 1: 3.2 s, highest sample 0.0013, in the recording 0.0172
+       bad: zero_shot-en-short-0620 as opus at speed 1: 3.2 s, highest sample 0.0001, in the recording 0.0172
+       bad: zero_shot-en-short-0620 as wav at speed 1: 3.2 s, highest sample 0.0003, in the recording 0.0172
+       bad: zero_shot-en-short-0602 as mp3 at speed 1: 5.6 s, highest sample 0.0016, in the recording 0.0176
+       bad: zero_shot-en-sentence-0359 as mp3 at speed 1: 2.6 s, highest sample 0.8347, in the recording 0.9657
+       bad: zero_shot-en-short-0620 as mp3 at speed 0.5: 6.4 s, highest sample 0.0002, in the recording 0.0172
+       bad: zero_shot-en-short-0621 as mp3 at speed 2: 2.8 s, highest sample 0.0011, in the recording 0.0094
+       bad: zero_shot-zh-short-0270 as mp3 at speed 0.5: 9.6 s, highest sample 0.0017, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as wav at speed 1: 3.2 s, highest sample 0.0008, in the recording 0.0172
+       bad: zero_shot-zh-short-0270 as mp3 at speed 0.5: 9.6 s, highest sample 0.0006, in the recording 0.0757
+       bad: zero_shot-zh-short-0270 as opus at speed 0.8: 6.0 s, highest sample 0.0006, in the recording 0.0757
+       bad: zero_shot-zh-short-0277 as opus at speed 2: 0.4 s, highest sample 0.0232, in the recording 0.3595
+       bad: zero_shot-en-short-0615 as wav at speed 1.3: 5.5 s, highest sample 0.0005, in the recording 0.0075
+       bad: zero_shot-en-short-0602 as mp3 at speed 1: 5.6 s, highest sample 0.0016, in the recording 0.0176
+       bad: zero_shot-zh-short-0270 as wav at speed 1: 4.8 s, highest sample 0.0010, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as wav at speed 0.8: 4.0 s, highest sample 0.0013, in the recording 0.0172
+       bad: zero_shot-zh-short-0270 as mp3 at speed 1.3: 3.7 s, highest sample 0.0025, in the recording 0.0757
+       bad: zero_shot-zh-short-0271 as mp3 at speed 1: 4.8 s, highest sample 0.0203, in the recording 0.1977
+       bad: zero_shot-en-short-0620 as opus at speed 1: 3.2 s, highest sample 0.0003, in the recording 0.0172
+       bad: zero_shot-en-short-0624 as opus at speed 1: 4.8 s, highest sample 0.0007, in the recording 0.0066
+       bad: zero_shot-en-short-0620 as wav at speed 1: 3.2 s, highest sample 0.0002, in the recording 0.0172
+       bad: zero_shot-en-short-0620 as mp3 at speed 1.3: 2.5 s, highest sample 0.0002, in the recording 0.0172
+       bad: zero_shot-zh-short-0271 as wav at speed 1: 4.8 s, highest sample 0.0192, in the recording 0.1977
+       bad: zero_shot-zh-short-0270 as opus at speed 2: 2.4 s, highest sample 0.0008, in the recording 0.0757
+       bad: zero_shot-en-short-0620 as mp3 at speed 2: 1.6 s, highest sample 0.0006, in the recording 0.0172
+ok     soak: 10800 s, 12 clients, 325.8 hours of speech; 9946 x hung up, 4892 x same request twice, 106257 x speech (50 BAD), 5079 x broken recording; segments that the engine has given up: 116
+ok     latency under this load, by quarter: 560 ms, 550 ms, 560 ms, 545 ms
+ok     GPU memory, MiB, by quarter: 7180, 7182, 7182, 7182; highest 7182
+ok     memory, MiB, by quarter: 2359, 2407, 2472, 2480; highest 2491
+ok     threads, by quarter: 35, 35, 36, 36; highest 36
+ok     handles, by quarter: 76, 75, 76, 76; highest 81
+ok     soak, afterwards: idle after 0.00 s, short request 88 ms (before: 83 ms)
+all checks passed

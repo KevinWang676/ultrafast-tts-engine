@@ -1,0 +1,59 @@
+ok     recording: empty file: 400 after 3 ms {"detail":"Failed to load uploaded prompt audio: prompt audio is empty"}
+ok     recording: random bytes: 400 after 25 ms {"detail":"Failed to load uploaded prompt audio: cannot decode reference audio: [Errno 1094995529] Invalid dat
+ok     recording: a web page: 400 after 64 ms {"detail":"Failed to load uploaded prompt audio: cannot decode reference audio: [Errno 1094995529] Invalid dat
+ok     recording: header without samples: 400 after 12 ms {"detail":"Failed to load uploaded prompt audio: reference audio is empty"}
+ok     recording: silence: 400 after 3 ms {"detail":"Failed to load uploaded prompt audio: reference audio is empty or silent"}
+ok     recording: not a number: 400 after 3 ms {"detail":"Failed to load uploaded prompt audio: reference audio is corrupt"}
+ok     recording: 0.05 s: 400 after 2 ms {"detail":"Failed to load uploaded prompt audio: reference audio is too short"}
+ok     recording: 40 s: 400 after 25 ms {"detail":"Failed to load uploaded prompt audio: reference audio is too long, the limit is 30 s and 16777216 s
+ok     recording: an hour in a small file: 400 after 27 ms {"detail":"Failed to load uploaded prompt audio: reference audio is too long, the limit is 30 s and 16777216 s
+ok     recording: 8 channels in a small file: 400 after 102 ms {"detail":"Failed to load uploaded prompt audio: reference audio is too long, the limit is 30 s and 16777216 s
+ok     recording: 30 MB: 413 after 47 ms {"detail":"request body is too large"}
+ok     recording: a playlist with a file of the host: 400 after 16 ms {"detail":"Failed to load uploaded prompt audio: cannot decode reference audio: [Errno 1] Operation not permit
+ok     recording: a description of a stream: 400 after 68 ms {"detail":"Failed to load uploaded prompt audio: cannot decode reference audio: [Errno 1094995529] Invalid dat
+ok     recording: minutes to decode: 400 after 10.0 s {"detail":"Failed to load uploaded prompt audio: cannot decode reference audio: it takes too long"}; 116 short requests meanwhile, 87 ms (before: 85 ms)
+ok     text: none: 422 {"detail":[{"type":"missing","loc":["body","tts_text"],"msg":"Field required"}]}
+ok     text: blanks: 400 {"detail":"the text contains nothing that can be spoken"}
+ok     text: emoji only: 400 {"detail":"the text contains nothing that can be spoken"}
+ok     text: marks only: 400 {"detail":"the text contains nothing that can be spoken"}
+ok     text: 5001 characters: 400 {"detail":"text exceeds 5000 characters"}
+ok     text: control characters: 200 3.1 s of audio
+ok     text: no word boundary: 200 35.8 s of audio
+ok     text: digits: 200 63.4 s of audio
+ok     text: one character repeated: 200 179.0 s of audio
+ok     text: Arabic: 200 0.8 s of audio
+ok     text: control tokens: 200 1.3 s of audio
+ok     text: zero-width characters: 200 0.9 s of audio
+ok     text: only one letter: 200 0.7 s of audio
+ok     speed: 0: 400 {"detail":"speed must be between 0.25 and 4"}
+ok     speed: -1: 400 {"detail":"speed must be between 0.25 and 4"}
+ok     speed: nan: 400 {"detail":"speed must be between 0.25 and 4"}
+ok     speed: inf: 400 {"detail":"speed must be between 0.25 and 4"}
+ok     speed: 1e9: 400 {"detail":"speed must be between 0.25 and 4"}
+ok     speed: a word: 422 {"detail":[{"type":"float_parsing","loc":["body","speed"],"msg":"Input should be a valid number, unable to par
+ok     unknown format: 422 {"detail":[{"type":"literal_error","loc":["body","response_format"],"msg":"Input should be 'wav', 'mp3' or 'op
+ok     no recording: 422 {"detail":[{"type":"missing","loc":["body","prompt_audio"],"msg":"Field required"}]}
+ok     wrong key: 401 {"detail":"Unauthorized"}
+ok     wrong method: 405 {"detail":"Method Not Allowed"}
+ok     path as request_id: 200
+ok     recording at http://127.0.0.1:9/a.wav: 400 {"detail":"Failed to load prompt audio: 127.0.0.1 cannot be reached or does not answer completely (ConnectErro
+ok     recording at file:///etc/passwd: 400 {"detail":"Failed to load prompt audio: the URL has to begin with http:// or https://"}
+ok     recording at /etc/passwd: 400 {"detail":"Failed to load prompt audio: the URL has to begin with http:// or https://"}
+ok     invalid, afterwards: idle after 0.00 s, short request 85 ms (before: 85 ms)
+ok     overload: 144 requests for 248 characters at once, room for 48: 48 served within 15.9 s, 96 refused within 0.24 s
+ok     overload, afterwards: idle after 0.00 s, short request 89 ms (before: 85 ms)
+ok     cancel: 120 clients hung up after 0.02 to 0.62 s; GPU memory 7184 -> 7184 MiB
+ok     cancel, afterwards: idle after 0.00 s, short request 86 ms (before: 85 ms)
+       bad: zero_shot-en-sentence-0581 as wav at speed 1: 5.6 s, highest sample 0.0009, in the recording 0.0094
+       bad: zero_shot-en-short-0602 as wav at speed 1.3: 4.3 s, highest sample 0.0011, in the recording 0.0176
+       bad: zero_shot-zh-short-0270 as mp3 at speed 0.5: 9.6 s, highest sample 0.0005, in the recording 0.0757
+       bad: zero_shot-en-sentence-0499 as wav at speed 0.8: 22.0 s, highest sample 0.0002, in the recording 0.0046
+       bad: zero_shot-zh-short-0271 as wav at speed 1: 4.8 s, highest sample 0.0049, in the recording 0.1977
+ok     soak: 900 s, 12 clients, 26.7 hours of speech; 841 x hung up, 411 x same request twice, 8825 x speech (5 BAD), 397 x broken recording; segments that the engine has given up: 9
+ok     latency under this load, by quarter: 554 ms, 583 ms, 573 ms, 562 ms
+ok     GPU memory, MiB, by quarter: 7202, 7202, 7204, 7204; highest 7204
+ok     memory, MiB, by quarter: 2387, 2445, 2462, 2490; highest 2508
+ok     threads, by quarter: 43, 43, 43, 43; highest 43
+ok     handles, by quarter: 76, 76, 75, 76; highest 79
+ok     soak, afterwards: idle after 0.00 s, short request 93 ms (before: 85 ms)
+all checks passed
