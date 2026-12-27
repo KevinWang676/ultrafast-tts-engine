@@ -1,0 +1,9 @@
+
+all: 40 jobs
+  speaker similarity upstream   0.600  engine   0.602  difference +0.002 [-0.001, +0.004]  within the margin
+
+en: 40 jobs
+  speaker similarity upstream   0.600  engine   0.602  difference +0.002 [-0.001, +0.004]  within the margin
+
+single, en, short: 40 jobs
+  speaker similarity upstream   0.600  engine   0.602  difference +0.002 [-0.001, +0.004]  within the margin

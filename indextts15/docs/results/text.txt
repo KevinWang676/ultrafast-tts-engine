@@ -1,0 +1,11 @@
+python -m tests.random_texts 240 SEED, for the seeds 1 to 8, 26 December 2026: random texts through upstream's text front end and through this one.
+Both have to give the same sentences and the same tokens.
+
+pieces     9660 texts:   9660 the same, 0 different,   0 that upstream cannot divide   (pieces of the texts of the quality evaluation in any order)
+made_up    9660 texts:   9659 the same, 0 different,   1 that upstream cannot divide   (numbers, dates, prices and marks among a few words)
+runs       9660 texts:   9612 the same, 0 different,  48 that upstream cannot divide   (more than 120 tokens in a row, with a few marks where it is decided how they are divided)
+noise      9660 texts:   9660 the same, 0 different,   0 that upstream cannot divide   (rare characters, words, numbers, marks and letters)
+together  38640 texts:  38591 the same, 0 different,  49 that upstream cannot divide
+
+Those are sentences of more than 120 tokens in which neither a comma nor a hyphen can end a part, for example a dash, 59 Chinese characters, and
+only then a comma.  Upstream tries both in turn until Python stops it, and answers with an error.  Here they are divided after 120 tokens.

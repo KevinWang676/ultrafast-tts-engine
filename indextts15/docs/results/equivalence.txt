@@ -1,0 +1,89 @@
+What the tests printed about differences to upstream and to exact arithmetic (26 December 2026; tests/, reference data of upstream made on the same day).
+
+Text front end: every one of 1,311 texts gives the same sentences and tokens as with upstream's own code (tests/test_text.py); random ones: text.txt.
+
+Voice analysis, relative error of what the language model and the vocoder get.  Recordings, against upstream's results (its spectrograms are those of
+librosa and torchaudio; upstream computes in fp32, too):
+    12 recordings: conditioning latents -67.1 dB, speaker embedding -60.6 dB
+
+The kernels alone, against the same networks in plain PyTorch, for spectrograms of all kinds of lengths:
+    5 frames: conditioning latents -130.9 dB, speaker embedding -132.8 dB
+    6 frames: conditioning latents -129.3 dB, speaker embedding -131.3 dB
+    7 frames: conditioning latents -126.8 dB, speaker embedding -131.0 dB
+    33 frames: conditioning latents -128.1 dB, speaker embedding -132.5 dB
+    64 frames: conditioning latents -129.4 dB, speaker embedding -131.3 dB
+    65 frames: conditioning latents -117.7 dB, speaker embedding -132.1 dB
+    66 frames: conditioning latents -128.8 dB, speaker embedding -131.1 dB
+    128 frames: conditioning latents -118.4 dB, speaker embedding -131.7 dB
+    129 frames: conditioning latents -129.4 dB, speaker embedding -130.3 dB
+    130 frames: conditioning latents -124.6 dB, speaker embedding -129.1 dB
+    131 frames: conditioning latents -129.1 dB, speaker embedding -129.6 dB
+    257 frames: conditioning latents -122.1 dB, speaker embedding -131.2 dB
+    1000 frames: conditioning latents -121.3 dB, speaker embedding -128.4 dB
+    1025 frames: conditioning latents -124.3 dB, speaker embedding -127.3 dB
+    4000 frames: conditioning latents -112.2 dB, speaker embedding -126.4 dB
+    10002 frames: conditioning latents -116.5 dB, speaker embedding -128.3 dB
+
+The spectrograms against exact arithmetic, mean relative error for noise whose upper half of the band is 100 dB quieter than the lower one
+(cuFFT is what PyTorch uses):
+    relative error 1.2e-07; in the silent half 5.3e-04, with cuFFT 5.3e-04
+    relative error 1.3e-07; in the silent half 5.6e-04, with cuFFT 5.6e-04
+    relative error 1.3e-07; in the silent half 1.7e-03, with cuFFT 1.7e-03
+    relative error 1.2e-07; in the silent half 2.2e-03, with cuFFT 2.2e-03
+
+Language model, plain PyTorch in fp32 with upstream's rules, against the tokens that upstream 1.0 has drawn, each time given the same tokens
+before (tests/test_lm.py):
+    98 of 21271 tokens differ
+
+The engine's kernels against plain PyTorch with the same 8-bit weights and cache, sentences of 1.0 and of master:
+    15 of 2269 tokens differ
+    22 of 2420 tokens differ
+
+Latent vectors of whole sentences against fp32 (10-bit weights, relative error):
+    short_zh: 92 tokens, -62.4 dB
+    short_en: 102 tokens, -61.9 dB
+    long_en: 616 tokens, -61.6 dB
+
+Vocoder against exact arithmetic, for the latent vectors of upstream (relative error of the waveform; more in vocoder.txt):
+    33 sentences, engine: median -55.7 dB, from -60.7 to -43.8 dB
+    33 sentences, upstream: median -52.2 dB, from -58.8 to -37.5 dB
+    the engine is closer in 28
+
+The whole engine against upstream 1.0, sentences of single voices: tokens until the two part for the first time.  Where both said exactly the
+same, the difference of the waveforms and of their log-mel spectra:
+    short_en: the same tokens; -33.5 dB, log-mel spectra differ by 0.015 dB
+    short_en: the same tokens; -41.4 dB, log-mel spectra differ by 0.011 dB
+    5922 tokens in common, 75 of 81 sentences part
+
+The same with fused voices:
+    fusion2_en: the same tokens; -34.2 dB, log-mel spectra differ by 0.011 dB
+    fusion5_zh: the same tokens; -42.8 dB, log-mel spectra differ by 0.009 dB
+    884 tokens in common, 7 of 9 sentences part
+
+The same against upstream's branch master, with its rules, single and fused voices:
+    short_zh: the same tokens; -37.6 dB, log-mel spectra differ by 0.011 dB
+    short_en: the same tokens; -39.5 dB, log-mel spectra differ by 0.013 dB
+    8113 tokens in common, 82 of 90 sentences part
+
+GPU memory that PyTorch has reserved: usually, after a recording of unusual length, and after five idle seconds:
+    GiB reserved: 4.18, then 4.44, idle 4.19
+
+The whole suite:
+    audio: 64 passed in 27.53s
+    download: 41 passed in 22.38s
+    encode: 14 passed in 5.16s
+    engine1: 23 passed, 34 deselected in 44.03s
+    engine2: 27 passed, 30 deselected in 71.07s (0:01:11)
+    engine3: 2 passed, 55 deselected in 37.06s
+    engine4: 2 passed, 55 deselected in 19.04s
+    engine5: 3 passed, 54 deselected in 32.44s
+    lm: 23 passed in 30.92s
+    requirements: 2 passed in 0.19s
+    server: 43 passed in 31.45s
+    simulation: 78 passed in 31.80s
+    text: 13 passed in 23.69s
+    training: 4 passed in 13.25s
+    vocoder: 11 passed in 12.17s
+    voice: 46 passed in 5.62s
+    weights: 7 passed in 16.49s
+    together 403 passed

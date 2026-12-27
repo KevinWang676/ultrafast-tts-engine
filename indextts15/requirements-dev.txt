@@ -1,0 +1,7 @@
+# Additionally for the tests and benchmarks, after deploy/install.sh:
+#   .venv/bin/pip install -r requirements-dev.txt -c .venv/constraints.txt
+# In an environment that was made in another way, install requirements.txt first.  The comparison with upstream needs its
+# checkout and dependencies as well, see tests/conftest.py.
+pytest==9.2.0
+ruff==0.17.8
+requests==2.34.2

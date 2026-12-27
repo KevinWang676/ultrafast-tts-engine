@@ -1,0 +1,70 @@
+The scheduler on a simulated GPU, 26 December 2026.  Every run has the real code of itts/engine.py with both of its threads, and 1 to 12 clients.  The
+kernels are models that check what the real ones rely on, and at any line another thread or the GPU may go on, see tests/simulation.py.
+
+python -m tests.simulation 240 SEED, with the first seeds 10000, 20000 and 30000: 3,380 runs with 125,060 requests, no error.  How the requests ended:
+
+                                     spoken  cancelled  said nothing  out of GPU memory  shutting down  the engine stopped  refused
+    usual                              1911        875           334                  -              -                   -        -
+    many clients                       3616       2019           605                  -              -                   -        -
+    many changes of turns              2713       1499           468                  -              -                   -        -
+    fast GPU                           4426       2617           757                  -              -                   -        -
+    two caches                         2699       1524           457                  -              -                   -        -
+    one cache                          1866        987           267                  -              -                   -        -
+    two voices remembered              3588       2041           611                  -              -                   -        -
+    one voice remembered               1998       3860           382                  -              -                   -        -
+    little GPU memory                  2886       1818           489               1047              -                   -        -
+    hardly any GPU memory               607        786           114               3173              -                   -        -
+    long sentences                     1026        522            12                  -              -                   -        -
+    one client, all guesses right       701         77             2                  -              -                   -        -
+    two clients, all guesses right      706         71             3                  -              -                   -        -
+    impatient clients                  1294       8748           358                  -              -                   -        -
+    nobody waits for a long sentence     35       7765             -                  -              -                   -        -
+    new recordings of several clients  3112          -             8                  -              -                   -        -
+    some of whom leave                 2499       1574            87                  -              -                   -        -
+    patient clients                    6302          -           198                  -              -                   -        -
+    early end                          1406       1366           302                  -           1013                   -     3713
+    rules of the master branch         2771       1426           483                  -              -                   -        -
+    long sentences, master branch      1040        507            13                  -              -                   -        -
+    new recordings                     2881       1315           484                  -              -                   -        -
+    no page-locked memory              2735       1467           478                  -              -                   -        -
+    pauses                             1446       1240           261               1213              -                   -        -
+    GPU fails                          1353        914           285                  -              -                 438     1690
+    barrier fails                      1353        986           287                  -              -                 483     1571
+
+Once more when the decoding of recordings had been changed, with the first seed 90210: 624 runs with 23,088 requests, no error.
+And with the published version, with the first seed 20261228: 598 runs with 22,126 requests, no error.
+
+"Said nothing" is for sentences with too few tokens for any sound; "refused", "shutting down" and "the engine stopped" is what has to be answered when
+the engine closes, or after the GPU has failed.  Every sound was compared with the one that the text, the voice and the seed have to give.
+
+Does this notice mistakes?  itts/engine.py with one change each, and what the simulation said in the first run that failed ("no progress for 0 s":
+its watchdog waits for only 0.05 seconds):
+
+    reach forgets what is queued                        the attention gets less memory than it needs, run 38
+    reach forgets what is queued, but keeps the 16      the attention gets less memory than it needs, run 38
+    caches of abandoned sentences are free at once      words of the last one are left, run 15
+    rows of the last launch                             a sentence gets the rows of another one, run 1
+    states before events                                the attention gets less memory than it needs, run 38
+    nothing is forgotten                                more is kept of a voice than necessary: ('fused', 'voice 5', 'voice 0'), run 15
+    forgotten in the queue                              more is kept of a voice than necessary: ('fused', 'voice 1', 'voice 1', 'voice 1'), run 1
+    words are not reset in the limbo                    words of the last one are left, run 1
+    words are not reset at the end                      words of the last one are left, run 1
+    old places without the gaps                         somebody has written into the cache of a sentence, run 1
+    lost wake-up                                        the engine made no progress for 0 s, run 1
+    a sentence is taken off the list too early          a sentence without tokens or voice, run 296
+    tokens are not awaited                              words of the last one are left, run 57
+    the kernel's error is ignored                       wrong tokens, run 52
+    a cache is given back twice                         caches are lost, run 1
+    sentences in the wrong order                        wrong sound, run 1
+    latent vectors one place too far                    wrong sound, run 11
+    sound before the end of the copy                    wrong sound, run 4
+    progress only at the end of a sentence              the engine made no progress for 0 s, run 11
+    a fusion keeps its parts                            more is kept of a voice than necessary: ('fused', 'voice 5', 'voice 0', 'voice 4'), run 1
+    closing does not wait for the GPU                   the GPU still works for an engine that is closed, run 71
+    only the first request is told of an error          a request is left open, run 45
+    parts are dropped after the first stage             the engine stopped: a spectrum is missing, run 1
+    parts are dropped before the bias is known          the engine stopped: a spectrum is missing, run 61
+    the event is recorded before the copy of the sound  wrong sound, run 4
+    all parts of the slower fusion are forgotten        a recording has been analysed again, run 94
+    the slower fusion is not forgotten                  nothing in 520 runs
+    a fusion is not awaited                             the engine stopped: a voice is fused before all of its parts are known, run 1

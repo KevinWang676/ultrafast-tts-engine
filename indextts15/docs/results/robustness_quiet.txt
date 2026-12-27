@@ -1,0 +1,15 @@
+benchmarks/robustness.py --parts overload,cancel,soak --seconds 1800, 26 December 2026, on an otherwise idle card.
+
+ok     overload: 240 requests for 248 characters at once, room for 80: 80 served within 13.0 s, 160 refused within 0.21 s
+ok     overload, afterwards: idle after 0.00 s, short request 55 ms (before: 53 ms)
+ok     cancel: 120 clients hung up after 0.02 to 0.62 s; GPU memory 4280 -> 4280 MiB
+ok     cancel, afterwards: idle after 0.00 s, short request 55 ms (before: 53 ms)
+ok     soak: 1800 s, 12 clients, 124.7 hours of speech; 31557 x speech, 2647 x broken, 4443 x left, 14264 x repeated; 26455 of them with URLs
+ok     odd clips: 0 of 31557
+ok     latency under this load, by quarter: 300 ms, 302 ms, 295 ms, 298 ms
+ok     GPU memory, MiB, by quarter: 4280, 4280, 4280, 4280; highest 4280
+ok     memory, MiB, by quarter: 1816, 1844, 1858, 1868; highest 1871
+ok     threads, by quarter: 49, 49, 49, 49; highest 54
+ok     handles, by quarter: 91, 92, 91, 91; highest 102
+ok     soak, afterwards: idle after 0.00 s, short request 56 ms (before: 53 ms)
+all checks passed

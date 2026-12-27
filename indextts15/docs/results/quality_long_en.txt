@@ -1,0 +1,20 @@
+Long English texts with the voice of one recording (20 jobs, 30 seconds of speech each): ten more rounds of both systems, 26 December 2026.
+Why: in the two rounds of the evaluation (quality.txt), the engine had made more errors here, +0.50 [+0.06, +0.94] points, and DNSMOS was lower by 0.06.
+
+The ten rounds alone (2 to 11, 200 clips of each system):
+all: 20 jobs
+  error rate         upstream   2.494%  engine   2.483%  difference -0.011 [-0.345, +0.242]  within the margin
+  speaker similarity upstream   0.718  engine   0.718  difference -0.000 [-0.002, +0.002]  within the margin
+  DNSMOS             upstream   2.570  engine   2.558  difference -0.012 [-0.027, +0.004]  within the margin
+  DNSMOS P.808       upstream   3.557  engine   3.552  difference -0.006 [-0.018, +0.008]  within the margin
+  UTMOS              upstream   2.975  engine   2.977  difference +0.002 [-0.030, +0.032]  within the margin
+  duration ratio     upstream  30.518  engine  30.519  ratio +1.000 [+0.994, +1.006]  within the margin
+
+All twelve rounds:
+all: 20 jobs
+  error rate         upstream   2.429%  engine   2.503%  difference +0.074 [-0.220, +0.299]  within the margin
+  speaker similarity upstream   0.718  engine   0.718  difference -0.001 [-0.003, +0.002]  within the margin
+  DNSMOS             upstream   2.572  engine   2.551  difference -0.020 [-0.034, -0.006]  within the margin
+  DNSMOS P.808       upstream   3.567  engine   3.556  difference -0.011 [-0.021, -0.000]  within the margin
+  UTMOS              upstream   2.989  engine   2.990  difference +0.001 [-0.034, +0.035]  within the margin
+  duration ratio     upstream  30.569  engine  30.538  ratio +0.999 [+0.994, +1.004]  within the margin

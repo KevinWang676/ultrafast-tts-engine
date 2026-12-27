@@ -1,0 +1,48 @@
+Memory of the engine with its child processes, 26 December 2026 (nvidia-smi; RAM: anonymous pages).  The card has 48 GB.
+
+    after the start                                         GPU 4968 MiB   RAM 1249 MiB   1 process
+    after the measurements of speed and capacity            GPU 4968 MiB   RAM 1385 MiB   1 process
+    after the endurance test of half an hour                GPU 4968 MiB   RAM 1926 MiB   6 processes
+    after the one next to three other programs              GPU 4968 MiB   RAM 1803 MiB   6 processes
+
+(The other processes wait for recordings that only FFmpeg can read.)
+
+Upstream on the same card, with `--gpu_memory_utilization 0.06`, which vLLM takes as a share of the 48 GB, so upstream needs about 1.4 GiB less
+on a card with 24 GB:
+
+    release 1.0                                     GPU 6360 MiB   RAM 2442 MiB   1 process
+    release 1.0, 16 requests at a time              GPU 6504 MiB   RAM 2441 MiB   1 process
+    branch master                                   GPU 7216 MiB   RAM 3379 MiB   2 processes
+
+What PyTorch has reserved of that, and how often it had to ask the driver for more.  That can take longer than the GPU needs for a whole
+sentence, so the engine takes at the start what usual requests need, and gives back what is beyond that after five idle seconds:
+
+    after the start                                                         4280 MiB of PyTorch's, 4968 MiB of the process
+    20 short requests with a known voice                                    4280 MiB of PyTorch's, 4968 MiB of the process
+    one recording of 20 s, 48 kHz, stereo                                   4280 MiB of PyTorch's, 4968 MiB of the process
+    one recording of 60 s, 48 kHz, stereo                                   4434 MiB of PyTorch's, 5122 MiB of the process
+    one recording of 60 s, 8 kHz (upsampled three times)                    4434 MiB of PyTorch's, 5122 MiB of the process
+    one recording of 106 s, 44.1 kHz, mono                                  4434 MiB of PyTorch's, 5122 MiB of the process
+    a blend of nine recordings of 100 s and twelve long texts at a time     4434 MiB of PyTorch's, 5122 MiB of the process
+    after six idle seconds                                                  4284 MiB of PyTorch's, 4972 MiB of the process
+
+Twice 1,000 requests with new voices, blends and texts, one at a time, inside one process: PyTorch did not have to ask for any memory; median
+17.0 and 17.1 ms, 99 % within 31.6 and 32.5 ms, the longest 41.9 and 37.1 ms.
+
+Before, with nothing taken in advance, 29 of 500 such requests made PyTorch ask for memory, and the longest took 74 to 101 ms instead of 17 in
+the median.
+
+On a card where other programs leave only so much memory, with 62 requests of the quality evaluation (single voices and blends of all lengths):
+
+    5501 MiB: 62 of 62 clips are the same bit for bit as with enough memory; new recordings of 20 s, 60 s, 100 s, 100 s, 5 s: spoken; restarts: 0
+    5201 MiB: 62 of 62 clips are the same bit for bit as with enough memory; new recordings of 20 s, 60 s, 100 s, 100 s, 5 s: spoken; restarts: 0
+    5051 MiB: 62 of 62 clips are the same bit for bit as with enough memory; new recordings of 20 s, 5 s: spoken; of 60 s, 100 s, 100 s: 503, out of GPU memory; restarts: 0
+    4801 MiB: does not start, and says why: CudaError: make graph: out of memory (2)
+
+With INDEXTTS_RULES=master sentences can be longer, and their caches take more: 5411 MiB of the
+card after the start, by the difference of the free memory, instead of 4973.  The same test:
+
+    5701 MiB: 62 requests answered, 0 failed; new recordings of 20 s, 60 s, 100 s, 100 s, 5 s: spoken; restarts: 0
+    5621 MiB: 62 requests answered, 0 failed; new recordings of 20 s, 60 s, 100 s, 5 s: spoken; of 100 s: 503, out of GPU memory; restarts: 0
+    5481 MiB: 62 requests answered, 0 failed; new recordings of 20 s, 5 s: spoken; of 60 s, 100 s, 100 s: 503, out of GPU memory; restarts: 0
+    5201 MiB: does not start, and says why: CudaError: make graph: out of memory (2)

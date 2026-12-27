@@ -1,0 +1,57 @@
+How the launches of the decoder are scheduled, 26 December 2026.  "8, 8" stands for launches of 8 passes of the language model, the next of which is
+submitted as soon as the one before runs, when 8 passes are left; "4, 2" for launches of 4 passes, submitted when 2 are left.  The engine does the
+former for a sentence that is alone, and the latter when there are several (itts/engine.py, class Pace).
+
+1. Several clients over HTTP, Opus (benchmarks/service.py load).  Two services on one card, one with "8, 8" for everything, measured in turns, 4 times
+4 seconds for every line.  Requests per second, and how much more speech per second the engine makes (standard error):
+
+    new voices,    1 client     12.9 ->  12.8    -1.0 % +- 0.3
+    new voices,    2 clients    19.9 ->  20.5    +2.5 % +- 0.9
+    new voices,    4 clients    28.5 ->  30.2    +7.2 % +- 0.6
+    new voices,    8 clients    37.2 ->  38.4    +2.8 % +- 1.0
+    new voices,   16 clients    41.4 ->  42.3    +1.8 % +- 0.1
+    new voices,   32 clients    41.3 ->  41.5    +0.5 % +- 0.5
+    known voices,  1 client     13.4 ->  13.3    -0.9 % +- 0.3
+    known voices,  2 clients    20.9 ->  21.6    +2.9 % +- 1.0
+    known voices,  4 clients    30.1 ->  32.3    +7.2 % +- 0.3
+    known voices,  8 clients    40.0 ->  41.9    +4.5 % +- 0.8
+    known voices, 16 clients    44.8 ->  44.9    +0.3 % +- 1.0
+    known voices, 32 clients    44.9 ->  45.4    +1.3 % +- 1.1
+
+With one client, both do the same; the difference is one between the two processes.  Services that were started five times each needed the same time
+for single requests, in the median of 24:
+
+    short_zh   only 8, 8     32.26 ms, standard deviation 0.15
+    short_zh   the engine    32.30 ms, standard deviation 0.18
+    medium_zh  only 8, 8     83.91 ms, standard deviation 0.29
+    medium_zh  the engine    84.28 ms, standard deviation 0.77
+    medium_en  only 8, 8     82.27 ms, standard deviation 0.20
+    medium_en  the engine    82.33 ms, standard deviation 0.18
+
+2. Variants, inside one process, without HTTP and encoding, 4 rounds of 1.2 seconds: tokens per second against "8, 8", in % (standard error).  What is
+faster than "4, 2" is so by little, and leaves the GPU less to do when Python is late.
+
+                                     4, 2         4, 1         4, 3         3, 1         3, 2         2, 1         6, 2
+    new voices,    2 clients  +11.6 (3.2)  +13.1 (3.4)   +8.6 (2.3)  +12.3 (3.7)  +10.1 (1.3)  +12.4 (2.1)   +9.7 (2.3)
+    new voices,    4 clients  +11.6 (1.5)  +11.6 (2.7)  +11.9 (1.7)  +13.7 (3.0)  +12.3 (2.7)  +14.1 (2.0)   +9.4 (2.3)
+    new voices,    8 clients   +8.3 (1.9)   +5.7 (1.5)   +5.9 (1.5)   +8.6 (1.0)   +6.7 (2.3)   +9.4 (1.5)   +4.1 (2.5)
+    new voices,   16 clients   +3.1 (0.5)   +2.4 (0.5)   +4.2 (0.8)   +4.4 (0.4)   +2.7 (2.0)   +2.3 (2.6)   +2.5 (0.9)
+    known voices,  2 clients  +13.4 (1.2)  +12.8 (2.5)  +15.9 (2.6)  +13.3 (3.9)  +17.3 (1.5)  +19.1 (1.9)  +14.5 (1.6)
+    known voices,  4 clients  +11.0 (1.4)  +13.1 (0.1)  +11.3 (1.1)  +13.0 (0.8)  +13.8 (1.2)  +15.2 (1.6)   +9.7 (1.2)
+    known voices,  8 clients   +7.4 (1.1)   +7.9 (0.7)   +7.9 (1.4)   +8.8 (0.6)   +8.5 (1.3)   +9.9 (1.0)   +5.4 (1.1)
+    known voices, 16 clients   +3.4 (0.8)   +4.2 (0.5)   +3.0 (0.6)   +4.9 (0.8)   +3.3 (1.0)   +5.5 (0.3)   +2.2 (0.2)
+
+3. One request at a time, inside one process, 24 rounds in which the variants take turns: time against "8, 8", in % (standard error).  few_zh are three
+sentences, long_zh and longer_zh about 250 and 500 characters.
+
+                                     8, 2         4, 4         4, 2         4, 1         2, 1
+    short_zh  known voice      -1.5 (1.1)   -1.0 (1.1)   -0.4 (1.4)   -1.5 (1.1)   -0.2 (1.5)
+    short_zh  new voice        +0.2 (0.2)   +0.1 (0.1)   +0.2 (0.1)   +0.1 (0.2)   +0.2 (0.1)
+    medium_en known voice      -0.0 (0.0)   -0.2 (0.1)   -0.1 (0.1)   -0.2 (0.1)   -0.2 (0.1)
+    medium_en new voice        +0.1 (0.0)   -0.1 (0.0)   -0.0 (0.1)   -0.1 (0.1)   -0.1 (0.0)
+    few_zh    known voice      -0.6 (0.2)   -0.6 (0.1)   -0.7 (0.1)   -1.1 (0.2)   -1.2 (0.1)
+    few_zh    new voice        -0.5 (0.1)   -0.6 (0.1)   -0.7 (0.2)   -1.0 (0.1)   -1.1 (0.1)
+    long_zh   known voice      -0.8 (0.1)   -2.0 (0.2)   -2.3 (0.2)   -2.3 (0.2)   -3.0 (0.2)
+    long_zh   new voice        -0.9 (0.1)   -1.9 (0.2)   -2.1 (0.2)   -2.3 (0.2)   -3.0 (0.2)
+    longer_zh known voice      -1.5 (0.1)   -2.3 (0.1)   -3.2 (0.1)   -3.3 (0.1)   -4.0 (0.1)
+    longer_zh new voice        -1.5 (0.1)   -2.5 (0.1)   -3.1 (0.1)   -3.2 (0.1)   -3.9 (0.1)

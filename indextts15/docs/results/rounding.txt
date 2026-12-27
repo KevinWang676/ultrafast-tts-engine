@@ -1,0 +1,27 @@
+How far the formats of the weights and of the cache move the probabilities of the next token of speech: Kullback-Leibler divergence from the
+published model in fp32, per token, and how often another token is drawn with the same random number.
+
+1. training/rounding.py --check, 26 December 2026: 125,219 tokens, texts and voices that were not used for the calibration.  "calibrated" is the
+decoder as it is, with the weights of assets/rounding.pt and its cache of 8 bits; fp16 is what upstream uses.
+
+    calibrated: divergence 2.91e-05, another token 0.68 % of 125,219
+        shift of the entropy -0.000052 ± 0.000025 nats
+        of the expected number of ends before the end +0.000046 ± 0.000054
+        of the probability of the end there +0.000013 ± 0.000009
+
+    nearest integers: divergence 9.49e-05, another token 1.36 % of 125,219
+        shift of the entropy -0.000106 ± 0.000040 nats
+        of the expected number of ends before the end -0.000001 ± 0.000057
+        of the probability of the end there -0.000024 ± 0.000019
+
+    fp16: divergence 3.75e-06, another token 0.30 % of 125,219
+        shift of the entropy -0.000003 ± 0.000018 nats
+        of the expected number of ends before the end +0.000045 ± 0.000043
+        of the probability of the end there -0.000004 ± 0.000003
+
+2. When the formats were chosen, 25 December 2026.  The tokens are those that upstream 1.0 had said with the recordings of its examples:
+
+    weights of 8 bits, nearest integers, exact cache (the limit)     divergence 1.35e-04, another token 1.74 % of  2,351
+    weights of 10 bits, as for the prompt and the latent vectors     divergence 2.61e-06, another token 0.13 % of  2,351
+    the decoder as it is                                             divergence 4.72e-05, another token 0.87 % of  8,755
+    the same for texts and voices as in 1.                           divergence 2.77e-05, another token 0.84 % of 11,975

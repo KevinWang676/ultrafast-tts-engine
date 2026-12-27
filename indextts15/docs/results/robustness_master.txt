@@ -1,0 +1,86 @@
+benchmarks/robustness.py --parts invalid,overload,cancel,soak --seconds 480, 26 December 2026, on an otherwise idle card, with the rules of upstream's branch master (INDEXTTS_RULES=master).
+
+ok     recording: empty file: 500 after 2 ms {"status":"error","error":"recording 1 cannot be loaded: the file is empty"}
+ok     fusion with empty file: 500 after 1 ms {"status":"error","error":"recording 2 cannot be loaded: the file is empty"}
+ok     recording: random bytes: 500 after 94 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     fusion with random bytes: 500 after 91 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     recording: a web page: 500 after 14 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     fusion with a web page: 500 after 16 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     recording: header without samples: 500 after 6 ms {"status":"error","error":"the recording is empty"}
+ok     fusion with header without samples: 500 after 7 ms {"status":"error","error":"the recording is empty"}
+ok     recording: not a number: 500 after 3 ms {"status":"error","error":"the recording is corrupt"}
+ok     fusion with not a number: 500 after 3 ms {"status":"error","error":"the recording is corrupt"}
+ok     recording: 0.02 s: 500 after 2 ms {"status":"error","error":"the recording is empty or too short"}
+ok     fusion with 0.02 s: 500 after 2 ms {"status":"error","error":"the recording is empty or too short"}
+ok     recording: 120 s: 500 after 18 ms {"status":"error","error":"the recording is too long, the limit is 106 s"}
+ok     fusion with 120 s: 500 after 16 ms {"status":"error","error":"the recording is too long, the limit is 106 s"}
+ok     recording: an hour in a small file: 500 after 100 ms {"status":"error","error":"the recording is too long, the limit is 106 s"}
+ok     fusion with an hour in a small file: 500 after 97 ms {"status":"error","error":"the recording is too long, the limit is 106 s"}
+ok     recording: 8 channels in a small file: 500 after 626 ms {"status":"error","error":"the recording is too large, the limit is 67108864 samples in all channels together"}
+ok     fusion with 8 channels in a small file: 500 after 648 ms {"status":"error","error":"the recording is too large, the limit is 67108864 samples in all channels together"}
+ok     recording: 30 MB: 500 after 15 ms {"status":"error","error":"recording 1 cannot be loaded: the recording is larger than 26214400 bytes"}
+ok     fusion with 30 MB: 500 after 60 ms {"status":"error","error":"recording 2 cannot be loaded: the recording is larger than 26214400 bytes"}
+ok     recording: a playlist: 500 after 17 ms {"status":"error","error":"the recording cannot be decoded: Invalid argument: '<none>' returned 22"}
+ok     fusion with a playlist: 500 after 18 ms {"status":"error","error":"the recording cannot be decoded: Invalid argument: '<none>' returned 22"}
+ok     recording: a description of a stream: 500 after 16 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     fusion with a description of a stream: 500 after 16 ms {"status":"error","error":"the recording cannot be decoded: [Errno 1094995529] Invalid data found when processing input: '<none>'"
+ok     recording: not there: 500 after 1 ms {"status":"error","error":"recording 1 cannot be loaded: [Errno 2] No such file or directory: '/nowhere/x.wav'"}
+ok     recording: a directory: 500 after 1 ms {"status":"error","error":"recording 1 cannot be loaded: this is not a file"}
+ok     recording: a device: 500 after 1 ms {"status":"error","error":"recording 1 cannot be loaded: this is not a file"}
+ok     recording: a pipe: 500 after 1 ms {"status":"error","error":"recording 1 cannot be loaded: this is not a file"}
+ok     recording by URL: 200, as with its path
+ok     recording by URL, after a redirect whose own text has no end: 200, as with its path
+ok     URL that does not exist: 500 after 4 ms {"status":"error","error":"recording 1 cannot be loaded: 127.0.0.1 answered with status 404"}
+ok     URL without end: 500 after 56 ms {"status":"error","error":"recording 1 cannot be loaded: the recording is larger than 26214400 bytes"}
+ok     URL with a compressed answer: 500 after 3 ms {"status":"error","error":"recording 1 cannot be loaded: 127.0.0.1 sends the recording compressed, although it was asked not to"}
+ok     URL that leads to a file of the host: 500 after 3 ms {"status":"error","error":"recording 1 cannot be loaded: cannot load anything from 127.0.0.1 (UnsupportedProtocol)"}
+ok     URL of a server that is busy: 503 after 3515 ms {"status":"error","error":"recording 1 cannot be loaded: 127.0.0.1 answered with status 503"}
+ok     URL where nobody answers: 503 after 3510 ms {"status":"error","error":"recording 1 cannot be loaded: 127.0.0.1 cannot be reached or does not answer completely (ConnectError)"
+ok     URL with another scheme: 500 after 2 ms {"status":"error","error":"recording 1 cannot be loaded: the URL has to begin with http:// or https://"}
+ok     URL of a server that sends one byte at a time: 29 short requests within 3 s, 103 ms (before: 41 ms)
+ok     recording: minutes to decode: 500 after 10.0 s {"status":"error","error":"the recording cannot be decoded: it takes too long"}; 236 short requests meanwhile, 42 ms (before: 41 ms)
+ok     text: none: 500 after 3 ms {"status":"error","error":"the text contains nothing that can be spoken"}
+ok     text: blanks: 500 after 2 ms {"status":"error","error":"the text contains nothing that can be spoken"}
+ok     text: 5001 characters: 500 after 1 ms {"status":"error","error":"the text has more than 5000 characters"}
+ok     text: emoji only: 200 1.0 s of audio
+ok     text: marks only: 200 1.8 s of audio
+ok     text: control characters: 200 3.8 s of audio
+ok     text: no word boundary: 200 210.1 s of audio
+ok     text: digits: 200 134.7 s of audio
+ok     text: one character repeated: 200 141.8 s of audio
+ok     text: Arabic: 200 1.2 s of audio
+ok     text: control tokens: 200 4.4 s of audio
+ok     text: zero-width characters: 200 1.9 s of audio
+ok     text: only one letter: 200 1.0 s of audio
+ok     text: half of an emoji: 200 3.8 s of audio
+ok     text: too long, with its comma one token too far away: 200 12.9 s of audio
+ok     request: no JSON: 500 after 1 ms {"status":"error","error":"the body is not valid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok     request: a list: 500 after 1 ms {"status":"error","error":"the body has to be a JSON object"}
+ok     request: no text: 500 after 1 ms {"status":"error","error":"the field 'text' is missing"}
+ok     request: no recordings: 500 after 1 ms {"status":"error","error":"the field 'audio_paths' is missing"}
+ok     request: an empty list of recordings: 500 after 1 ms {"status":"error","error":"the recordings of the voice have to be a list of paths or URLs that is not empty"}
+ok     request: a recording without a list: 500 after 1 ms {"status":"error","error":"the recordings of the voice have to be a list of paths or URLs that is not empty"}
+ok     request: a number as recording: 500 after 1 ms {"status":"error","error":"every recording has to be named by a path or a URL"}
+ok     request: 17 recordings: 500 after 1 ms {"status":"error","error":"there are more than 16 recordings"}
+ok     request: a number as text: 500 after 1 ms {"status":"error","error":"the text has to be a string"}
+ok     request: a word as seed: 500 after 1 ms {"status":"error","error":"the seed is not an integer: 'x'"}
+ok     a voice without a name: 500 after 1 ms {"status":"error","error":"there is no voice with the name 'nobody'"}
+ok     wrong key: 401 after 1 ms {"detail":"Unauthorized"}
+ok     wrong method: 405 after 1 ms {"detail":"Method Not Allowed"}
+ok     request: unknown format: 200, WAV
+ok     request: no seed: 200, WAV
+ok     request: largest seed: 200, WAV
+ok     invalid, afterwards: idle after 0.00 s, short request 42 ms (before: 41 ms)
+ok     overload: 240 requests for 248 characters at once, room for 80: 82 served within 14.2 s, 158 refused within 0.61 s
+ok     overload, afterwards: idle after 0.00 s, short request 42 ms (before: 41 ms)
+ok     cancel: 120 clients hung up after 0.02 to 0.62 s; GPU memory 4700 -> 4700 MiB
+ok     cancel, afterwards: idle after 0.00 s, short request 42 ms (before: 41 ms)
+ok     soak: 480 s, 12 clients, 34.1 hours of speech; 686 x broken, 8393 x speech, 3745 x repeated, 1191 x left; 7022 of them with URLs
+ok     odd clips: 0 of 8393
+ok     latency under this load, by quarter: 227 ms, 263 ms, 255 ms, 271 ms
+ok     GPU memory, MiB, by quarter: 4700, 4700, 4700, 4700; highest 4700
+ok     memory, MiB, by quarter: 1867, 1874, 1882, 1890; highest 1892
+ok     threads, by quarter: 49, 49, 49, 49; highest 53
+ok     handles, by quarter: 92, 91, 91, 91; highest 105
+ok     soak, afterwards: idle after 0.00 s, short request 43 ms (before: 41 ms)
+all checks passed

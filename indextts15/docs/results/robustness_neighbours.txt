@@ -1,0 +1,16 @@
+benchmarks/robustness.py --parts overload,cancel,soak --seconds 600 --neighbours 3, 26 December 2026, while three other programs kept the card busy.
+
+3 other processes keep the GPU busy
+ok     overload: 240 requests for 248 characters at once, room for 80: 80 served within 73.4 s, 160 refused within 0.24 s
+ok     overload, afterwards: idle after 0.00 s, short request 231 ms (before: 223 ms)
+ok     cancel: 120 clients hung up after 0.02 to 0.62 s; GPU memory 4280 -> 4280 MiB
+ok     cancel, afterwards: idle after 0.00 s, short request 232 ms (before: 223 ms)
+ok     soak: 600 s, 12 clients, 9.9 hours of speech; 213 x broken, 315 x left, 2470 x speech, 1095 x repeated; 2082 of them with URLs
+ok     odd clips: 0 of 2470
+ok     latency under this load, by quarter: 1475 ms, 1343 ms, 1328 ms, 1456 ms
+ok     GPU memory, MiB, by quarter: 4280, 4280, 4280, 4280; highest 4280
+ok     memory, MiB, by quarter: 1715, 1738, 1741, 1747; highest 1748
+ok     threads, by quarter: 49, 49, 49, 49; highest 50
+ok     handles, by quarter: 90, 89, 89, 89; highest 103
+ok     soak, afterwards: idle after 0.00 s, short request 230 ms (before: 223 ms)
+all checks passed

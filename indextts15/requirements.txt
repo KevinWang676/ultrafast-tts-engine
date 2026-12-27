@@ -1,0 +1,15 @@
+# Runtime of the service (Python 3.11 or 3.12), exactly as tested; constraints.txt has the versions of what these packages
+# need.  torch brings the CUDA 12.8 libraries, including the compiler for the kernels.
+torch==2.9.1
+torchaudio==2.9.1
+numpy==2.2.6
+sentencepiece==0.2.3
+WeTextProcessing==1.3.0
+pynini==2.1.7
+av==18.1.1
+soundfile==0.14.0
+fastapi==0.168.4
+starlette==1.11.2
+uvicorn==0.58.0
+uvloop==0.24.0
+httpx[socks]==0.29.0

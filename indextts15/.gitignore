@@ -1,0 +1,23 @@
+# The documents belong to the engine, even if the repository around it ignores such files
+!*.md
+
+# Fetched or made by deploy/install.sh
+/assets/
+/models/
+/.venv/
+/indextts15-assets.tar
+/upstream.txt
+*.part
+
+# Made as README.md says: the key of the service, and an environment with Python 3.11
+/api_key
+/.python/
+
+# Left behind by tools
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Clips for a comparison by ear, with cloned voices of the FLEURS data set
+/docs/listening_test/

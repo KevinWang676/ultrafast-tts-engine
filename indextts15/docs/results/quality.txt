@@ -1,0 +1,239 @@
+benchmarks/report.py, 26 December 2026.  The final version of the engine, two rounds of 740 jobs.  How to read it: docs/ACCEPTANCE.md, section 3.
+"NOT ESTABLISHED": the interval is not within the limits of the four groups that decide; the smaller groups are too small for that.  More rounds of two of
+them are in quality_short_en.txt and quality_long_en.txt.
+
+upstream 1.0: 1480 clips; nothing recognised in 0, more than half of the text wrong in 0; the longest one has 55 s
+engine: 1480 clips; nothing recognised in 0, more than half of the text wrong in 0; the longest one has 54 s
+
+Speech that goes on without an end: compared with the median for the same text, over both systems and the six rounds of quality_rounds.txt, the longest
+clip of upstream is 1.46 times as long and that of the engine 1.48 times.  There is none.
+
+all: 740 jobs
+  error rate         upstream   1.803%  engine   1.868%  difference +0.065 [-0.061, +0.180]  within the margin
+  speaker similarity upstream   0.683  engine   0.683  difference -0.000 [-0.002, +0.001]  within the margin
+  DNSMOS             upstream   2.923  engine   2.917  difference -0.006 [-0.012, -0.000]  within the margin
+  DNSMOS P.808       upstream   3.631  engine   3.622  difference -0.008 [-0.014, -0.002]  within the margin
+  UTMOS              upstream   3.360  engine   3.355  difference -0.005 [-0.015, +0.005]  within the margin
+  duration ratio     upstream  10.254  engine  10.264  ratio +1.001 [+0.998, +1.004]  within the margin
+
+zh: 370 jobs
+  error rate         upstream   1.385%  engine   1.446%  difference +0.061 [-0.046, +0.167]  within the margin
+  speaker similarity upstream   0.699  engine   0.700  difference +0.001 [-0.001, +0.002]  within the margin
+  DNSMOS             upstream   3.139  engine   3.135  difference -0.004 [-0.010, +0.002]  within the margin
+  DNSMOS P.808       upstream   3.663  engine   3.655  difference -0.007 [-0.015, +0.000]  within the margin
+  UTMOS              upstream   3.318  engine   3.315  difference -0.003 [-0.014, +0.008]  within the margin
+  duration ratio     upstream   9.686  engine   9.699  ratio +1.001 [+0.997, +1.005]  within the margin
+
+en: 370 jobs
+  error rate         upstream   2.429%  engine   2.500%  difference +0.071 [-0.206, +0.303]  within the margin
+  speaker similarity upstream   0.667  engine   0.665  difference -0.002 [-0.004, +0.000]  within the margin
+  DNSMOS             upstream   2.708  engine   2.700  difference -0.008 [-0.017, +0.001]  within the margin
+  DNSMOS P.808       upstream   3.599  engine   3.589  difference -0.009 [-0.019, -0.000]  within the margin
+  UTMOS              upstream   3.402  engine   3.394  difference -0.007 [-0.024, +0.009]  within the margin
+  duration ratio     upstream  10.822  engine  10.829  ratio +1.001 [+0.996, +1.006]  within the margin
+
+voice fusion: 220 jobs
+  error rate         upstream   1.795%  engine   1.758%  difference -0.037 [-0.429, +0.242]  within the margin
+  speaker similarity upstream   0.626  engine   0.627  difference +0.001 [-0.002, +0.003]  within the margin
+  DNSMOS             upstream   2.997  engine   2.988  difference -0.009 [-0.019, +0.001]  within the margin
+  DNSMOS P.808       upstream   3.713  engine   3.700  difference -0.013 [-0.024, -0.001]  within the margin
+  UTMOS              upstream   3.515  engine   3.507  difference -0.009 [-0.028, +0.010]  within the margin
+  duration ratio     upstream   9.613  engine   9.660  ratio +1.005 [+0.998, +1.012]  within the margin
+
+single, zh, short: 40 jobs
+  error rate         upstream   3.147%  engine   3.147%  difference +0.000 [-1.220, +1.195]  NOT ESTABLISHED
+  speaker similarity upstream   0.664  engine   0.660  difference -0.004 [-0.006, -0.001]  within the margin
+  DNSMOS             upstream   3.043  engine   3.041  difference -0.002 [-0.026, +0.022]  within the margin
+  DNSMOS P.808       upstream   3.382  engine   3.378  difference -0.004 [-0.027, +0.020]  within the margin
+  UTMOS              upstream   3.534  engine   3.521  difference -0.013 [-0.031, +0.004]  within the margin
+  duration ratio     upstream   2.157  engine   2.161  ratio +1.002 [+0.996, +1.009]  within the margin
+
+single, zh, sentence: 160 jobs
+  error rate         upstream   1.382%  engine   1.390%  difference +0.008 [-0.151, +0.157]  within the margin
+  speaker similarity upstream   0.767  engine   0.768  difference +0.002 [-0.001, +0.004]  within the margin
+  DNSMOS             upstream   3.216  engine   3.209  difference -0.008 [-0.016, +0.001]  within the margin
+  DNSMOS P.808       upstream   3.665  engine   3.661  difference -0.004 [-0.016, +0.007]  within the margin
+  UTMOS              upstream   3.352  engine   3.364  difference +0.012 [-0.006, +0.030]  within the margin
+  duration ratio     upstream   9.662  engine   9.713  ratio +1.005 [+1.000, +1.011]  within the margin
+
+single, zh, long: 20 jobs
+  error rate         upstream   1.713%  engine   1.772%  difference +0.059 [-0.096, +0.221]  within the margin
+  speaker similarity upstream   0.805  engine   0.804  difference -0.001 [-0.004, +0.001]  within the margin
+  DNSMOS             upstream   3.224  engine   3.225  difference +0.001 [-0.017, +0.020]  within the margin
+  DNSMOS P.808       upstream   3.734  engine   3.719  difference -0.015 [-0.038, +0.004]  within the margin
+  UTMOS              upstream   2.959  engine   2.948  difference -0.011 [-0.055, +0.033]  NOT ESTABLISHED
+  duration ratio     upstream  30.633  engine  30.459  ratio +0.994 [+0.983, +1.005]  within the margin
+
+single, en, short: 40 jobs
+  error rate         upstream   3.365%  engine   3.606%  difference +0.240 [+0.000, +0.739]  NOT ESTABLISHED
+  speaker similarity upstream   0.617  engine   0.611  difference -0.005 [-0.011, +0.000]  NOT ESTABLISHED
+  DNSMOS             upstream   2.522  engine   2.507  difference -0.015 [-0.041, +0.014]  within the margin
+  DNSMOS P.808       upstream   3.362  engine   3.349  difference -0.013 [-0.042, +0.015]  within the margin
+  UTMOS              upstream   3.256  engine   3.261  difference +0.005 [-0.026, +0.043]  within the margin
+  duration ratio     upstream   2.445  engine   2.445  ratio +1.000 [+0.978, +1.021]  within the margin
+
+single, en, sentence: 160 jobs
+  error rate         upstream   2.322%  engine   2.453%  difference +0.132 [-0.100, +0.389]  within the margin
+  speaker similarity upstream   0.713  engine   0.711  difference -0.002 [-0.005, +0.001]  within the margin
+  DNSMOS             upstream   2.641  engine   2.641  difference -0.000 [-0.015, +0.015]  within the margin
+  DNSMOS P.808       upstream   3.615  engine   3.610  difference -0.005 [-0.018, +0.009]  within the margin
+  UTMOS              upstream   3.288  engine   3.271  difference -0.018 [-0.043, +0.007]  within the margin
+  duration ratio     upstream  10.756  engine  10.761  ratio +1.000 [+0.994, +1.007]  within the margin
+
+single, en, long: 20 jobs
+  error rate         upstream   2.102%  engine   2.600%  difference +0.498 [+0.057, +0.936]  NOT ESTABLISHED
+  speaker similarity upstream   0.718  engine   0.715  difference -0.003 [-0.010, +0.003]  within the margin
+  DNSMOS             upstream   2.579  engine   2.520  difference -0.059 [-0.095, -0.025]  NOT ESTABLISHED
+  DNSMOS P.808       upstream   3.612  engine   3.576  difference -0.037 [-0.063, -0.009]  NOT ESTABLISHED
+  UTMOS              upstream   3.059  engine   3.054  difference -0.005 [-0.085, +0.082]  NOT ESTABLISHED
+  duration ratio     upstream  30.826  engine  30.635  ratio +0.994 [+0.979, +1.010]  within the margin
+
+fusion, zh, sentence: 110 jobs
+  error rate         upstream   1.164%  engine   1.314%  difference +0.150 [-0.085, +0.418]  within the margin
+  speaker similarity upstream   0.644  engine   0.646  difference +0.002 [-0.001, +0.004]  within the margin
+  DNSMOS             upstream   3.259  engine   3.251  difference -0.008 [-0.019, +0.003]  within the margin
+  DNSMOS P.808       upstream   3.796  engine   3.784  difference -0.011 [-0.025, +0.003]  within the margin
+  UTMOS              upstream   3.596  engine   3.579  difference -0.017 [-0.036, +0.002]  within the margin
+  duration ratio     upstream   8.796  engine   8.776  ratio +0.998 [+0.989, +1.007]  within the margin
+
+fusion, en, sentence: 110 jobs
+  error rate         upstream   2.712%  engine   2.403%  difference -0.309 [-1.147, +0.198]  within the margin
+  speaker similarity upstream   0.608  engine   0.608  difference -0.000 [-0.004, +0.004]  within the margin
+  DNSMOS             upstream   2.735  engine   2.725  difference -0.010 [-0.026, +0.005]  within the margin
+  DNSMOS P.808       upstream   3.630  engine   3.616  difference -0.014 [-0.033, +0.003]  within the margin
+  UTMOS              upstream   3.435  engine   3.435  difference -0.001 [-0.034, +0.032]  within the margin
+  duration ratio     upstream  10.430  engine  10.544  ratio +1.011 [+1.000, +1.022]  within the margin
+
+other, zh, sentence: 40 jobs
+  error rate         upstream   1.103%  engine   1.168%  difference +0.065 [-0.196, +0.431]  within the margin
+  speaker similarity upstream   0.561  engine   0.562  difference +0.000 [-0.003, +0.005]  within the margin
+  DNSMOS             upstream   2.555  engine   2.570  difference +0.015 [-0.012, +0.042]  within the margin
+  DNSMOS P.808       upstream   3.534  engine   3.525  difference -0.009 [-0.037, +0.017]  within the margin
+  UTMOS              upstream   2.386  engine   2.372  difference -0.014 [-0.048, +0.016]  within the margin
+  duration ratio     upstream   9.289  engine   9.341  ratio +1.006 [+0.992, +1.019]  within the margin
+
+other, en, sentence: 40 jobs
+  error rate         upstream   2.506%  engine   2.561%  difference +0.056 [-0.682, +0.868]  NOT ESTABLISHED
+  speaker similarity upstream   0.673  engine   0.672  difference -0.001 [-0.006, +0.003]  within the margin
+  DNSMOS             upstream   3.151  engine   3.151  difference -0.001 [-0.023, +0.023]  within the margin
+  DNSMOS P.808       upstream   3.677  engine   3.679  difference +0.003 [-0.029, +0.033]  within the margin
+  UTMOS              upstream   4.078  engine   4.083  difference +0.005 [-0.040, +0.059]  within the margin
+  duration ratio     upstream  10.538  engine  10.365  ratio +0.984 [+0.970, +0.998]  NOT ESTABLISHED
+
+======================================================================================================================================================
+The version before, whose kernels for the analysis of voices were others, against the same clips of upstream.
+
+upstream 1.0: 1480 clips; nothing recognised in 0, more than half of the text wrong in 0; the longest one has 55 s
+engine: 1480 clips; nothing recognised in 0, more than half of the text wrong in 0; the longest one has 55 s
+
+all: 740 jobs
+  error rate         upstream   1.803%  engine   1.819%  difference +0.016 [-0.116, +0.138]  within the margin
+  speaker similarity upstream   0.683  engine   0.683  difference -0.001 [-0.002, +0.001]  within the margin
+  DNSMOS             upstream   2.923  engine   2.917  difference -0.006 [-0.012, -0.001]  within the margin
+  DNSMOS P.808       upstream   3.631  engine   3.622  difference -0.009 [-0.015, -0.003]  within the margin
+  UTMOS              upstream   3.360  engine   3.349  difference -0.011 [-0.021, -0.001]  within the margin
+  duration ratio     upstream  10.254  engine  10.263  ratio +1.001 [+0.997, +1.004]  within the margin
+
+zh: 370 jobs
+  error rate         upstream   1.385%  engine   1.439%  difference +0.054 [-0.061, +0.178]  within the margin
+  speaker similarity upstream   0.699  engine   0.700  difference +0.001 [+0.000, +0.003]  within the margin
+  DNSMOS             upstream   3.139  engine   3.138  difference -0.001 [-0.008, +0.005]  within the margin
+  DNSMOS P.808       upstream   3.663  engine   3.655  difference -0.008 [-0.016, +0.000]  within the margin
+  UTMOS              upstream   3.318  engine   3.315  difference -0.004 [-0.014, +0.007]  within the margin
+  duration ratio     upstream   9.686  engine   9.722  ratio +1.004 [+0.999, +1.008]  within the margin
+
+en: 370 jobs
+  error rate         upstream   2.429%  engine   2.388%  difference -0.041 [-0.317, +0.192]  within the margin
+  speaker similarity upstream   0.667  engine   0.665  difference -0.002 [-0.004, -0.001]  within the margin
+  DNSMOS             upstream   2.708  engine   2.696  difference -0.011 [-0.021, -0.002]  within the margin
+  DNSMOS P.808       upstream   3.599  engine   3.589  difference -0.010 [-0.019, -0.000]  within the margin
+  UTMOS              upstream   3.402  engine   3.383  difference -0.019 [-0.036, -0.001]  within the margin
+  duration ratio     upstream  10.822  engine  10.805  ratio +0.998 [+0.993, +1.004]  within the margin
+
+voice fusion: 220 jobs
+  error rate         upstream   1.795%  engine   1.750%  difference -0.044 [-0.444, +0.263]  within the margin
+  speaker similarity upstream   0.626  engine   0.627  difference +0.001 [-0.002, +0.003]  within the margin
+  DNSMOS             upstream   2.997  engine   2.993  difference -0.004 [-0.013, +0.005]  within the margin
+  DNSMOS P.808       upstream   3.713  engine   3.699  difference -0.014 [-0.026, -0.002]  within the margin
+  UTMOS              upstream   3.515  engine   3.499  difference -0.016 [-0.036, +0.002]  within the margin
+  duration ratio     upstream   9.613  engine   9.642  ratio +1.003 [+0.996, +1.010]  within the margin
+
+single, zh, short: 40 jobs
+  error rate         upstream   3.147%  engine   3.322%  difference +0.175 [-1.064, +1.596]  NOT ESTABLISHED
+  speaker similarity upstream   0.664  engine   0.662  difference -0.002 [-0.004, +0.000]  within the margin
+  DNSMOS             upstream   3.043  engine   3.043  difference -0.000 [-0.021, +0.020]  within the margin
+  DNSMOS P.808       upstream   3.382  engine   3.375  difference -0.007 [-0.025, +0.009]  within the margin
+  UTMOS              upstream   3.534  engine   3.531  difference -0.002 [-0.020, +0.014]  within the margin
+  duration ratio     upstream   2.157  engine   2.165  ratio +1.004 [+0.997, +1.011]  within the margin
+
+single, zh, sentence: 160 jobs
+  error rate         upstream   1.382%  engine   1.390%  difference +0.008 [-0.159, +0.177]  within the margin
+  speaker similarity upstream   0.767  engine   0.768  difference +0.001 [-0.001, +0.003]  within the margin
+  DNSMOS             upstream   3.216  engine   3.211  difference -0.006 [-0.015, +0.004]  within the margin
+  DNSMOS P.808       upstream   3.665  engine   3.661  difference -0.004 [-0.016, +0.009]  within the margin
+  UTMOS              upstream   3.352  engine   3.362  difference +0.010 [-0.007, +0.028]  within the margin
+  duration ratio     upstream   9.662  engine   9.744  ratio +1.008 [+1.003, +1.015]  within the margin
+
+single, zh, long: 20 jobs
+  error rate         upstream   1.713%  engine   1.772%  difference +0.059 [-0.160, +0.284]  within the margin
+  speaker similarity upstream   0.805  engine   0.805  difference +0.000 [-0.002, +0.003]  within the margin
+  DNSMOS             upstream   3.224  engine   3.230  difference +0.007 [-0.015, +0.029]  within the margin
+  DNSMOS P.808       upstream   3.734  engine   3.721  difference -0.013 [-0.036, +0.009]  within the margin
+  UTMOS              upstream   2.959  engine   2.953  difference -0.006 [-0.054, +0.036]  NOT ESTABLISHED
+  duration ratio     upstream  30.633  engine  30.598  ratio +0.999 [+0.988, +1.010]  within the margin
+
+single, en, short: 40 jobs
+  error rate         upstream   3.365%  engine   3.606%  difference +0.240 [+0.000, +0.739]  NOT ESTABLISHED
+  speaker similarity upstream   0.617  engine   0.608  difference -0.008 [-0.013, -0.004]  NOT ESTABLISHED
+  DNSMOS             upstream   2.522  engine   2.497  difference -0.025 [-0.052, +0.005]  NOT ESTABLISHED
+  DNSMOS P.808       upstream   3.362  engine   3.339  difference -0.023 [-0.056, +0.009]  NOT ESTABLISHED
+  UTMOS              upstream   3.256  engine   3.234  difference -0.022 [-0.062, +0.022]  NOT ESTABLISHED
+  duration ratio     upstream   2.445  engine   2.480  ratio +1.014 [+0.989, +1.042]  NOT ESTABLISHED
+
+single, en, sentence: 160 jobs
+  error rate         upstream   2.322%  engine   2.322%  difference +0.000 [-0.222, +0.228]  within the margin
+  speaker similarity upstream   0.713  engine   0.712  difference -0.001 [-0.003, +0.001]  within the margin
+  DNSMOS             upstream   2.641  engine   2.629  difference -0.012 [-0.028, +0.004]  within the margin
+  DNSMOS P.808       upstream   3.615  engine   3.615  difference +0.000 [-0.013, +0.013]  within the margin
+  UTMOS              upstream   3.288  engine   3.265  difference -0.023 [-0.049, +0.003]  within the margin
+  duration ratio     upstream  10.756  engine  10.744  ratio +0.999 [+0.991, +1.007]  within the margin
+
+single, en, long: 20 jobs
+  error rate         upstream   2.102%  engine   2.240%  difference +0.138 [-0.191, +0.516]  NOT ESTABLISHED
+  speaker similarity upstream   0.718  engine   0.718  difference +0.000 [-0.006, +0.006]  within the margin
+  DNSMOS             upstream   2.579  engine   2.552  difference -0.028 [-0.071, +0.013]  NOT ESTABLISHED
+  DNSMOS P.808       upstream   3.612  engine   3.560  difference -0.052 [-0.078, -0.026]  NOT ESTABLISHED
+  UTMOS              upstream   3.059  engine   3.029  difference -0.030 [-0.135, +0.083]  NOT ESTABLISHED
+  duration ratio     upstream  30.826  engine  30.555  ratio +0.991 [+0.975, +1.007]  within the margin
+
+fusion, zh, sentence: 110 jobs
+  error rate         upstream   1.164%  engine   1.302%  difference +0.138 [-0.116, +0.463]  within the margin
+  speaker similarity upstream   0.644  engine   0.647  difference +0.003 [+0.000, +0.006]  within the margin
+  DNSMOS             upstream   3.259  engine   3.256  difference -0.003 [-0.013, +0.006]  within the margin
+  DNSMOS P.808       upstream   3.796  engine   3.784  difference -0.011 [-0.025, +0.002]  within the margin
+  UTMOS              upstream   3.596  engine   3.579  difference -0.017 [-0.034, -0.001]  within the margin
+  duration ratio     upstream   8.796  engine   8.811  ratio +1.002 [+0.993, +1.011]  within the margin
+
+fusion, en, sentence: 110 jobs
+  error rate         upstream   2.712%  engine   2.403%  difference -0.309 [-1.167, +0.272]  within the margin
+  speaker similarity upstream   0.608  engine   0.606  difference -0.002 [-0.005, +0.002]  within the margin
+  DNSMOS             upstream   2.735  engine   2.730  difference -0.005 [-0.021, +0.010]  within the margin
+  DNSMOS P.808       upstream   3.630  engine   3.613  difference -0.017 [-0.036, +0.001]  within the margin
+  UTMOS              upstream   3.435  engine   3.420  difference -0.016 [-0.051, +0.017]  NOT ESTABLISHED
+  duration ratio     upstream  10.430  engine  10.472  ratio +1.004 [+0.994, +1.014]  within the margin
+
+other, zh, sentence: 40 jobs
+  error rate         upstream   1.103%  engine   1.103%  difference +0.000 [-0.288, +0.262]  within the margin
+  speaker similarity upstream   0.561  engine   0.562  difference +0.000 [-0.004, +0.005]  within the margin
+  DNSMOS             upstream   2.555  engine   2.570  difference +0.016 [-0.008, +0.039]  within the margin
+  DNSMOS P.808       upstream   3.534  engine   3.523  difference -0.010 [-0.040, +0.018]  within the margin
+  UTMOS              upstream   2.386  engine   2.363  difference -0.023 [-0.063, +0.013]  NOT ESTABLISHED
+  duration ratio     upstream   9.289  engine   9.262  ratio +0.997 [+0.984, +1.010]  within the margin
+
+other, en, sentence: 40 jobs
+  error rate         upstream   2.506%  engine   2.673%  difference +0.167 [-0.726, +1.146]  NOT ESTABLISHED
+  speaker similarity upstream   0.673  engine   0.668  difference -0.005 [-0.009, -0.001]  within the margin
+  DNSMOS             upstream   3.151  engine   3.147  difference -0.004 [-0.024, +0.015]  within the margin
+  DNSMOS P.808       upstream   3.677  engine   3.681  difference +0.004 [-0.023, +0.032]  within the margin
+  UTMOS              upstream   4.078  engine   4.078  difference +0.000 [-0.040, +0.045]  within the margin
+  duration ratio     upstream  10.538  engine  10.411  ratio +0.988 [+0.975, +1.001]  within the margin

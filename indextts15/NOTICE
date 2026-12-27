@@ -1,0 +1,31 @@
+IndexTTS 1.5 inference engine
+
+This directory contains work derived from the following projects.
+
+index-tts-vllm (https://github.com/Ksuriuri/index-tts-vllm), Apache License 2.0
+    The computations, the text front end (itts/text.py) and the interface of the service (itts/server.py) follow its code.
+    It is itself derived from IndexTTS (https://github.com/index-tts/index-tts, bilibili Index), Tortoise TTS (Apache
+    License 2.0) and BigVGAN (MIT License, Copyright (c) 2024 NVIDIA CORPORATION, see LICENSES/BigVGAN-MIT.txt).
+
+IndexTTS-1.5 (https://huggingface.co/IndexTeam/IndexTTS-1.5), bilibili Index
+    The model itself is not part of this directory.  assets/, which the installer takes from the release, is a secondary
+    development based on it, "bilibili Index Inside":
+    assets/draft.pt is a small network that guesses tokens of speech.  Its embeddings and its last matrix began as those
+    of the model's language model, and it was trained on tokens that had been generated with the model;
+    assets/rounding.pt says for each weight of the language model which integer near it the engine takes.
+    LICENSES/INDEX_MODEL_LICENSE, the bilibili Index-TTS model licence, applies to the model and to these two files.  It
+    permits non-commercial use; for commercial use it asks for registration and written permission beforehand.
+
+vLLM (https://github.com/vllm-project/vllm), Apache License 2.0, and PyTorch (BSD 3-Clause License)
+    The rules by which a token is drawn (itts/kernels/lm_sample.h) follow vLLM's sampler and PyTorch's random numbers.
+
+WeTextProcessing (https://github.com/wenet-e2e/WeTextProcessing), Apache License 2.0
+    itts/text.py applies its grammars, which are installed with it, and follows its token parser.
+
+Formulas were reimplemented, without copying code, from torchaudio (BSD 2-Clause License: resampling, mel filters),
+SpeechBrain (Apache License 2.0: ECAPA-TDNN) and GPTQ (Apache License 2.0: rounding of weights).
+
+Data.  assets/draft.pt was trained, and assets/rounding.pt was made, with voices from these collections of recordings:
+Common Voice 17 (CC0), LibriTTS-R, VCTK, FLEURS and YODAS (Creative Commons Attribution 4.0 or 3.0) and AISHELL-3 (Apache
+License 2.0).  The texts are from Wikipedia (Creative Commons Attribution-ShareAlike 4.0), Common Voice and FLEURS.  None of
+the recordings and texts are part of this directory.

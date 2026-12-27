@@ -1,0 +1,74 @@
+The engine over HTTP on an otherwise idle RTX 4090, installed and started as README.md says, 26 December 2026.
+
+benchmarks/service.py speed, 20:33 to 20:34 UTC and once more 20:39 to 20:41 UTC: one request at a time, the same twelve recordings, texts and
+seeds in every cell as for upstream; median, then the fastest and the slowest, and the mean length of the speech.  A new voice is one that the
+engine has not met before.  Of the two runs, the one that needed less time for a second of speech counts for every cell, for upstream as well:
+other programs on the same computer can only make it slower.
+
+short_zh   wav  new   voice: median    36.3 ms,    31.3 to    44.0, for   3.78 s of speech; the other run: median    36.4 ms
+short_en   wav  new   voice: median    41.7 ms,    32.2 to    52.3, for   4.38 s of speech; the other run: median    41.5 ms
+medium_zh  wav  new   voice: median    93.6 ms,    75.2 to   101.8, for  11.34 s of speech; the other run: median    93.9 ms
+medium_en  wav  new   voice: median    93.5 ms,    71.0 to   100.7, for  11.09 s of speech; the other run: median    88.8 ms
+fusion2_zh wav  new   voice: median    89.1 ms,    78.9 to   112.9, for  11.00 s of speech; the other run: median    97.7 ms
+fusion2_en wav  new   voice: median    97.8 ms,    92.0 to   111.6, for  12.03 s of speech; the other run: median    96.1 ms
+fusion5_zh wav  new   voice: median   103.7 ms,    95.9 to   127.4, for  11.43 s of speech; the other run: median   106.4 ms
+few_zh     wav  new   voice: median   123.1 ms,   103.3 to   139.7, for  24.99 s of speech; the other run: median   121.1 ms
+long_zh    wav  new   voice: median   197.9 ms,   171.0 to   209.3, for  51.86 s of speech; the other run: median   194.2 ms
+long_en    wav  new   voice: median   242.2 ms,   225.4 to   268.1, for  46.48 s of speech; the other run: median   247.5 ms
+longer_zh  wav  new   voice: median   344.3 ms,   309.8 to   383.7, for 112.16 s of speech; the other run: median   345.9 ms
+short_zh   wav  known voice: median    32.9 ms,    26.9 to    37.3, for   3.83 s of speech; the other run: median    32.9 ms
+short_en   wav  known voice: median    36.7 ms,    32.2 to    49.8, for   4.56 s of speech; the other run: median    37.0 ms
+medium_zh  wav  known voice: median    84.4 ms,    77.8 to    99.4, for  11.17 s of speech; the other run: median    84.9 ms
+medium_en  wav  known voice: median    87.0 ms,    75.8 to    97.2, for  11.24 s of speech; the other run: median    87.3 ms
+fusion2_zh wav  known voice: median    86.5 ms,    76.8 to    98.6, for  11.39 s of speech; the other run: median    86.7 ms
+fusion2_en wav  known voice: median    90.5 ms,    73.1 to   112.3, for  11.65 s of speech; the other run: median    90.5 ms
+fusion5_zh wav  known voice: median    90.9 ms,    81.7 to   106.8, for  11.82 s of speech; the other run: median    91.7 ms
+few_zh     wav  known voice: median   118.3 ms,   102.1 to   128.8, for  24.80 s of speech; the other run: median   118.5 ms
+long_zh    wav  known voice: median   199.1 ms,   170.5 to   212.4, for  53.06 s of speech; the other run: median   198.9 ms
+long_en    wav  known voice: median   235.1 ms,   216.3 to   267.4, for  46.00 s of speech; the other run: median   236.2 ms
+longer_zh  wav  known voice: median   339.8 ms,   312.7 to   379.4, for 112.89 s of speech; the other run: median   342.0 ms
+short_zh   opus new   voice: median    46.2 ms,    39.3 to    53.4, for   3.69 s of speech; the other run: median    46.7 ms
+short_en   opus new   voice: median    50.2 ms,    43.1 to    66.5, for   4.57 s of speech; the other run: median    49.0 ms
+medium_zh  opus new   voice: median   111.8 ms,    92.4 to   121.9, for  11.80 s of speech; the other run: median   109.3 ms
+medium_en  opus new   voice: median   104.2 ms,    81.2 to   122.0, for  10.96 s of speech; the other run: median   108.1 ms
+fusion2_zh opus new   voice: median   110.1 ms,    89.8 to   145.7, for  11.17 s of speech; the other run: median   103.5 ms
+fusion2_en opus new   voice: median   112.0 ms,   103.0 to   146.2, for  12.04 s of speech; the other run: median   110.5 ms
+fusion5_zh opus new   voice: median   120.0 ms,   104.2 to   137.8, for  11.48 s of speech; the other run: median   126.3 ms
+few_zh     opus new   voice: median   138.0 ms,   124.0 to   163.0, for  25.01 s of speech; the other run: median   139.3 ms
+long_zh    opus new   voice: median   232.1 ms,   204.8 to   250.1, for  52.15 s of speech; the other run: median   226.8 ms
+long_en    opus new   voice: median   283.6 ms,   265.1 to   327.6, for  47.26 s of speech; the other run: median   287.8 ms
+longer_zh  opus new   voice: median   436.3 ms,   388.6 to   517.6, for 112.93 s of speech; the other run: median   469.9 ms
+short_zh   opus known voice: median    42.9 ms,    35.5 to    46.5, for   3.83 s of speech; the other run: median    43.0 ms
+short_en   opus known voice: median    46.4 ms,    41.8 to    60.3, for   4.56 s of speech; the other run: median    47.1 ms
+medium_zh  opus known voice: median    99.5 ms,    91.1 to   115.7, for  11.17 s of speech; the other run: median    98.8 ms
+medium_en  opus known voice: median   100.3 ms,    87.9 to   114.9, for  11.24 s of speech; the other run: median   102.0 ms
+fusion2_zh opus known voice: median   101.9 ms,    91.8 to   114.7, for  11.39 s of speech; the other run: median   101.0 ms
+fusion2_en opus known voice: median   105.3 ms,    87.1 to   130.5, for  11.65 s of speech; the other run: median   106.5 ms
+fusion5_zh opus known voice: median   105.1 ms,    95.0 to   122.4, for  11.82 s of speech; the other run: median   105.5 ms
+few_zh     opus known voice: median   133.8 ms,   124.6 to   143.5, for  24.80 s of speech; the other run: median   134.6 ms
+long_zh    opus known voice: median   229.7 ms,   204.0 to   244.1, for  53.06 s of speech; the other run: median   229.5 ms
+long_en    opus known voice: median   279.5 ms,   262.4 to   317.1, for  46.00 s of speech; the other run: median   279.1 ms
+longer_zh  opus known voice: median   451.7 ms,   379.5 to   482.5, for 112.89 s of speech; the other run: median   459.5 ms
+
+benchmarks/service.py load, 20:34 to 20:36 UTC: requests of four kinds (short_zh, short_en, medium_zh, medium_en), 10 seconds per line; every client sends its
+next request as soon as it has the answer to the one before.
+
+  1 clients, opus, new   voices:  12.95 requests/s,   99.9 x real time, latency p50 73 p95 117 max 126 ms
+  2 clients, opus, new   voices:  20.73 requests/s,  159.3 x real time, latency p50 94 p95 148 max 167 ms
+  4 clients, opus, new   voices:  30.37 requests/s,  234.1 x real time, latency p50 129 p95 202 max 243 ms
+  8 clients, opus, new   voices:  39.17 requests/s,  302.6 x real time, latency p50 183 p95 312 max 359 ms
+ 16 clients, opus, new   voices:  42.73 requests/s,  327.7 x real time, latency p50 337 p95 553 max 656 ms
+ 32 clients, opus, new   voices:  42.53 requests/s,  328.8 x real time, latency p50 687 p95 930 max 1056 ms
+  1 clients, opus, known voices:  13.51 requests/s,  105.3 x real time, latency p50 71 p95 114 max 134 ms
+  2 clients, opus, known voices:  21.79 requests/s,  170.4 x real time, latency p50 93 p95 141 max 163 ms
+  4 clients, opus, known voices:  32.54 requests/s,  253.0 x real time, latency p50 124 p95 186 max 215 ms
+  8 clients, opus, known voices:  42.63 requests/s,  331.0 x real time, latency p50 180 p95 289 max 324 ms
+ 16 clients, opus, known voices:  46.15 requests/s,  358.2 x real time, latency p50 347 p95 508 max 561 ms
+ 32 clients, opus, known voices:  46.23 requests/s,  358.8 x real time, latency p50 638 p95 856 max 910 ms
+
+Long sentences (medium_zh, medium_en) with twelve new voices each, Opus, milliseconds per stage.  Upstream 1.0: inside its own process, with a
+synchronisation behind every stage.  The engine: from the log of the service.
+
+upstream 1.0 24 requests: total 909.1  audio 11.5  tokens 269.3  text 15.9  conditioning 13.1  lm 758.2  latent 15.6  speaker 9.1  vocoder 81.7
+  others (recording, spectrograms, rest): 24.6  (the vocoder includes the speaker embedding)
+engine 24 requests: audio 11.2  total 103.5  load 0.4  queue 0.0  prepare 4.5  speech tokens 72.7  render 12.2  encode 13.2
