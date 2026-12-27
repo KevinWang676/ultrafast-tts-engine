@@ -2,17 +2,22 @@
 
 import asyncio
 import collections
+import contextlib
+import gzip
 import http.server
 import os
+import re
+import sys
 import threading
 import time
+import tracemalloc
 
-import httpx
 import pytest
 
 from cv3 import files, storage
 
 SOUND = bytes(range(256)) * 400  # about 100 kB
+BOMB = gzip.compress(gzip.compress(bytes(64 << 20)))  # 64 MiB in less than a kilobyte
 
 
 class Store(http.server.ThreadingHTTPServer):
@@ -62,17 +67,50 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.answer(503)
         elif path == "/moved":
             self.answer(302, Location="/ok")
+        elif path == "/moved-bomb":
+            self.answer(302, BOMB, Location="/ok", **{"Content-Encoding": "gzip, gzip"})
+        elif path == "/bomb":
+            self.answer(200, BOMB, **{"Content-Encoding": "gzip, gzip"})
+        elif path == "/label":  # some stores give back whatever they were told
+            self.answer(200, SOUND, **{"Content-Encoding": "aws-chunked, uncompressed"})
+        elif path.startswith("/step"):  # one of three; sets a cookie, and wants to see those of the steps before
+            step = int(path[-1])
+            if step == 2 and n == 1:
+                self.server.go.wait(10)
+            if self.headers.get("Cookie", "") != "; ".join(f"step{i}=done" for i in range(1, step)):
+                self.answer(400)
+            else:
+                more = {"Location": f"/step{step + 1}", "Set-Cookie": f"step{step}=done; Path=/"}
+                self.answer(302 if step < 3 else 200, SOUND, **more)
+        elif path in ("/private", "/here", "/elsewhere"):  # needs a login, or leads there, by one of the host's names
+            known = self.headers.get("Authorization") == "Basic dXNlcjpzZWNyZXQ="  # user:secret
+            name = "127.0.0.1" if path == "/here" else "localhost"
+            more = {"Location": f"http://{name}:{self.server.server_port}/private"}
+            self.answer((200 if path == "/private" else 302) if known else 401, SOUND, **more)
+        elif path == "/guess":  # leads somewhere with a login of its own choice
+            address = self.server.address.replace("//", "//user:secret@")
+            self.answer(302, Location=address + "/private")
         elif path == "/file":
             self.answer(302, Location="file:///etc/passwd")
         elif path == "/circle":
             self.answer(302, Location="/circle")
-        elif path == "/endless":  # does not say how long it is
-            self.send_response(200)
+        elif path in ("/endless", "/moved-endless"):  # does not say how long it is
+            self.send_response(200 if path == "/endless" else 302)
             self.send_header("Connection", "close")
+            self.send_header("Location", "/ok")
             self.end_headers()
             self.close_connection = True
             while True:
                 self.wfile.write(SOUND)
+        elif path == "/crumbs":  # one byte at a time, as fast as possible
+            self.send_response(200)
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            while True:
+                self.wfile.write(b"1\r\n.\r\n" * 10000)
+        elif path == "/hints":  # what may come before an answer
+            while True:
+                self.wfile.write(b"HTTP/1.1 103 Early Hints\r\n\r\n" * 2000)
         elif path == "/drip-head":
             self.drip(b"HTTP/1.1 200 OK\r\nX-Slow: " + bytes(5000))
         elif path == "/drip-body":
@@ -92,7 +130,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 @pytest.fixture
 def store(monkeypatch):
-    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
     monkeypatch.setattr(storage, "PAUSES", (0.01, 0.01, 0.01))
     server = Store()
     yield server
@@ -100,17 +138,27 @@ def store(monkeypatch):
     server.server_close()
 
 
+@contextlib.asynccontextmanager
+async def downloads(max_bytes=1 << 20):
+    these = storage.Downloads(max_bytes)
+    try:
+        yield these
+    finally:
+        these.close()
+        assert not these._thread.is_alive()
+
+
 def load(url, max_bytes=1 << 20):
     async def run():
-        async with httpx.AsyncClient(timeout=storage.TIMEOUTS, follow_redirects=True) as client:
-            return await storage.download(client, url, max_bytes)
+        async with downloads(max_bytes) as get:
+            return await get(url)
 
     return asyncio.run(run())
 
 
 # ---- downloads -----------------------------------------------------------------------------------
 def test_passing_failures_are_tried_again(store):
-    for path, requests in ("/ok", 1), ("/second", 2), ("/torn", 2), ("/moved", 1):
+    for path, requests in ("/ok", 1), ("/second", 2), ("/torn", 2), ("/moved", 1), ("/label", 1):
         assert load(store.address + path) == SOUND and store.hits[path] == requests, path
     assert load(f"  {store.address}/ok\n") == SOUND
 
@@ -137,6 +185,47 @@ def test_the_size_is_limited(store, path):
     assert store.hits[path] == 1
 
 
+def test_nothing_is_decompressed(store):
+    """Without an end, a kilobyte could fill the memory"""
+    with pytest.raises(ValueError, match="sends the recording compressed"):
+        load(store.address + "/bomb")
+
+
+@pytest.mark.parametrize("path", ["/moved-endless", "/moved-bomb"])
+def test_what_comes_with_a_redirect_is_not_loaded(store, monkeypatch, path):
+    """httpx would do that, without any limit, before it goes on."""
+    monkeypatch.setattr(storage, "DOWNLOAD_SECONDS", 2)
+    tracemalloc.start()
+    try:
+        assert load(store.address + path) == SOUND
+        assert tracemalloc.get_traced_memory()[1] < 32 << 20
+    finally:
+        tracemalloc.stop()
+
+
+def test_cookies_are_for_one_download(store):
+    """They pass from one redirect to the next, but not to another download at the same time or a later one."""
+
+    async def run():
+        async with downloads() as get:
+            first = asyncio.create_task(get(url := store.address + "/step1"))
+            while not store.hits["/step2"]:
+                await asyncio.sleep(0.01)
+            others = [await get(url), await get(url)]  # while the first one waits for the second step
+            store.go.set()
+            return [await first, *others]
+
+    assert asyncio.run(run()) == [SOUND] * 3
+
+
+def test_a_login_is_for_one_host(store):
+    address = store.address.replace("//", "//user:secret@")
+    assert load(address + "/private") == load(address + "/here") == SOUND
+    for url in (address + "/elsewhere", store.address + "/guess"):
+        with pytest.raises(ValueError, match="status 401"):
+            load(url)
+
+
 @pytest.mark.parametrize("path", ["/drip-head", "/drip-body"])
 def test_the_time_is_limited(store, monkeypatch, path):
     """A server that sends something all the time, but next to nothing, never exceeds the limits for a pause."""
@@ -150,17 +239,23 @@ def test_the_time_is_limited(store, monkeypatch, path):
 @pytest.mark.parametrize(
     "url",
     ["", "voice.wav", "/etc/passwd", "file:///etc/passwd", "ftp://host/a", "http://", "http:///a", "http://[/a"]
+    + ["http://:80/a", "http://user:secret@[::1/a", "http://user:secret@a\u2100b/", "http://user:sec/ret@host/a"]
     + [
         "http://127.0.0.1:99999/",
         "http://127.0.0.1:x/",
         "http://a\x00b/",
         "http://" + "a" * 300 + "/",
         "http://\ud83d/",
+        "http://user:secret@xn--/",
     ],
 )
 def test_odd_urls(store, url):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError) as error:
         load(url)
+    assert re.fullmatch(  # in words of its own, and not in those of a library, which might contain the URL
+        r"the URL .+|cannot load anything from [\w.-]+ \(\w+\)|[\w.-]+ cannot be reached or .+", str(error.value)
+    )
+    assert not re.search("sec|None", str(error.value))
 
 
 def test_what_a_url_names():
@@ -179,6 +274,54 @@ def test_what_a_url_names():
     ):
         want = url if name is None else url[: url.index("/", 8) + 1] + name
         assert storage.unsigned(url) == want
+
+
+# ---- the thread ----------------------------------------------------------------------------------
+@pytest.fixture
+def quick_turns():
+    """Threads get the interpreter as soon as in the service (server.py, main)."""
+    before = sys.getswitchinterval()
+    sys.setswitchinterval(5e-4)
+    yield
+    sys.setswitchinterval(before)
+
+
+@pytest.mark.parametrize("path", ["/crumbs", "/hints"])
+def test_a_busy_download_holds_up_nobody(store, monkeypatch, quick_turns, path):
+    monkeypatch.setattr(storage, "DOWNLOAD_SECONDS", 1)
+
+    async def run():
+        async with downloads() as get:
+            loading, turns = asyncio.create_task(get(store.address + path)), 0
+            while not loading.done():
+                await asyncio.sleep(0.001)
+                turns += 1
+            with pytest.raises(ValueError, match="did not deliver"):
+                loading.result()
+            return turns
+
+    assert asyncio.run(run()) > 50  # in the same event loop there would be about ten
+
+
+def test_downloads_can_be_stopped(store):
+    """One of them by the request that wants it, and the rest by the end of the service"""
+
+    async def run():
+        async def started(path):
+            task = asyncio.create_task(get(store.address + path))
+            while not store.hits[path]:
+                await asyncio.sleep(0.001)
+            return task
+
+        async with downloads() as get:
+            assert await get(store.address + "/ok") == SOUND
+            (await started("/drip-body")).cancel()
+            assert await asyncio.to_thread(store.left.wait, 2)
+            last = await started("/wait")
+        with pytest.raises(asyncio.CancelledError):
+            await last
+
+    asyncio.run(run())
 
 
 # ---- recordings in memory ------------------------------------------------------------------------

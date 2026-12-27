@@ -5,21 +5,24 @@
             a recording that takes minutes to decode is given up and does not hold up anybody else
   overload  requests beyond the queue are refused at once, all the others are served
   cancel    clients that hang up set free whatever they occupied
-  soak      mixed requests, some of them as above, many with a new voice: no errors, no growth of memory or handles, no
-            drift of the latency; clips without audible speech only where the engine has given up a segment (README.md,
-            Failed segments)
+  soak      mixed requests, some of them as above, many with a new voice, and half of them with a signed URL instead of
+            the recording: no errors, no growth of memory or handles, no drift of the latency; clips without audible
+            speech only where the engine has given up a segment (README.md, Failed segments)
 
-After every part the service has to be idle again and as fast as before.  On the host of the service, --pid adds memory
-and handles of the process to the soak, and --neighbours starts so many other processes that keep the GPU busy, as
-other models on the same card do.  The API key is taken from VOICE_SERVICE_API_KEY.  The exit status is 1 if any check
-failed.
+After every part the service has to be idle again and as fast as before.  This has to run on the host of the service.
+--pid adds memory and handles of its process to the soak, and --neighbours starts so many other processes that keep the
+GPU busy, as other models on the same card do.  The API key is taken from VOICE_SERVICE_API_KEY.  The exit status is 1
+if any check failed.
 """
 
 import argparse
 import concurrent.futures as cf
 import functools
+import http.server
 import io
+import itertools
 import os
+import random
 import re
 import statistics
 import struct
@@ -27,6 +30,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 import uuid
 from pathlib import Path
 
@@ -104,6 +108,35 @@ def endless() -> bytes:
     """An MP3 file whose tags keep ffmpeg busy for minutes, because it compares each with all the others."""
     tags = b"".join(b"TXXX" + struct.pack(">I2x", 9) + b"\3%06d\0x" % i for i in range(200_000))
     return b"ID3\4\0\0" + bytes(len(tags) >> s & 127 for s in (21, 14, 7, 0)) + tags + bytes(5000)
+
+
+class Store(http.server.BaseHTTPRequestHandler):
+    """An object store with the recordings in `kept`; it keeps connections open"""
+
+    protocol_version = "HTTP/1.1"
+    kept: dict[str, bytes] = {}
+
+    def do_GET(self):
+        content = self.kept.get(urllib.parse.unquote(self.path.partition("?")[0]), b"")
+        time.sleep(random.uniform(0, 0.05))  # as if it was further away
+        self.send_response(200 if content else 404)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
+
+    def log_message(self, *_):
+        pass
+
+
+class Web(http.server.ThreadingHTTPServer):
+    """A server in threads of its own.  Clients do not wait for a place in its queue: many come at the same time"""
+
+    request_queue_size, daemon_threads = 128, True
+
+    def __init__(self, handler: type):
+        super().__init__(("127.0.0.1", 0), handler)
+        self.base = f"http://127.0.0.1:{self.server_port}"
+        threading.Thread(target=self.serve_forever, daemon=True).start()
 
 
 def metric(name: str) -> float:
@@ -273,6 +306,18 @@ def cancel() -> None:
 
 def soak() -> None:
     jobs, rows, levels, given_up = workload.jobs(args.jobs), [], [], metric("engine_segments_failed")
+    # Draws of its own: what is asked for does not depend on them
+    base, draw, urls = Web(Store).base, random.Random(0), itertools.count()
+
+    def signed(name: str, audio: bytes) -> str:
+        """The URL of a recording, each time with another signature"""
+        Store.kept[name] = audio
+        return f"{base}{urllib.parse.quote(name)}?X-Amz-Signature={draw.getrandbits(64):x}"
+
+    # The service keeps up to 256 MiB of recordings by URL.  With so many from now on, its memory does not grow by them
+    with cf.ThreadPoolExecutor(8) as pool:
+        padded = VOICE + bytes(5 << 20)
+        list(pool.map(lambda i: service.call(args.url, SHORT, signed("/padded.wav", padded) + f"&n={i}"), range(52)))
     start = time.perf_counter()
     end = start + args.seconds
 
@@ -286,9 +331,16 @@ def soak() -> None:
         job, fmt = jobs[rng.integers(len(jobs))], ("wav", "mp3", "opus")[rng.integers(3)]
         speed = float(rng.choice([0.5, 0.8, 1, 1, 1, 1.3, 2]))
         audio, peak = voice(job["audio"])
-        if rng.random() < 0.3:
-            audio = service.new(sf.read(job["audio"]))
-        _, body = service.call(args.url, job, audio, fmt, speed)  # raises if the answer is not 200
+        name, new = "/" + job["audio"].lstrip("/"), rng.random() < 0.3
+        if new:
+            name, audio = f"/{uuid.uuid4().hex}.wav", service.new(sf.read(job["audio"]))
+        source = audio
+        if draw.random() < 0.5:
+            next(urls)
+            source = signed(name, audio)
+        _, body = service.call(args.url, job, source, fmt, speed)  # raises if the answer is not 200
+        if new:
+            Store.kept.pop(name, None)
         x, rate = sf.read(io.BytesIO(body), dtype="float32")
         seconds, least, most = len(x) / rate, 0.02 * len(job["text"]), 60 + 0.8 * len(job["text"].encode())
         good = rate in (24000, 48000) and np.abs(x).max() > peak / 8 and least < seconds * speed < most
@@ -343,7 +395,7 @@ def soak() -> None:
         all(bad <= (given_up if k == "speech" else 0) for k, (_, bad) in kinds.items()),
         f"{args.seconds:.0f} s, {args.clients} clients, {sum(r[2] for r in rows) / 3600:.1f} hours of speech; "
         + ", ".join(f"{n} x {k}" + (f" ({bad} BAD)" if bad else "") for k, (n, bad) in kinds.items())
-        + f"; segments that the engine has given up: {given_up:.0f}",
+        + f"; {next(urls)} of the first with URLs; segments that the engine has given up: {given_up:.0f}",
     )
 
     def quarter(i, f):

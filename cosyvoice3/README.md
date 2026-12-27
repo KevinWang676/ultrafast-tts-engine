@@ -88,10 +88,11 @@ characters. Control tokens work as [in upstream](https://github.com/QwenAudio/Co
 
 **Security.** By default, only programs on the same computer can reach the service. `COSYVOICE_HTTP_HOST=0.0.0.0` opens it
 for others; as it speaks plain HTTP, put a proxy with TLS in front of it then. It downloads whatever `prompt_audio_url`
-names, also from the internal network of its host, so give the key only to applications that you trust with that. Only load
-model files that the installer has checked: PyTorch before 2.10 has
-[a flaw](https://github.com/advisories/GHSA-63cw-57p8-fm3p) that lets a manipulated file run code. Requests to the service
-cannot make use of it, because model files are only loaded at the start.
+names, also from the internal network of its host, and it follows wherever the server behind that URL sends it. So give the
+key only to applications that you trust with that. What such a server sends can do little harm: it is 25 MB at most, within
+a minute, and nothing that would have to be decompressed, and other requests go on, however it comes. Only load model files
+that the installer has checked: PyTorch before 2.10 has [a flaw](https://github.com/advisories/GHSA-63cw-57p8-fm3p) that lets
+a manipulated file run code. Requests to the service cannot make use of it, because model files are only loaded at the start.
 
 ## Settings
 
@@ -121,7 +122,7 @@ Environment variables:
 ## Operation
 
 * If the GPU reports an error, or nothing is completed for `COSYVOICE_STALL_SECONDS` although requests are waiting, the
-  process ends, and `run.sh` starts a new one after 3 seconds.
+  process ends, and `run.sh` starts a new one after 3 seconds. Only settings with invalid values end `run.sh` as well.
 * The log has one line for every synthesis, with the time spent in each stage, and one for every request that fails, with
   the reason. What costs next to nothing, a `HIT` or an answer with 401 or 413, is only counted in `/metrics`, like all
   answers, by status.
@@ -141,9 +142,9 @@ Environment variables:
 
 One or two segments in a hundred fail in the model itself, in upstream as well. Either they contain no speech, or the model
 finds no end and is stopped at 20 speech tokens per text token; then the text is mostly incomplete or followed by noise. The
-engine notices both and makes the segment again with other random numbers. After `COSYVOICE_ATTEMPTS` failures it delivers
-the last result. `cosyvoice_engine_attempts_mute` and `cosyvoice_engine_attempts_no_end` count failed attempts,
-`cosyvoice_engine_segments_failed` segments without a good one.
+engine notices both, a mute segment by its level (`docs/results/mute.txt`), and makes the segment again with other random
+numbers. After `COSYVOICE_ATTEMPTS` failures it delivers the last result. `cosyvoice_engine_attempts_mute` and
+`cosyvoice_engine_attempts_no_end` count failed attempts, `cosyvoice_engine_segments_failed` segments without a good one.
 
 The engine does not notice when the model ends too early. One or two segments in a thousand are shorter than half of their
 usual length, also in upstream, and in some of them a part of the text is missing.

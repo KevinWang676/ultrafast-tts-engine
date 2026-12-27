@@ -244,3 +244,49 @@ The engine was made for an application that used upstream's model server behind 
     started 63 more, to no use, because the variable `OMP_NUM_THREADS` was not set as in the measurements before.
     `deploy/run.sh` sets it now. Speed and throughput are the same with and without it.
   - `results/equivalence.txt` is now from that computer, with the corrected tests.
+* 2026-12-27 01:31 UTC, section 5, after publication. No limit was changed. All of this was found by reviews, of this engine
+  and of the next one in this repository, and by the endurance test, and is corrected in version 1.0.1. Nothing that computes
+  speech was changed.
+  - **A server behind `prompt_audio_url` could fill the memory.** The size of a recording was only checked after the HTTP
+    library had decompressed what came: a body of 294 bytes, compressed several times over, took 8.5 GiB. And when a server
+    redirects, the library first loads all that it sends along, without any limit. Now the service follows redirects by
+    itself, reads nothing that it does not need, and refuses compressed answers.
+  - **Such a server could also bring the service to a standstill**, for up to a minute. With a recording that comes one byte
+    at a time, or with headers that do not end, it kept the thread busy that serves all requests, and a short sentence took
+    1.4 seconds instead of 68 ms. Now downloads have a thread of their own, and it takes 119 ms.
+  - **Large recordings could take many seconds** on a computer whose memory is in pieces. NumPy asks Linux for huge pages when
+    it makes a large array, and the kernel then tries to put some together. On the computer of the measurements that once took
+    25 seconds for 64 MiB, instead of 30 ms without huge pages. `deploy/run.sh` and the tests now switch them off.
+  - **Some mute segments went unnoticed**, most of them with very quiet recordings. The endurance test found one: 15 seconds
+    of near silence instead of a sentence. A segment counted as mute if it was 12 dB quieter than the recording and its level
+    varied by less than 15 dB. But nothing is left in 16 bits of the softer parts of such noise, so its level seemed to vary
+    more, and with the quietest recordings the noise is not always 12 dB quieter. Now it has to be 6 dB quieter, the limit for
+    the variation is 4 dB more than that distance, and levels below -90 dB count as -90. In 14,772 segments with one attempt
+    each, mostly with very quiet recordings or difficult texts, 507 are mute by this rule and 473 by the old one. A speech
+    recogniser finds nothing of the text in 25 of the 34 others, a part in 7, and all of it in 2 with a loud tone in their
+    recording. Most of the 34 have no end either, and were made again for that reason; two mute ones would have been delivered
+    (`results/mute.txt`).
+  - The HTTP library kept the cookies that servers had set, and sent them along with later requests to the same host. A
+    password that was part of a malformed URL could get into the answer and into the log.
+  - Ctrl+C reached the process that decodes a recording as well. The request was then refused with 400, as if the recording
+    was unusable, although the service first answers the open requests.
+  - **Impatient clients could cause a restart.** If all of them gave up before a single segment was finished, and tried again
+    at once, for 30 seconds, the service took itself for hung. Now every pass of the language model counts as progress.
+  - **One kind of hang would have gone unnoticed.** If the thread that delivers the audio had got stuck, the language model
+    would have gone on with other requests, and none of them would have got its audio. Now the service also starts again if
+    one batch of audio is not delivered in time.
+  - When no page-locked memory was left, of which there is little under WSL2, requests failed with 503. Now the engine goes on
+    with ordinary memory.
+  - Settings with invalid values made `run.sh` start the service again and again. Now it ends with the reason.
+  - After it had been interrupted at a certain point, the installer stopped with an error until `assets/` was deleted.
+  - Two tests failed with the Python 3.11 of Ubuntu 22.04, which is 3.11.0rc1. There, an exception that leaves an asynchronous
+    context manager stays in memory until the garbage collector runs, and with it the recording it refers to. With this
+    version, these tests are skipped. It does no harm: the first 120 recordings of 24 MiB that could not be decoded took 340
+    MiB, and 600 more took nothing.
+  - With the corrected version, all parts of `benchmarks/robustness.py` were repeated, and all tests except those that compare
+    with upstream's code, because the stages that they compare are the same as before: twelve requests with recordings in four
+    formats give the same clips with both versions, bit for bit. So do 1,922 more with fixed seeds, among them all 722 of the
+    evaluation. In the endurance test, half of the requests for speech now name the recording by a signed URL, as those of a
+    website do. In ten minutes there were 7,097 requests, 2,839 of them with URLs, and no error; three of the clips are mute,
+    because the model failed three times in a row (`results/robustness_urls.txt`). Half an hour more had 9,209 requests, and
+    no error either; RAM rose by 3 % from the second quarter to the last.

@@ -6,13 +6,17 @@ import contextlib
 import dataclasses
 import http.server
 import io
+import os
 import re
+import signal
 import socket
+import subprocess
 import tempfile
 import threading
 import time
 import types
 import wave
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -23,9 +27,9 @@ import requests
 from cv3 import access, encode, storage
 from cv3.engine import RequestError, Unavailable
 from cv3.prompt import PromptError, decode_audio
-from cv3.server import Settings, create_app, http_server
+from cv3.server import Settings, create_app, http_server, main
 
-from .garbage import cycles
+from .garbage import cycles, python_makes_some
 
 KEY = "test-key"
 AUTH = {"Authorization": f"Bearer {KEY}"}
@@ -296,6 +300,20 @@ def test_reference_urls_are_downloaded_once(url, store):
         )
         assert r.status_code == 200
     assert hits["/voice.wav"] - before == 1
+
+
+def test_a_download_does_not_hold_up_other_requests(url, monkeypatch):
+    async def busy(*_):  # like one from a server that wants to do harm
+        time.sleep(1)
+        return VOICE
+
+    monkeypatch.setattr(storage, "download", busy)
+    body = dict(tts_text="a", prompt_text="嗯", prompt_audio_url="http://host/a.wav")
+    with cf.ThreadPoolExecutor(1) as pool:
+        loading = pool.submit(requests.post, url + "/tts_zeroshot", json=body, headers=AUTH, timeout=20)
+        time.sleep(0.2)
+        assert requests.get(url + "/health", timeout=0.5).ok and not loading.done()
+        assert loading.result().status_code == 200
 
 
 def test_an_error_page_is_not_taken_for_the_recording_forever(url, store):
@@ -610,6 +628,8 @@ def test_recordings_can_be_reduced_to_a_sample_rate(engine, settings, original):
 @pytest.mark.parametrize("with_id", [False, True])
 def test_recordings_are_released_at_once(engine, settings, store, monkeypatch, with_id):
     """After an error, too: its traceback refers to the frames of the service, and these to the recording."""
+    if python_makes_some():
+        pytest.skip("with this version of Python they stay until the garbage collector runs")
 
     def of_the_service(o):  # or of the engine
         files = "server.py", "storage.py", "test_server.py"
@@ -667,6 +687,30 @@ def test_the_log_tells_why_requests_fail(url, caplog):
         "INFO": f"id='{'i' * 32}' mode=zero_shot chars=7: 400 the text contains nothing that can be spoken",
         "WARNING": "id=None mode=zero_shot chars=4: 503 out of GPU memory",
     }
+
+
+def test_wrong_settings_end_the_service_with_status_2(monkeypatch, caplog):
+    monkeypatch.setenv("COSYVOICE_HTTP_PORT", "http")
+    with pytest.raises(SystemExit) as end:
+        main()
+    assert end.value.code == 2 and "COSYVOICE_HTTP_PORT: 'http' is not a number" in caplog.text
+
+
+def test_the_service_is_started_again_unless_its_settings_are_wrong(tmp_path):
+    """deploy/run.sh, with a stand-in for the service: it fails first, then it is killed, and at last it is misled"""
+    (service := tmp_path / "python").write_text(
+        f"""#!/bin/bash
+        echo "$@" $NUMPY_MADVISE_HUGEPAGE >> {tmp_path}/starts
+        case $(grep -c . {tmp_path}/starts) in 1) exit 1;; 2) kill -9 $$;; 3) exit 2;; esac"""
+    )
+    (pause := tmp_path / "sleep").write_text("#!/bin/bash\n")
+    service.chmod(0o755), pause.chmod(0o755)
+    script = Path(__file__).parents[1] / "deploy" / "run.sh"
+    given = os.environ | {"COSYVOICE_PYTHON": str(service), "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    given["NUMPY_MADVISE_HUGEPAGE"] = ""  # as if it was not set
+    done = subprocess.run([script], env=given, capture_output=True, text=True, timeout=20)
+    assert done.returncode == 2 and (tmp_path / "starts").read_text() == "-m cv3.server 0\n" * 3
+    assert re.findall(r"status (\d+)", done.stdout) == ["1", str(128 + signal.SIGKILL)]
 
 
 def test_settings_come_from_the_environment(monkeypatch):

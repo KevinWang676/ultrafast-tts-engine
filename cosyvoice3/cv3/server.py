@@ -23,7 +23,6 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Annotated, Literal
 
-import httpx
 import numpy as np
 import torch
 import uvicorn
@@ -142,10 +141,8 @@ class Service:
         self.engine, self.settings = engine, settings
         for fmt in encode.MEDIA_TYPES:  # a library that is missing has to show now, and not with the first request
             encode.encode(np.zeros(encode.RATE, np.int16), fmt)
-        self.http = httpx.AsyncClient(timeout=storage.TIMEOUTS, follow_redirects=True)
-        self.references = storage.References(
-            functools.partial(storage.download, self.http, max_bytes=settings.prompt_audio_max_bytes)
-        )
+        self.downloads = storage.Downloads(settings.prompt_audio_max_bytes)
+        self.references = storage.References(self.downloads)
         self.results = storage.Results(
             settings.result_cache_dir,
             seconds=settings.result_cache_ttl_seconds,
@@ -391,7 +388,7 @@ def create_app(engine: Engine, settings: Settings) -> FastAPI:
 
     @contextlib.asynccontextmanager
     async def lifespan(_):
-        async with service.http:
+        with contextlib.closing(service.downloads):
             yield
 
     app = FastAPI(title="CosyVoice 3 HTTP service", version=__version__, lifespan=lifespan)
@@ -476,7 +473,11 @@ def http_server(app: FastAPI, **options) -> uvicorn.Server:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # its lines contain the URLs of recordings with signatures
-    settings = Settings.from_env()
+    try:
+        settings = Settings.from_env()
+    except RuntimeError as exc:
+        log.critical("%s", exc)
+        sys.exit(2)  # run.sh would try the same settings again in vain
     if not api_key():
         log.warning(
             "all requests are refused: there is no key in VOICE_SERVICE_API_KEY, nor in a readable file with the name "

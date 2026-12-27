@@ -328,6 +328,7 @@ def test_playlists_are_not_followed(text, tmp_path, monkeypatch):
         ("import os; os.kill(os.getpid(), 6)", P.PromptError, r"decoder failed \(-6\)"),
         ("import sys; sys.exit('no idea')", P.PromptError, "no idea"),
         ("import os; os.kill(os.getpid(), 9)", RuntimeError, "was killed"),  # by the system, not because of the file
+        ("import os; os.kill(os.getpid(), 15)", RuntimeError, "was killed"),
     ],
 )
 def test_the_decoder_may_hang_or_crash(program, error, reason, monkeypatch):
@@ -346,6 +347,13 @@ def test_the_decoder_may_hang_or_crash(program, error, reason, monkeypatch):
     finally:
         with decode._next as spare:
             spare.kill()
+
+
+def test_a_signal_for_the_service_does_not_reach_the_decoder():
+    """Ctrl+C in a terminal goes to the whole group of processes."""
+    with P._FFmpeg()._start() as process:
+        assert os.getpgid(process.pid) == process.pid != os.getpgid(0)
+        process.kill()
 
 
 def test_many_recordings_at_once():

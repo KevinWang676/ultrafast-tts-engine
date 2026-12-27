@@ -2,6 +2,7 @@
 
 import collections
 import concurrent.futures as cf
+import math
 import os
 import queue
 import threading
@@ -236,12 +237,43 @@ def test_a_blocked_call_is_noticed_even_if_all_clients_leave(engine, monkeypatch
     assert "no progress" in report and engine.trouble(0.3) is None
 
 
+def test_audio_that_is_not_delivered_is_noticed(engine, monkeypatch):
+    """The thread that delivers it hangs, while the other one goes on with new requests."""
+    good, go, requests, end = next(jobs()), threading.Event(), [], time.monotonic() + 5
+    engine.synthesize(**good)
+    with monkeypatch.context() as m:
+        m.setattr("cv3.engine.is_mute", lambda *_: go.wait(20) and False)
+        while not (trouble := engine.trouble(0.5)) and time.monotonic() < end:
+            requests.append(engine.submit(**good))
+            time.sleep(0.05)
+        go.set()
+        assert all(len(r.future.result(20)) > 24000 for r in requests)
+    assert trouble and "no progress" in trouble and engine.trouble(0.5) is None
+    wait_until_idle(engine)
+
+
+def test_impatient_clients_are_not_a_hang(engine):
+    """They give up before anything is complete and try again at once, so there is always something to do."""
+    long, waiting = next(jobs()) | dict(text=TEXTS[5]), collections.deque()
+    engine.synthesize(**long)
+    end = time.monotonic() + 1.5
+    while time.monotonic() < end:
+        waiting.append(engine.submit(**long))
+        time.sleep(0.01)
+        if len(waiting) == 4:
+            waiting.popleft().future.cancel()
+        assert engine.trouble(0.5) is None
+    for r in waiting:
+        r.future.cancel()
+    wait_until_idle(engine)
+
+
 def test_a_request_after_a_long_pause_is_not_a_hang():
     """Not even if it arrives at the very moment in which somebody asks."""
     from cv3.engine import Engine
 
     class Idle:
-        fatal, progress = None, time.monotonic() - 100
+        fatal, progress, _delivering = None, time.monotonic() - 100, math.inf
 
         def _outstanding(self):
             self.progress = time.monotonic()
@@ -289,6 +321,22 @@ def test_lack_of_memory_is_the_problem_of_one_request(engine, monkeypatch, part,
     assert torch.cuda.memory_reserved() < before + (1 << 29)  # others need it, too
     assert engine.fatal is None and len(engine.synthesize(**good)) > 24000
     wait_until_idle(engine)
+
+
+def test_without_page_locked_memory(engine, monkeypatch):
+    """There is not much of it under WSL."""
+    good, real, refused = next(jobs()) | dict(text=TEXTS[4]), torch.empty, []  # a single segment
+    expected = engine.synthesize(**good | dict(audio=good["audio"] + b"with"))
+
+    def empty(*shape, pin_memory=False, **how):
+        if pin_memory:
+            refused.append(shape)
+            raise RuntimeError("CUDA error: out of memory")
+        return real(*shape, **how)
+
+    monkeypatch.setattr(torch, "empty", empty)
+    again = engine.synthesize(**good | dict(audio=good["audio"] + b"without"))  # the same voice, but it is not known
+    assert np.array_equal(again, expected) and len(refused) > 4
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
@@ -400,7 +448,7 @@ def test_mute_clips_are_recognised():
     from cv3.engine import is_mute
 
     rng, voice = np.random.default_rng(0), types.SimpleNamespace(loudness=-20.0)
-    syllables = np.repeat(rng.uniform(0.01, 1, 40), 2400)  # a level that varies every 0.1 s
+    syllables = np.repeat(10 ** rng.uniform(-2, 0, 40), 2400)  # a level that varies every 0.1 s, as much as in speech
 
     def clip(level, envelope=1.0):
         return (rng.normal(size=96000) * envelope * 10 ** (level / 20) * 32768).clip(-32768, 32767).astype(np.int16)
@@ -408,8 +456,13 @@ def test_mute_clips_are_recognised():
     assert is_mute(clip(-45), voice)  # soft noise
     assert is_mute(np.zeros(96000, np.int16), voice) and is_mute(np.zeros(100, np.int16), voice)
     assert not is_mute(clip(-20, syllables), voice)
-    assert not is_mute(clip(-40, syllables), voice)  # whispered
+    assert not is_mute(clip(-30, syllables), voice)  # whispered
     assert not is_mute(clip(-25), voice)  # loud noise is something else
+
+    voice.loudness = -57.0  # a very quiet recording: the noise of a mute clip is not much quieter
+    assert is_mute(clip(-67), voice)
+    assert is_mute(clip(-84, np.repeat([1, 0.2], 48000)), voice)  # the softer half is gone in 16 bits
+    assert not is_mute(clip(-55, syllables), voice) and not is_mute(clip(-62, syllables), voice)
 
 
 def test_failed_segments_are_made_again(engine, monkeypatch):

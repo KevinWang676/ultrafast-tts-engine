@@ -29,6 +29,7 @@ import contextlib
 import gc
 import hashlib
 import logging
+import math
 import os
 import queue
 import threading
@@ -53,7 +54,7 @@ MODES = ("zero_shot", "instruct", "cross_lingual")
 MIN_RATIO, MAX_RATIO = 2, 20  # bounds of the speech length in tokens per text token
 SILENT, MAX_SILENT = frozenset((1, 2, 28, 29, 55, 248, 494, 2241, 2242, 2322, 2323)), 5
 IDLE_SECONDS, SPARE_MEMORY = 5.0, 256 << 20  # after so much idle time, memory beyond this is given back
-MUTE_LEVEL, MUTE_RANGE = -12.0, 15.0  # dB, see is_mute
+MUTE_DROP, MUTE_RANGE, FAINTEST = 6.0, 4.0, -90.0  # dB, see is_mute
 
 
 class RequestError(ValueError):
@@ -130,11 +131,13 @@ def drop_long_silences(tokens: np.ndarray) -> np.ndarray:
 
 
 def is_mute(pcm: np.ndarray, voice: Prompt) -> bool:
-    """Whether a clip contains no speech: it is much quieter than the recording of the voice, and at an almost constant
-    level.  Of 2888 clips made in one attempt each, 18 meet both conditions (14 to 40 dB quieter, with a range of 2 to
-    13 dB), and they are the ones in which a speech recogniser finds next to nothing of the text."""
+    """Whether a clip contains no speech, only noise: it is quieter than the recording of the voice, and its level
+    varies too little for speech.  The quieter a clip is, the more it may vary and still count as mute.  The measurement
+    behind the limits is in docs/results/mute.txt.  In 16 bits, nothing is left of what is quieter than the faintest
+    level."""
     quiet, loud = levels(pcm.astype(np.float32) / 32768, SAMPLE_RATE)
-    return loud < voice.loudness + MUTE_LEVEL and loud - quiet < MUTE_RANGE
+    drop = voice.loudness - loud
+    return drop > MUTE_DROP and loud - max(quiet, FAINTEST) < MUTE_RANGE + drop
 
 
 class Engine:
@@ -191,10 +194,11 @@ class Engine:
         self._limbo: collections.deque[tuple[torch.cuda.Event, list[int]]] = collections.deque()
         self._finishing: queue.SimpleQueue = queue.SimpleQueue()
         self._rendering: collections.deque[torch.cuda.Event] = collections.deque()  # one per entry of that queue
+        self._delivering = math.inf  # since when the finisher thread is busy with one of them
         self._spent: collections.deque[torch.Tensor] = collections.deque()  # buffers to be freed by the GPU thread
         self._closing = False
         self.fatal: BaseException | None = None
-        self.progress = time.monotonic()  # last time the GPU was seen to complete something
+        self.progress, self._passed = time.monotonic(), 0  # when the GPU was last seen to complete something; passes
         self.counters = collections.Counter()
         if warm_up:
             self._warm_up(calibrate=chunk is None)
@@ -340,11 +344,11 @@ class Engine:
 
     def trouble(self, patience: float) -> str | None:
         """Why the engine has to be restarted, if it has to: it failed, or has something to do but completed nothing for
-        `patience` seconds."""
+        `patience` seconds, or one batch of audio is not delivered for so long, whatever else goes on."""
         if self.fatal:
             return f"the engine stopped: {self.fatal}"
         busy = self._outstanding()  # before the look at the clock, which starts when work arrives
-        idle = time.monotonic() - self.progress
+        idle = time.monotonic() - min(self.progress, self._delivering)
         return f"the engine made no progress for {idle:.0f} s" if busy and idle > patience else None
 
     def _outstanding(self) -> bool:
@@ -449,13 +453,14 @@ class Engine:
 
     def _collect(self) -> None:
         """Takes finished and abandoned segments out of the batch."""
-        dropped = {}
+        dropped, passed = {}, int(self.lm.passes[0])
+        if passed != self._passed:  # segments may all be abandoned before they are finished
+            self._passed, self.progress = passed, time.monotonic()
         for row, s in list(self._running.items()):
             word = int(self.lm.state[s.slot])
             if word >> 24:
                 self._free.append(s.slot)
                 del self._running[row]
-                self.progress = time.monotonic()
                 self.counters["speech_tokens"] += word & 0xFFFFFF
                 if word >> 24 == DONE_LENGTH and self._try_again(s, "no_end"):
                     continue
@@ -536,7 +541,7 @@ class Engine:
         for group in self.vocoder.batches([len(m) for m in mels]):
             wave, lengths = self.vocoder([mels[i] for i in group])
             pcm = (wave * 32768).to(torch.int16)  # truncates, like upstream's conversion
-            host = torch.empty(pcm.shape, dtype=torch.int16, pin_memory=True).copy_(pcm, non_blocking=True)
+            host = cuda.page_locked(pcm.shape, torch.int16).copy_(pcm, non_blocking=True)
             done = torch.cuda.Event(blocking=True)
             done.record(self.stream)
             self._rendering.append(done)
@@ -580,6 +585,7 @@ class Engine:
     def _finish_loop(self) -> None:
         try:
             for done, host, parts in iter(self._finishing.get, None):
+                self._delivering = time.monotonic()
                 done.synchronize()
                 self.progress = time.monotonic()
                 self._rendering.popleft()
@@ -594,6 +600,7 @@ class Engine:
                 # thread captures a graph there, that would spoil the event and make the next allocation fail.
                 self._spent.append(host)
                 del host, row
+                self._delivering = math.inf
         except BaseException as exc:
             self._fail(exc)
 

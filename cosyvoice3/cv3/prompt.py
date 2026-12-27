@@ -25,10 +25,11 @@ import soundfile as sf
 import torch
 import torch.nn.functional as F
 
-from .cuda import drain, flush, upload
+from .cuda import drain, flush, page_locked, upload
 
 MAX_SECONDS, MIN_TOKENS = 30, 5  # upstream refuses longer prompts; shorter ones carry no voice
 MAX_VALUES = 1 << 24  # of all channels together; 30 s are 11.5 million at 192 kHz in stereo or at 48 kHz in 8 channels
+FROM_OUTSIDE = signal.SIGKILL, signal.SIGTERM, signal.SIGINT, signal.SIGHUP  # Linux kills when there is no memory left
 
 
 class PromptError(ValueError):
@@ -118,6 +119,7 @@ class _FFmpeg:
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
+            start_new_session=True,  # Ctrl+C is for the service, which still answers the open requests
         )
 
     def __call__(self, data: bytes) -> tuple[np.ndarray, int]:
@@ -131,7 +133,7 @@ class _FFmpeg:
             except subprocess.TimeoutExpired:
                 process.kill()
                 raise PromptError("cannot decode reference audio: it takes too long") from None
-        if process.returncode == -signal.SIGKILL:  # Linux does this when there is no memory left
+        if -process.returncode in FROM_OUTSIDE:
             raise RuntimeError("the decoder of the reference audio was killed")
         if process.returncode:
             reason = message.decode(errors="replace").strip() or f"the decoder failed ({process.returncode})"
@@ -546,7 +548,7 @@ class PromptEncoder:
             if n < MIN_TOKENS:
                 raise PromptError("reference audio is too short")
             tokens = tokens[:n].clone()
-            host = torch.empty(n, dtype=torch.int64, pin_memory=True).copy_(tokens, non_blocking=True)
+            host = page_locked(n, torch.int64).copy_(tokens, non_blocking=True)
             sent.record(self.stream)
             mel, speaker = self.spectra.tts_mel(x24)[: 2 * n].clone(), self.speaker(self.spectra.fbank(x16)).clone()
             flush(self.stream)

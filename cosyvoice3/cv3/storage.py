@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import asyncio
 import collections
+import concurrent.futures as cf
 import contextlib
 import dataclasses
 import hashlib
+import http.cookiejar
 import logging
 import os
 import re
+import threading
 import time
 from collections.abc import Awaitable, Callable
 from pathlib import Path
@@ -26,6 +29,9 @@ TIMEOUTS = httpx.Timeout(20, connect=5)  # seconds without any progress
 DOWNLOAD_SECONDS = 60.0  # for all attempts together
 PAUSES = 0.5, 1.0, 2.0  # seconds between them
 PASSING = {408, 425, 429, 500, 502, 503, 504}  # status codes that may be another one the next time
+REDIRECTS = 20  # as many as browsers follow
+HEADERS = {"Accept": "audio/*, */*;q=0.9", "Accept-Encoding": "identity"}
+COMPRESSED = re.compile(r"\b(gzip|compress|deflate|br|zstd)\b", re.IGNORECASE)  # other encodings mean nothing
 # Parameters that sign a URL: Amazon S3, Google Cloud Storage and Alibaba OSS in the present style, ...
 SIGNATURE = re.compile(
     r"x-(amz|goog|oss)-(algorithm|signature-version|credential|date|expires|signedheaders|additional-headers"
@@ -35,6 +41,11 @@ SIGNATURE = re.compile(
 # ... and in the former one, like CloudFront.  Those of the second group belong to a signature only next to a key.
 KEY_ID = {"awsaccesskeyid", "googleaccessid", "ossaccesskeyid", "key-pair-id"}
 BY_KEY = {"signature", "expires", "policy", "security-token"}
+
+
+class Unusable(ValueError):
+    """There is no recording at the URL.  The message, as every one from here, does not contain the URL: that can have a
+    signature or a password"""
 
 
 class _Passing(Exception):
@@ -52,14 +63,18 @@ def unsigned(url: str) -> str:
 
 
 async def download(client: httpx.AsyncClient, url: str, max_bytes: int) -> bytes:
-    """Raises ValueError with the reason if there is no recording.  What may be a passing failure is tried again.  The
-    messages do not contain the URL, because of its signature."""
+    """What may be a passing failure is tried again."""
     url = url.strip()
     if not re.match(r"https?://[^/]", url, re.IGNORECASE):
-        raise ValueError("the URL has to begin with http:// or https://")
+        raise Unusable("the URL has to begin with http:// or https://")
     if not url.isprintable():  # control characters, or half of an emoji
-        raise ValueError("the URL contains characters that do not belong into one")
-    host = urlsplit(url).hostname
+        raise Unusable("the URL contains characters that do not belong into one")
+    try:
+        host = urlsplit(url).hostname
+    except ValueError:  # its message can contain a password
+        host = None
+    if not host:
+        raise Unusable("the URL is malformed")
     try:
         async with asyncio.timeout(DOWNLOAD_SECONDS):
             for pause in (*PAUSES, None):
@@ -67,31 +82,75 @@ async def download(client: httpx.AsyncClient, url: str, max_bytes: int) -> bytes
                     return await _fetch(client, url, host, max_bytes)
                 except _Passing as exc:
                     if pause is None:
-                        raise ValueError(str(exc)) from exc
+                        raise Unusable(str(exc)) from exc
                 await asyncio.sleep(pause)
     except TimeoutError:
-        raise ValueError(f"{host} did not deliver the recording within {DOWNLOAD_SECONDS:g} s") from None
+        raise Unusable(f"{host} did not deliver the recording within {DOWNLOAD_SECONDS:g} s") from None
 
 
 async def _fetch(client: httpx.AsyncClient, url: str, host: str, max_bytes: int) -> bytes:
-    data = bytearray()
+    """httpx could follow redirects and decompress what comes.  But for the former it first reads the whole answer that
+    redirects, and it does the latter without a limit: a server could fill the memory with a few hundred bytes."""
+    data, cookies = bytearray(), httpx.Cookies()  # some servers set them with a redirect, and then expect them
     try:
-        headers = {"Accept": "audio/*, */*;q=0.9", "Accept-Encoding": "identity"}
-        async with client.stream("GET", url, headers=headers) as answer:
-            if not answer.is_success:
-                error = _Passing if answer.status_code in PASSING else ValueError
-                raise error(f"{host} answered with status {answer.status_code}")
-            async for part in answer.aiter_bytes():
-                data += part
-                if len(data) > max_bytes:
-                    raise ValueError(f"the recording is larger than {max_bytes} bytes")
+        request, login = client.build_request("GET", url, headers=HEADERS), httpx.USE_CLIENT_DEFAULT  # that of the URL
+        for _ in range(REDIRECTS + 1):
+            sent = client.send(request, stream=True, auth=login, follow_redirects=False)
+            async with contextlib.aclosing(await sent) as answer:
+                if answer.next_request:
+                    request, login = answer.next_request, httpx.Auth()  # none: a server must not choose one
+                    cookies.extract_cookies(answer)
+                    cookies.set_cookie_header(request)
+                    continue
+                if not answer.is_success:
+                    error = _Passing if answer.status_code in PASSING else Unusable
+                    raise error(f"{host} answered with status {answer.status_code}")
+                if COMPRESSED.search(answer.headers.get("Content-Encoding", "")):
+                    raise Unusable(f"{host} sends the recording compressed, although it was asked not to")
+                async for part in answer.aiter_raw():
+                    data += part
+                    if len(data) > max_bytes:
+                        raise Unusable(f"the recording is larger than {max_bytes} bytes")
+                return bytes(data)
+        raise Unusable(f"{host} redirects too often")
     except (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError, httpx.ProxyError) as exc:
         raise _Passing(f"{host} cannot be reached or does not answer completely ({type(exc).__name__})") from exc
-    except (_Passing, ValueError):
+    except (_Passing, Unusable):
         raise
     except Exception as exc:  # odd URLs fail in many ways
-        raise ValueError(f"cannot load anything from {host}: {exc}") from exc
-    return bytes(data)
+        raise Unusable(f"cannot load anything from {host} ({type(exc).__name__})") from exc
+
+
+class Downloads:
+    """download() in a thread of its own: with a byte at a time, or with headers that do not end, a server can keep an
+    event loop busy, and that must not be the one that serves the requests"""
+
+    def __init__(self, max_bytes: int):
+        self._max_bytes = max_bytes
+        # Without the two kinds of cookies that there are: all downloads would share them.  _fetch has some for each
+        policy = http.cookiejar.DefaultCookiePolicy(netscape=False, rfc2965=False)
+        self._client = httpx.AsyncClient(timeout=TIMEOUTS, cookies=http.cookiejar.CookieJar(policy))
+        started = cf.Future()
+        self._thread = threading.Thread(
+            target=asyncio.run, args=(self._run(started),), name="cv3-download", daemon=True
+        )
+        self._thread.start()
+        self._loop, self._end = started.result(10)
+
+    async def _run(self, started: cf.Future) -> None:
+        async with self._client:
+            end = asyncio.Event()
+            started.set_result((asyncio.get_running_loop(), end))
+            await end.wait()
+
+    async def __call__(self, url: str) -> bytes:
+        work = download(self._client, url, self._max_bytes)
+        return await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(work, self._loop))
+
+    def close(self) -> None:
+        """What is still being downloaded is cancelled."""
+        self._loop.call_soon_threadsafe(self._end.set)
+        self._thread.join(10)  # asking for the address of a host cannot be cancelled, and may take longer
 
 
 @dataclasses.dataclass

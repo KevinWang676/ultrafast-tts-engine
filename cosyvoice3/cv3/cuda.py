@@ -244,10 +244,19 @@ def flush(stream: torch.cuda.Stream) -> bool:
     return stream.query()
 
 
+def page_locked(shape, dtype: torch.dtype) -> torch.Tensor:
+    """Host memory from and to which the GPU copies by itself.  With ordinary memory, a copy may wait until everything
+    is done that was submitted before, and the caller with it.  PyTorch recycles a block once the copy has finished."""
+    try:
+        return torch.empty(shape, dtype=dtype, pin_memory=True)
+    except RuntimeError:  # there is not much of it under WSL
+        return torch.empty(shape, dtype=dtype)
+
+
 def upload(array, into: torch.Tensor | None = None) -> torch.Tensor:
-    """Host -> GPU copy on the current stream that never waits for the GPU.  (A copy from ordinary memory may block
-    until the stream has drained; PyTorch recycles the pinned staging block once the copy has finished.)"""
-    staged = torch.from_numpy(array).pin_memory()
+    """Host -> GPU copy on the current stream that does not wait for the GPU."""
+    array = torch.from_numpy(array)
+    staged = page_locked(array.shape, array.dtype).copy_(array)
     return staged.to("cuda", non_blocking=True) if into is None else into.copy_(staged, non_blocking=True)
 
 

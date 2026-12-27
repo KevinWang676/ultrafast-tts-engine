@@ -25,8 +25,10 @@ import os
 import sys
 from pathlib import Path
 
-import pytest
-import torch
+os.environ.setdefault("NUMPY_MADVISE_HUGEPAGE", "0")  # see deploy/run.sh; NumPy reads it when it is imported
+
+import pytest  # noqa: E402
+import torch  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 MODEL = os.environ.get("CV3_MODEL", "")

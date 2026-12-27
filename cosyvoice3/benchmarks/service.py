@@ -44,7 +44,8 @@ def new(recording: tuple[np.ndarray, int]) -> bytes:
     return known((np.concatenate([samples, noise]), rate))
 
 
-def call(url: str, job: dict, audio: bytes, encoding: str = "wav", speed: float = 1.0) -> tuple[float, bytes]:
+def call(url: str, job: dict, audio: bytes | str, encoding: str = "wav", speed: float = 1.0) -> tuple[float, bytes]:
+    """audio: the recording of the voice, or its URL"""
     if not hasattr(local, "session"):
         local.session = requests.Session()
     data = {"tts_text": job["text"], "speed": speed, "response_format": encoding, "request_id": uuid.uuid4().hex}
@@ -52,14 +53,13 @@ def call(url: str, job: dict, audio: bytes, encoding: str = "wav", speed: float 
         data["tts_text"] = workload.SYSTEM + job["text"]
     else:
         data["prompt_text" if job["mode"] == "zero_shot" else "instruct_text"] = job["prompt_text"]
+    route = url + ROUTES[job["mode"]]
+    if isinstance(audio, str):
+        route, body = route.removesuffix("_file"), dict(json=data | {"prompt_audio_url": audio})
+    else:
+        body = dict(data=data, files={"prompt_audio": ("prompt.wav", audio, "audio/wav")})
     t = time.perf_counter()
-    r = local.session.post(
-        url + ROUTES[job["mode"]],
-        data=data,
-        files={"prompt_audio": ("prompt.wav", audio, "audio/wav")},
-        headers=HEADERS,
-        timeout=180,
-    )
+    r = local.session.post(route, **body, headers=HEADERS, timeout=180)
     seconds = time.perf_counter() - t
     if r.status_code != 200:
         raise RuntimeError(f"{job['id']}: {r.status_code} {r.text[:300]}")

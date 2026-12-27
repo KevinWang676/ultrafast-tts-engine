@@ -62,7 +62,10 @@ fi
 if [ ! -d assets ]; then
     [ -e "$archive" ] && brought=yes || brought=no
     need "$archive_sum" "$archive" "$release/$archive"
-    tar -xf "$archive"
+    rm -rf assets.part
+    mkdir assets.part
+    tar -xf "$archive" -C assets.part --strip-components=1
+    mv assets.part assets # only now, because the next run takes what is there for complete
     [ "$brought" = yes ] || rm "$archive"
 fi
 while read -r sum file; do

@@ -1,0 +1,41 @@
+== Which segments are mute (cv3/engine.py, is_mute); 2026-12-26 and 27, RTX 4090, one attempt per segment
+
+Loudness is the level that a tenth of all windows of 20 ms exceeds.  The range is its distance to the level below which a tenth
+of them is, which counts as -90 dB if it is lower, because nothing is left in 16 bits of what is so quiet.
+
+Version 1.0.0: more than 12 dB quieter than the recording of the voice, and a range of less than 15 dB, without the -90 dB
+Version 1.0.1: more than 6 dB quieter, and a range of less than 4 dB plus the distance to the recording
+
+sample                                                                                     segments  mute in 1.0.0  in 1.0.1
+240 requests like those of the evaluation, 90 recordings, 8 times                             2,072              1         2
+the request that gave a mute clip in the endurance test, 1,500 times                          1,500             24        28
+300 sentences with the 150 quietest English recordings of FLEURS, 12 times                    3,600              4         4
+600 texts of three to six words with recordings below -52 dB, 5 times                         3,000            142       144
+14 requests of the evaluation that were mute in earlier endurance tests, 150 times            2,100            302       327
+240 requests with instructions to whisper, recordings of every loudness, 5 times              1,200              0         0
+320 sentences, recordings with noise 15 to -5 dB below the speech, or a loud tone, 4 times    1,300              0         2
+together                                                                                     14,772            473       507
+
+compared with the recording    mute  range from     to    others  range from  median
+more than 30 dB quieter          90           0     13         0
+24 to 30 dB quieter             243           2     16         0
+18 to 24 dB quieter             123           5     18         0
+12 to 18 dB quieter              35           6     19        14          19      29
+9 to 12 dB quieter               12           6     11        34          15      32
+6 to 9 dB quieter                 4           7     10        60          14      33
+3 to 6 dB quieter                 0                          115          14      31
+3 dB quieter to louder            0                       14,042           5      32
+
+Whisper-large-v3 heard the 507 mute segments, brought to the usual level.  Words or characters of the text that it found:
+  nothing: 456
+  up to a third: 36
+  up to two thirds: 13
+  more: 2
+  These two are complete.  Their recording has a loud tone, so they are made again without need.
+Of the 34 that only version 1.0.1 takes for mute, it found nothing in 25, a part in 7, and everything in 2.
+Of the 63 other segments near the limits that it heard as well, it found nothing in 5: these are missed.
+The softest segment that was meant to be soft is 8 dB quieter than the recording, with a range of 35 dB.
+
+A segment without an end is made again in any case, also by version 1.0.0.  The requests were repeated, except those with
+instructions, to see how many of the mute segments have no end either: 479 of 507, and 29 of the 33 that only version 1.0.1
+took for mute this time.  Of the other four, two are the complete ones.  So version 1.0.0 would have delivered two mute ones.

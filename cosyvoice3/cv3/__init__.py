@@ -2,7 +2,7 @@
 
 import torch
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # By default PyTorch lets cuDNN run fp32 convolutions in TF32, i.e. with inputs rounded to a 10-bit mantissa.  Every
 # stage of the engine chooses its precision explicitly, so fp32 has to mean fp32.
